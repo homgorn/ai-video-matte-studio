@@ -15,7 +15,8 @@
 - Pipeline stages: matte (MatAnyone2 + GroundingDINO + SAM 2.1), face (MediaPipe), audio (ClearVoice 48 kHz), captions (faster-whisper large-v3-turbo), assemble (ffmpeg h264_nvenc), optional relight (Depth-Anything-V2 / IC-Light).
 - Top cloud options (published prices, 2026-11-30, not measured): RunPod Secure RTX 3090 $0.50/hr; Vast.ai interruptible RTX 3090 ~$0.20/hr; Modal A10G $1.10/hr; Colab Free T4 16 GB $0 with quota.
 - All cost estimates are PROVISIONAL until a real benchmark exists.
-- License: MIT for code; model weights keep their own licenses.
+- License: MIT for code; model weights keep their own licenses. MatAnyone2 is NTU S-Lab 1.0 non-commercial only; commercial alternative is RobustVideoMatting (GPL-3.0, 8GB). Depth-Anything-V2 Small is Apache-2.0; Base/Large/Giant are CC-BY-NC. Full matrix: research/RESEARCH_EXPANSION.md.
+- Payments: most GPU clouds use Stripe and do not accept RU cards directly; crypto with KYC reported for RunPod/Vast.ai. No credible legal RU/CIS P2P GPU marketplace found.
 - Safety: never delete files without confirmation; never hardcode secrets; downloaded models are untrusted input.
 
 ## Source of truth

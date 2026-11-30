@@ -75,5 +75,17 @@
   "ide_targets": [
     "claude-code", "cursor", "windsurf", "copilot", "opencode", "aider",
     "continue", "roo", "cline", "gemini-cli", "codex", "antigravity", "generic"
-  ]
+  ],
+  "license_modes": {
+    "research": {
+      "matting_model": "MatAnyone 2",
+      "license": "NTU S-Lab 1.0 — NON-COMMERCIAL ONLY",
+      "note": "Research/education only. Do not use in paid client work."
+    },
+    "commercial": {
+      "matting_model": "RobustVideoMatting (MobileNetV3)",
+      "license": "GPL-3.0 — commercial use allowed with compliance",
+      "note": "Swap matte stage to RVM; keep GroundingDINO/SAM2.1 (Apache-2.0), faster-whisper (MIT), ClearVoice (MIT), MediaPipe (Apache-2.0), Depth-Anything-V2 Small (Apache-2.0). Avoid IC-Light V2 and BRIA RMBG."
+    }
+  }
 }

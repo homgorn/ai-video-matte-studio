@@ -41,6 +41,7 @@ def estimate(data: Dict[str, Any], gpu: str, minutes: float, resolution: str = "
     return {
         "status": "PROVISIONAL — not a measured benchmark",
         "gpu": gpu,
+        "license_note": data.get("license_modes", {}).get("research", {}).get("note", ""),
         "vram_tier": rule["tier"],
         "recommended_max_size": rule["max_size"],
         "recommended_precision": precision,
