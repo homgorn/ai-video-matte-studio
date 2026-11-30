@@ -1,0 +1,37 @@
+id: cloud-lambda-a100-80gb
+name: "Lambda Labs - A100 80GB (FP16 80GB)"
+hardware:
+  gpu: "NVIDIA A100 SXM"
+  vram_gb: 80
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "lambda"
+vram_gb: 80
+precision: "fp16"
+matanyone_max_size: 2160
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-large"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 18.0
+cost_estimate_per_hour_usd: 2.50
+notes: |
+  Lambda Labs A100 80GB SXM: $2.50/hr on-demand, $1.75/hr reserved (1yr).
+  Full FP16 all models + 4K MatAnyone2.
+  Persistent storage, Lambda Stack, 1-click Jupyter.
+  Reserved pricing competitive for long-term projects.
+warnings:
+  - "Hourly billing minimum"
+  - "Reserved 1yr commitment for best price"
+  - "Overkill for single 1080p video"

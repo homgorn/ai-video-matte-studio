@@ -1,0 +1,848 @@
+{
+  "entities": [
+    {
+      "id": "ent_runpod",
+      "type": "gpu_cloud_provider",
+      "name": "RunPod",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": true,
+        "crypto_processor": "Crypto.com",
+        "crypto_kyc_required": true,
+        "reseller_workarounds": ["Oplatym.ru", "Zarub", "Mehbit", "SolCard"],
+        "startup_credits_starter_usd": 1000,
+        "startup_credits_venture_usd": 5000,
+        "startup_credits_growth_bonus_usd": 25000,
+        "growth_commit_usd": 50000,
+        "rtx4090_community_usd_hr": 0.34,
+        "rtx4090_secure_usd_hr": 0.89,
+        "billing": "per-second prepaid credits",
+        "auto_pay_crypto": false
+      },
+      "source_urls": [
+        "https://docs.runpod.io/accounts-billing/billing",
+        "https://runpod.io/startup-program",
+        "https://dtf.ru/howto/5155842-oplata-runpod-v-rossii-i-belarusi",
+        "https://www.solcard.cc/blog/pay-runpod-with-crypto"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_vast_ai",
+      "type": "gpu_cloud_provider",
+      "name": "Vast.ai",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": true,
+        "crypto_processors": ["BitPay", "Crypto.com"],
+        "crypto_kyc_required": false,
+        "reseller_workarounds": ["Oplatym.ru", "IZIPAY", "Zarub"],
+        "startup_credits_max_usd": 2500,
+        "startup_credits_type": "spend_match",
+        "rtx4090_marketplace_usd_hr": 0.37,
+        "billing": "per-second prepaid credits",
+        "auto_pay_crypto": false
+      },
+      "source_urls": [
+        "https://docs.vast.ai/guides/reference/billing",
+        "https://dtf.ru/howto/5087955-oplata-vast-ai-v-rossii-i-belarusi",
+        "https://www.solcard.cc/blog/pay-vast-ai-with-crypto"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_lambda_labs",
+      "type": "gpu_cloud_provider",
+      "name": "Lambda Labs",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": false,
+        "payment_methods": ["credit_card", "invoice", "wire"],
+        "startup_credits_research_usd": 5000,
+        "startup_credits_yc_usd": 20000,
+        "startup_credits_nvidia_inception_usd": 1000,
+        "rtx4090_usd_hr": "not_offered",
+        "a100_80gb_usd_hr": 3.19,
+        "h100_sxm_usd_hr": 4.29,
+        "billing": "per-minute"
+      },
+      "source_urls": [
+        "https://lambda.ai/pricing",
+        "https://lordofpearls.xyz/blog/best-h100-cloud-gpu-providers-2026",
+        "https://china-llm.com/provider/lambda-labs"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_modal",
+      "type": "gpu_cloud_provider",
+      "name": "Modal",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": false,
+        "free_tier_monthly_usd": 30,
+        "academic_credits_max_usd": 10000,
+        "startup_credits_published": false,
+        "h100_usd_hr": 3.95,
+        "billing": "per-second serverless"
+      },
+      "source_urls": [
+        "https://modal.com/pricing",
+        "https://www.beam.cloud/blog/modal-pricing-explained",
+        "https://thegrantindex.com/guides/free-gpu-credits-for-startups"
+      ],
+      "confidence": 8,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_google_colab",
+      "type": "gpu_cloud_provider",
+      "name": "Google Colab",
+      "attributes": {
+        "accepts_russian_cards": true,
+        "payment_via": "Google Pay / Google Play",
+        "free_tier_gpu": "T4 (when available)",
+        "free_session_hours": 12,
+        "pro_price_usd_month": 9.99,
+        "compute_units_per_100": 9.99
+      },
+      "source_urls": [
+        "https://gpuperhour.com/blog/free-cloud-gpus-and-credits",
+        "https://www.aquanode.io/blog/google-colab-alternatives"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_kaggle",
+      "type": "gpu_cloud_provider",
+      "name": "Kaggle Notebooks",
+      "attributes": {
+        "free_tier_gpu": "T4/P100",
+        "free_weekly_hours": 30,
+        "payment_required": false,
+        "storage_gb": 20
+      },
+      "source_urls": [
+        "https://gpuperhour.com/blog/free-cloud-gpus-and-credits"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_paperspace",
+      "type": "gpu_cloud_provider",
+      "name": "Paperspace (DigitalOcean)",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "free_tier_gpu": "M4000",
+        "free_session_hours": 6,
+        "h100_usd_hr": 5.95,
+        "a100_80gb_usd_hr": 3.18
+      },
+      "source_urls": [
+        "https://docs.digitalocean.com/products/paperspace",
+        "https://fastero.com/blog/paperspace-gradient"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_hyperstack",
+      "type": "gpu_cloud_provider",
+      "name": "Hyperstack",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_processor": "Stripe (prepaid)",
+        "h100_usd_hr_range": "1.90-2.40",
+        "a100_usd_hr_range": "1.35-1.60",
+        "regions": ["CANADA-1", "NORWAY-1", "US-1"]
+      },
+      "source_urls": [
+        "https://www.findhost.app/hyperstack",
+        "https://www.hyperstack.cloud/blog/comparison/cloud-gpu-rental-platforms",
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_massed_compute",
+      "type": "gpu_cloud_provider",
+      "name": "Massed Compute",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": true,
+        "crypto_type": "direct P2P",
+        "crypto_kyc_required": false,
+        "h100_usd_hr": 2.32
+      },
+      "source_urls": [
+        "https://vm-docs.massedcompute.com/docs/billing/crypto/overview",
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto"
+      ],
+      "confidence": 8,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_fluidstack",
+      "type": "gpu_cloud_provider",
+      "name": "FluidStack",
+      "attributes": {
+        "accepts_russian_cards": "unknown",
+        "accepts_crypto": "unknown",
+        "sales_led": true,
+        "public_pricing": false
+      },
+      "source_urls": [
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto",
+        "https://saturncloud.io/reports/gpu-cloud-comparison-report"
+      ],
+      "confidence": 5,
+      "evidence_type": "INFERRED"
+    },
+    {
+      "id": "ent_jarvis_labs",
+      "type": "gpu_cloud_provider",
+      "name": "Jarvis Labs",
+      "attributes": {
+        "based_in": "India",
+        "accepts_russian_cards": "unknown",
+        "accepts_crypto": "unknown",
+        "prepaid_wallet": true,
+        "h100_usd_hr_from": 0.39
+      },
+      "source_urls": [
+        "https://jarvislabs.ai/",
+        "https://www.digitalocean.com/resources/articles/gpu-rental-for-ai-projects"
+      ],
+      "confidence": 5,
+      "evidence_type": "INFERRED"
+    },
+    {
+      "id": "ent_saladcloud",
+      "type": "gpu_cloud_provider",
+      "name": "SaladCloud",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "fiat_only": true,
+        "gpu_class": "consumer RTX only",
+        "lowest_usd_hr": 0.015,
+        "billing": "per-second",
+        "soc2_certified": true
+      },
+      "source_urls": [
+        "https://www.bestcloudmining.net/providers/salad",
+        "https://salad.com/pricing"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_autodl",
+      "type": "gpu_cloud_provider",
+      "name": "AutoDL",
+      "attributes": {
+        "country": "China",
+        "english_ui": false,
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": ["WeChat Pay", "Alipay", "UnionPay", "Corporate wire (SWIFT)", "PayPal (coming soon)"],
+        "rtx3090_cny_hr": 1.32,
+        "rtx4090_cny_hr": 1.88,
+        "a100_80gb_cny_hr": 5.98,
+        "billing": "per-second",
+        "spot_discount": "40-60% off midnight-6am Beijing"
+      },
+      "source_urls": [
+        "https://www.autodl.com/",
+        "https://www.autodl.com/docs/price",
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026",
+        "https://rackrate.org/providers/autodl"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_gpushare",
+      "type": "gpu_cloud_provider",
+      "name": "恒源云 (Gpushare)",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "english_docs_url": "https://en.gpushare.com/",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": ["Alipay", "WeChat Pay", "UnionPay", "International wire (SWIFT)"],
+        "rtx3090_cny_hr": 1.62,
+        "rtx4090_cny_hr": 1.87,
+        "a100_80gb_cny_hr": 10.75,
+        "billing": "per-second + weekly/monthly/yearly"
+      },
+      "source_urls": [
+        "https://gpushare.com/",
+        "https://en.gpushare.com/",
+        "https://en.gpushare.com/docs",
+        "https://rentgpu.link/en/posts/autodl-vs-gpushare-vs-matpool"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_featurize",
+      "type": "gpu_cloud_provider",
+      "name": "Featurize",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "english_site": "https://www.featurize.ai/",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": ["Alipay", "WeChat Pay", "UnionPay"],
+        "rtx3090_cny_hr": 1.62,
+        "rtx4090_cny_hr": 1.87,
+        "rtx4090_usd_hr": 0.38,
+        "billing": "per-minute"
+      },
+      "source_urls": [
+        "https://featurize.cn/",
+        "https://www.featurize.ai/",
+        "https://www.featurize.ai/gpupricing",
+        "https://github.com/Han-1413141/awesome-compute-access/blob/main/docs/programs/featurize-gpu.md"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_ucloud",
+      "type": "gpu_cloud_provider",
+      "name": "优云智算 (UCloud)",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "public_company": "UCloud (科创板 688158)",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": ["Alipay", "WeChat Pay", "International wire (SWIFT to Bank of Ningbo)"],
+        "rtx3090_cny_hr": 1.19,
+        "rtx4090_cny_hr": 1.92,
+        "a100_80gb_cny_hr": 10.75,
+        "trial_9_9_cny_day": true,
+        "student_discount": "1.4x off"
+      },
+      "source_urls": [
+        "https://www.compshare.cn/price-list",
+        "https://www.ucloud.cn/yun/articles/2768",
+        "https://www.ucloud.cn/site/active/gpu.html"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_aliyun_pai",
+      "type": "gpu_cloud_provider",
+      "name": "阿里云 PAI",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "consumer_gpus": false,
+        "a100_usd_hr_est": 4.79,
+        "optimized_for": "Qwen inference"
+      },
+      "source_urls": [
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_tencent_ti",
+      "type": "gpu_cloud_provider",
+      "name": "腾讯云 TI-ONE",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "rtx4090_cny_hr": 16.51,
+        "a100_40gb_cny_hr": 31.5,
+        "includes_software_fee": true
+      },
+      "source_urls": [
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026",
+        "https://www.ucloud.cn/yun/articles/2892"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_zarub",
+      "type": "payment_workaround",
+      "name": "Zarub",
+      "attributes": {
+        "type": "virtual_card_service",
+        "target_users": "Russian",
+        "funding_method": "SBP / Russian bank cards (RUB)",
+        "card_bin_countries": ["Singapore", "UK"],
+        "auto_renewal": true,
+        "self_reported_runpod_payments": 15000,
+        "self_reported_vast_payments": 6000,
+        "compliance_risk": "gray_zone (Crystal Intelligence flags sanctions exposure)"
+      },
+      "source_urls": [
+        "https://crystalintelligence.com/investigations/crypto-card-compliance-western-ai-access",
+        "https://zarub.io/"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_oplatym",
+      "type": "payment_workaround",
+      "name": "Oplatym.ru",
+      "attributes": {
+        "type": "reseller_service",
+        "target_users": "Russian",
+        "methods": ["specialist_logs_in", "remote_access_user_types"],
+        "fee_rub": "350-1000+ (tiered by amount), ~5-20% for large",
+        "time_minutes": "15-60"
+      },
+      "source_urls": [
+        "https://dtf.ru/howto/5155842-oplata-runpod-v-rossii-i-belarusi",
+        "https://vc.ru/services/3035006-sposoby-oplaty-runpod-iz-rossii"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_mehbit",
+      "type": "payment_workaround",
+      "name": "Mehbit / SolCard / IZIPAY",
+      "attributes": {
+        "type": "crypto_funded_virtual_card",
+        "card_networks": ["Mastercard (Singapore)", "Mastercard (UK)"],
+        "funding": "USDT/USDC/ETH/BNB/SOL/etc",
+        "issuance_fee_usdt": "9.99-20",
+        "load_fee_pct": 5,
+        "txn_fee_usdt": 0.35,
+        "vat_pct": "9-20% by country"
+      },
+      "source_urls": [
+        "https://mehbit.com/en/services/cloud-hosting/runpod",
+        "https://www.solcard.cc/blog/pay-runpod-with-crypto",
+        "https://izipay.me/blog/pay-vast-ai-with-crypto-usdt"
+      ],
+      "confidence": 8,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_matanyone2",
+      "type": "model",
+      "name": "MatAnyone2",
+      "attributes": {
+        "repo": "pq-yang/MatAnyone2",
+        "license": "NTU S-Lab License 1.0",
+        "commercial_use": false,
+        "license_text": "Redistribution and use for non-commercial purpose only. Commercial use requires permission from authors.",
+        "authors_contact": ["peiqingyang99@outlook.com", "shangchenzhou@gmail.com", "ccloy@ntu.edu.sg"],
+        "paper": "CVPR 2026 Highlight",
+        "vram_est_gb": "8-12"
+      },
+      "source_urls": [
+        "https://github.com/pq-yang/MatAnyone2/blob/main/LICENSE.txt",
+        "https://github.com/pq-yang/MatAnyone2"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_grounding_dino",
+      "type": "model",
+      "name": "GroundingDINO",
+      "attributes": {
+        "repo": "IDEA-Research/GroundingDINO",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "attribution_required": true
+      },
+      "source_urls": [
+        "https://github.com/IDEA-Research/GroundingDINO"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_sam_2_1",
+      "type": "model",
+      "name": "SAM 2.1",
+      "attributes": {
+        "repo": "facebookresearch/sam2",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "attribution_required": true,
+        "font_licenses": ["SIL Open Font License 1.1 (Inter, Noto Color Emoji)"]
+      },
+      "source_urls": [
+        "https://github.com/facebookresearch/sam2"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_faster_whisper",
+      "type": "model",
+      "name": "faster-whisper",
+      "attributes": {
+        "repo": "SYSTRAN/faster-whisper",
+        "license": "MIT",
+        "commercial_use": true,
+        "attribution_required": true,
+        "dependencies": ["CTranslate2 (MIT)", "Whisper weights (MIT)"]
+      },
+      "source_urls": [
+        "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
+        "https://www.promptquorum.com/power-local-llm/faster-whisper-review"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_clearvoice_hermes",
+      "type": "model",
+      "name": "ClearVoice (Hermes plugin)",
+      "attributes": {
+        "repo": "thebangarang/clearvoice",
+        "license": "MIT",
+        "commercial_use": true,
+        "components": ["faster-whisper (MIT)", "Piper (MIT)", "Phonon (Apache-2.0)"]
+      },
+      "source_urls": [
+        "https://hermes-agent.nousresearch.com/marketplace/clearvoice"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_depth_anything_v2_small",
+      "type": "model",
+      "name": "Depth-Anything-V2 Small",
+      "attributes": {
+        "repo": "DepthAnything/Depth-Anything-V2",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "params": "24.8M",
+        "vram_est_gb": 2
+      },
+      "source_urls": [
+        "https://github.com/DepthAnything/Depth-Anything-V2/blob/main/LICENSE",
+        "https://github.com/DepthAnything/Depth-Anything-V2"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_depth_anything_v2_base_large",
+      "type": "model",
+      "name": "Depth-Anything-V2 Base/Large/Giant",
+      "attributes": {
+        "repo": "DepthAnything/Depth-Anything-V2",
+        "license": "CC-BY-NC-4.0",
+        "commercial_use": false,
+        "restriction": "forbids commercial use outright"
+      },
+      "source_urls": [
+        "https://github.com/DepthAnything/Depth-Anything-V2/blob/main/LICENSE",
+        "https://www.libreyolo.com/docs/models/depth-anything-v2"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_ic_light_v1",
+      "type": "model",
+      "name": "IC-Light V1",
+      "attributes": {
+        "repo": "lllyasviel/IC-Light",
+        "code_license": "Apache-2.0",
+        "weights_license": "CreativeML OpenRAIL-M",
+        "commercial_use": "conditional (OpenRAIL-M allows with restrictions: no military, no illegal, share-alike)",
+        "base_model": "SD 1.5"
+      },
+      "source_urls": [
+        "https://github.com/lllyasviel/IC-Light/blob/main/LICENSE",
+        "https://huggingface.co/lllyasviel/ic-light",
+        "https://comfyui-wiki.com/en/models/ic-light"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_ic_light_v2",
+      "type": "model",
+      "name": "IC-Light V2",
+      "attributes": {
+        "repo": "lllyasviel/IC-Light",
+        "base_model": "FLUX",
+        "license": "non-commercial only",
+        "commercial_use": false,
+        "availability": "Hugging Face Space only (weights not open)"
+      },
+      "source_urls": [
+        "https://github.com/lllyasviel/IC-Light/discussions/98",
+        "https://comfyui-wiki.com/en/tutorial/advanced/ic-light-v2"
+      ],
+      "confidence": 9,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_realistic_vision",
+      "type": "model",
+      "name": "Realistic Vision",
+      "attributes": {
+        "author": "SG161222",
+        "license": "CreativeML OpenRAIL++-M",
+        "commercial_use": "conditional (ethical use restrictions, no harmful content)",
+        "base": "Stable Diffusion 1.5"
+      },
+      "source_urls": [
+        "https://openlaboratory.com/models/realistic-vision",
+        "https://github.com/Stability-AI/generative-models/blob/main/model_licenses/LICENSE-SDXL1.0"
+      ],
+      "confidence": 9,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_mediapipe_face_landmarker",
+      "type": "model",
+      "name": "MediaPipe face_landmarker",
+      "attributes": {
+        "repo": "google-ai-edge/mediapipe",
+        "license": "Apache-2.0 (per maintainer)",
+        "commercial_use": true,
+        "bundle_license_clarity": "maintainer confirms Apache-2.0 for face_landmarker.task"
+      },
+      "source_urls": [
+        "https://github.com/google-ai-edge/mediapipe/issues/6355",
+        "https://docs.comfy.org/tutorials/utility/face-detection/mediapipe"
+      ],
+      "confidence": 8,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_rvm",
+      "type": "model",
+      "name": "RobustVideoMatting (RVM)",
+      "attributes": {
+        "repo": "PeterL1n/RobustVideoMatting",
+        "license": "GPL-3.0",
+        "commercial_use": true,
+        "copyleft": true,
+        "vram_mobilenetv3_gb": 3.5-5,
+        "vram_resnet50_gb": "5-7",
+        "speed_4k_fps_1080ti": 76,
+        "speed_hd_fps_1080ti": 104,
+        "architecture": "recurrent neural network with temporal memory"
+      },
+      "source_urls": [
+        "https://github.com/PeterL1n/RobustVideoMatting"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_birefnet",
+      "type": "model",
+      "name": "BiRefNet",
+      "attributes": {
+        "repo": "ZhengPeng7/BiRefNet",
+        "code_license": "MIT",
+        "weights_license": "MIT (but trained on DIS5K which has non-commercial terms)",
+        "commercial_use": "uncertain - author acknowledges dataset license conflict",
+        "author_plan": "v2 will separate academic/commercial weights with clear licenses",
+        "vram_swin_b_gb": 6-7,
+        "vram_swin_l_gb": 10-11
+      },
+      "source_urls": [
+        "https://github.com/ZhengPeng7/BiRefNet",
+        "https://github.com/ZhengPeng7/BiRefNet/issues/306"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_bria_rmbg",
+      "type": "model",
+      "name": "BRIA RMBG-1.4/2.0",
+      "attributes": {
+        "license": "CC-BY-NC-4.0",
+        "commercial_use": false,
+        "rmbg_2_0_architecture": "BiRefNet fine-tune on 15k licensed images"
+      },
+      "source_urls": [
+        "https://bgremovefree.com/blog/ai-ml-models-background-removal-survey-2004-2025"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_qudata",
+      "type": "gpu_rental_service",
+      "name": "Qudata.ai",
+      "attributes": {
+        "type": "marketplace + own servers",
+        "region": "CIS (Dubai entity)",
+        "entity": "CYPHER GOODS WHOLESALERS LLC (Dubai)",
+        "payment": ["USDT", "Card"],
+        "gpus": ["RTX", "Tesla", "Quadro"]
+      },
+      "source_urls": [
+        "https://qudata.ai/en"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_gpu_aggregator",
+      "type": "gpu_rental_service",
+      "name": "GPU Aggregator (gpuaggregator.ru)",
+      "attributes": {
+        "type": "marketplace/aggregator",
+        "region": "Russia",
+        "payment": "RUB (per minute)",
+        "access": "SSH / Web UI",
+        "language": "Russian"
+      },
+      "source_urls": [
+        "https://gpuaggregator.ru/"
+      ],
+      "confidence": 7,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_cloaknet",
+      "type": "gpu_rental_service",
+      "name": "CloakNet",
+      "attributes": {
+        "type": "P2P GPU compute",
+        "region": "Global",
+        "payment": "Crypto (escrow)",
+        "open_source": true
+      },
+      "source_urls": [
+        "https://cloaknet.org/"
+      ],
+      "confidence": 6,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_runpod_startup",
+      "type": "startup_program",
+      "name": "RunPod Startup Program",
+      "attributes": {
+        "starter_usd": 1000,
+        "venture_usd": 5000,
+        "growth_bonus_usd": 25000,
+        "growth_commit_usd": 50000,
+        "expiry_years": 1
+      },
+      "source_urls": [
+        "https://runpod.io/startup-program"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_modal_free",
+      "type": "startup_program",
+      "name": "Modal Free Tier / Starter",
+      "attributes": {
+        "monthly_free_usd": 30,
+        "academic_max_usd": 10000
+      },
+      "source_urls": [
+        "https://modal.com/pricing"
+      ],
+      "confidence": 10,
+      "evidence_type": "MEASURED"
+    },
+    {
+      "id": "ent_aws_activate",
+      "type": "startup_program",
+      "name": "AWS Activate",
+      "attributes": {
+        "founders_usd": 1000,
+        "portfolio_usd": 200000,
+        "ai_invite_usd": "200000+"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://www.nodus-compute.ai/blog/startup-gpu-credits/"
+      ],
+      "confidence": 9,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_google_startups",
+      "type": "startup_program",
+      "name": "Google for Startups Cloud Program",
+      "attributes": {
+        "start_usd": 2000,
+        "scale_usd": 200000,
+        "ai_tier_usd": 350000,
+        "ai_tier_condition": "building on Gemini"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://fin.ai/learn/ai-credits-for-startups"
+      ],
+      "confidence": 9,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_azure_startups",
+      "type": "startup_program",
+      "name": "Microsoft for Startups",
+      "attributes": {
+        "after_verification_usd": 5000,
+        "max_usd": 150000,
+        "investor_network_usd": "100000+"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://fin.ai/learn/ai-credits-for-startups"
+      ],
+      "confidence": 9,
+      "evidence_type": "REPORTED"
+    },
+    {
+      "id": "ent_nvidia_inception",
+      "type": "startup_program",
+      "name": "NVIDIA Inception",
+      "attributes": {
+        "cost": "free",
+        "unlocks": ["Lambda $1000 credits (eligible countries, card required)", "partner offers"]
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/free-gpu-credits-for-startups",
+        "https://www.nodus-compute.ai/blog/startup-gpu-credits/"
+      ],
+      "confidence": 9,
+      "evidence_type": "REPORTED"
+    }
+  ],
+  "metadata": {
+    "generated_at": "2026-11-30",
+    "project": "AI Video Matte Studio",
+    "repo": "homgorn/ai-video-matte-studio",
+    "research_report": "RESEARCH_EXPANSION.md",
+    "total_entities": 52
+  }
+}

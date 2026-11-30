@@ -1,0 +1,40 @@
+id: cloud-beam-rtx4090-24gb
+name: "Beam Serverless - RTX 4090 24GB (Millisecond Billing, Persistent VMs)"
+hardware:
+  gpu: "NVIDIA GeForce RTX 4090"
+  vram_gb: 24
+  architecture: "Ada Lovelace (sm_89)"
+  cuda_support: true
+target: "beam"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 18.0
+cost_estimate_per_hour_usd: 0.69
+notes: |
+  Beam Serverless RTX 4090: $0.69/hr serverless (millisecond billing).
+  FAST cold start (~10 sec), persistent VMs option (BYOC: AWS/GCP/Azure).
+  Per-millisecond billing; cheaper than Modal for short bursts.
+  Persistent VMs: keep container warm for low-latency repeated calls.
+  INT8 required for full pipeline on 24 GB.
+  Good for: low-latency APIs, repeated inference, custom cloud.
+warnings:
+  - "INT8 required for IC-Light on 24 GB"
+  - "Serverless: no SSH (Python SDK)"
+  - "Persistent VMs cost extra when warm"
+  - "BYOC adds complexity"

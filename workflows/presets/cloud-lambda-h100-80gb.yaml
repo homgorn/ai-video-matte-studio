@@ -1,0 +1,38 @@
+id: cloud-lambda-h100-80gb
+name: "Lambda Labs - H100 80GB (Hopper, Fastest)"
+hardware:
+  gpu: "NVIDIA H100 SXM"
+  vram_gb: 80
+  architecture: "Hopper (sm_90)"
+  cuda_support: true
+target: "lambda"
+vram_gb: 80
+precision: "fp16"
+matanyone_max_size: 2160
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-large"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 25.0
+cost_estimate_per_hour_usd: 3.50
+notes: |
+  Lambda Labs H100 80GB SXM: $3.50/hr on-demand, $2.50/hr reserved (1yr).
+  Hopper architecture: 3x FP16 throughput vs A100, FP8 support.
+  Fastest single-GPU for this pipeline.
+  80 GB VRAM: all models FP16 resident + 4K MatAnyone2.
+  Best for time-critical 4K or massive batch processing.
+warnings:
+  - "Hourly billing minimum"
+  - "Expensive; only justified for 4K or massive parallel batches"
+  - "FP8 quantization experimental but promising"

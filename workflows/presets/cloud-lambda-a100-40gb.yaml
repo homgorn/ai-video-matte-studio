@@ -1,0 +1,37 @@
+id: cloud-lambda-a100-40gb
+name: "Lambda Labs - A100 40GB (FP16 40GB)"
+hardware:
+  gpu: "NVIDIA A100"
+  vram_gb: 40
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "lambda"
+vram_gb: 40
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_resident_selective"
+expected_fps: 14.0
+cost_estimate_per_hour_usd: 1.50
+notes: |
+  Lambda Labs A100 40GB: $1.50/hr on-demand, $1.00/hr reserved (1yr).
+  FP16 all models resident; 40 GB VRAM.
+  Persistent storage, 1-click Jupyter, Lambda Stack.
+  Good for 40 GB FP16 workloads without 80 GB cost.
+warnings:
+  - "Hourly billing minimum"
+  - "More expensive than RunPod A100 40GB (not directly offered)"
+  - "40 GB: no 4K MatAnyone2"

@@ -1,0 +1,37 @@
+id: cloud-modal-a100-40gb
+name: "Modal Serverless - A100 40GB (FP16 40GB, Per-Second)"
+hardware:
+  gpu: "NVIDIA A100"
+  vram_gb: 40
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "modal"
+vram_gb: 40
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_resident_selective"
+expected_fps: 14.0
+cost_estimate_per_hour_usd: 2.10
+notes: |
+  Modal Serverless A100 40GB: $2.10/hr equivalent (per-second, $0.000583/sec).
+  FP16 all models resident; 40 GB VRAM.
+  Zero-ops serverless with 40 GB capability.
+  Good for sporadic 40 GB workloads.
+warnings:
+  - "Premium per-second pricing vs reserved"
+  - "Zero-ops constraints apply"
+  - "40 GB: no 4K MatAnyone2"
