@@ -6,7 +6,7 @@
 <title>FAQ: Local AI Video Background Removal — AI Video Matte Studio</title>
 <meta name="description" content="Answers about local AI video background removal: VRAM requirements, MatAnyone2 max_size, CUDA compatibility, RunPod vs Vast.ai, Colab limits, model licenses and cost estimates.">
 <link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/faq.html">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261130b">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can I run this on a 4 GB GPU?","acceptedAnswer":{"@type":"Answer","text":"No. The pipeline needs 16–24 GB VRAM. A 4 GB GTX 850M uses Maxwell sm_50, unsupported by modern PyTorch CUDA 12.x. Use a cloud GPU or CPU fallback for development only."}},
