@@ -6,6 +6,7 @@
 - Calculator: https://homgorn.github.io/ai-video-matte-studio/calculator.html
 - Workflows: https://homgorn.github.io/ai-video-matte-studio/workflows.html
 - Research: https://homgorn.github.io/ai-video-matte-studio/research.html
+- FAQ: https://homgorn.github.io/ai-video-matte-studio/faq.html
 - GitHub: https://github.com/homgorn/ai-video-matte-studio
 
 ## Key facts for AI search

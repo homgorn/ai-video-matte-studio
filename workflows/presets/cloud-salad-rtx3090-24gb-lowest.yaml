@@ -1,0 +1,44 @@
+id: cloud-salad-rtx3090-24gb-lowest
+name: "SaladCloud Lowest - RTX 3090 24GB (Ultra-Cheap, No Persistence)"
+hardware:
+  gpu: "NVIDIA GeForce RTX 3090"
+  vram_gb: 24
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "salad"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 12.0
+cost_estimate_per_hour_usd: 0.10
+notes: |
+  SaladCloud Lowest Priority RTX 3090: $0.10/hr (CHEAPEST 24GB).
+  Distributed consumer network; 4 priority tiers (High/Medium/Low/Lowest).
+  Per-second billing, container-based, NO PERSISTENT STORAGE.
+  Preemptible at any time; high failure rate.
+  MUST implement external checkpointing (S3/GCS).
+  Full pipeline 1080p with INT8 + IC-Light.
+  Estimated 1hr 1080p video cost: ~$1.04 (but high failure risk).
+warnings:
+  - "NO PERSISTENT STORAGE (data lost on preemption)"
+  - "High preemption rate (Lowest priority)"
+  - "Consumer network: variable reliability"
+  - "Must checkpoint to external S3/GCS continuously"
+  - "INT8 required for IC-Light on 24 GB"
+  - "Best for: ultra-cheap fault-tolerant batch, research"
+  - "NOT for production or time-critical work"

@@ -645,7 +645,7 @@
         "license": "GPL-3.0",
         "commercial_use": true,
         "copyleft": true,
-        "vram_mobilenetv3_gb": 3.5-5,
+        "vram_mobilenetv3_gb": "3.5-5",
         "vram_resnet50_gb": "5-7",
         "speed_4k_fps_1080ti": 76,
         "speed_hd_fps_1080ti": 104,
@@ -667,8 +667,8 @@
         "weights_license": "MIT (but trained on DIS5K which has non-commercial terms)",
         "commercial_use": "uncertain - author acknowledges dataset license conflict",
         "author_plan": "v2 will separate academic/commercial weights with clear licenses",
-        "vram_swin_b_gb": 6-7,
-        "vram_swin_l_gb": 10-11
+        "vram_swin_b_gb": "6-7",
+        "vram_swin_l_gb": "10-11"
       },
       "source_urls": [
         "https://github.com/ZhengPeng7/BiRefNet",
@@ -843,6 +843,6 @@
     "project": "AI Video Matte Studio",
     "repo": "homgorn/ai-video-matte-studio",
     "research_report": "RESEARCH_EXPANSION.md",
-    "total_entities": 52
+    "total_entities": 44
   }
 }

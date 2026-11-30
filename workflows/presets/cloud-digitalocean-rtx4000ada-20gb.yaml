@@ -1,0 +1,41 @@
+id: cloud-digitalocean-rtx4000ada-20gb
+name: "DigitalOcean GPU Droplets - RTX 4000 Ada 20GB (DO Ecosystem)"
+hardware:
+  gpu: "NVIDIA RTX 4000 Ada Generation"
+  vram_gb: 20
+  architecture: "Ada Lovelace (sm_89)"
+  cuda_support: true
+target: "digitalocean"
+vram_gb: 20
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-small"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_aggressive_offload"
+expected_fps: 9.0
+cost_estimate_per_hour_usd: 0.76
+notes: |
+  DigitalOcean RTX 4000 Ada 20GB: $0.76/hr (new 2026 GPU Droplets).
+  20 GB VRAM: tighter than 24 GB; must use SAM 2.1 Small + aggressive offload.
+  IC-Light possible with INT8 + CPU offload (tight).
+  DO ecosystem: volumes, VPC, managed Kubernetes, simple UI.
+  No spot/preemptible tier yet.
+  Good if already on DigitalOcean.
+warnings:
+  - "Only 20 GB VRAM (tight for full pipeline)"
+  - "Must use SAM 2.1 Small (not Large)"
+  - "IC-Light: INT8 + aggressive CPU offload required"
+  - "No spot pricing"
+  - "Best for: DO ecosystem users"

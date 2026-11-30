@@ -80,7 +80,8 @@
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip.exe install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
 powershell -ExecutionPolicy Bypass -File .\studio.ps1 -input input.mp4 -output out\ --stages matte,face,audio,captions,assemble</code></pre>
-<p>Full steps: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/docs/PLAYBOOK.md">PLAYBOOK.md</a>. Safety: never delete files without confirmation; never hardcode secrets; check model licenses before commercial use.</p>
+<p><strong>License warning (MEASURED, confidence 10/10):</strong> MatAnyone 2 uses the NTU S-Lab License 1.0 — non-commercial only. For commercial work use RobustVideoMatting (GPL-3.0, 8 GB) or BiRefNet, and Depth-Anything-V2 Small (Apache-2.0). See the <a href="faq.html#licenses">license FAQ</a> and <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/research/RESEARCH_EXPANSION.md">license matrix</a>.</p>
+<p>Full steps: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/docs/PLAYBOOK.md">PLAYBOOK.md</a>. Safety: never delete files without confirmation; never hardcode secrets.</p>
 
 <h2>Sources &amp; methodology</h2>
 <p>Claims are marked MEASURED / REPORTED (source URL + date) / INFERRED with confidence 0–10. Primary sources: <a href="https://runpod.io/pricing">RunPod pricing</a>, <a href="https://vast.ai/pricing">Vast.ai pricing</a>, <a href="https://modal.com/pricing">Modal pricing</a>, <a href="https://cloud.google.com/colab/pricing">Colab pricing</a>, <a href="https://aws.amazon.com/ec2/spot/pricing/">AWS Spot pricing</a>. Full list in <a href="research.html">research</a> and the <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/GPU_INFERENCE_RESEARCH_REPORT.md">research report</a>.</p>

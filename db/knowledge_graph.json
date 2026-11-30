@@ -2,37 +2,41 @@
   "entities": [
     {
       "id": "5df86454-dfc6-436a-8663-0405482b0e93",
-      "type": "Service",
+      "type": "Concept",
       "name": "RunPod",
       "canonical_name": "runpod",
-      "description": "RunPod",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "tiers": [
-          "Secure Cloud",
-          "Community Cloud",
-          "Serverless",
-          "Clusters"
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": true,
+        "crypto_processor": "Crypto.com",
+        "crypto_kyc_required": true,
+        "reseller_workarounds": [
+          "Oplatym.ru",
+          "Zarub",
+          "Mehbit",
+          "SolCard"
         ],
-        "persistence": "network_volumes",
-        "ssh": true,
-        "jupyter": true,
-        "http_proxy": true,
-        "regions": 30,
-        "templates": true,
-        "custom_containers": true,
-        "volume_price_usd_gb_mo": 0.05,
-        "volume_price_usd_gb_mo_high_perf": 0.14,
-        "container_disk_price_usd_gb_mo": 0.1,
-        "sla": "99.9% (Secure Cloud)",
-        "website": "https://www.runpod.io"
+        "startup_credits_starter_usd": 1000,
+        "startup_credits_venture_usd": 5000,
+        "startup_credits_growth_bonus_usd": 25000,
+        "growth_commit_usd": 50000,
+        "rtx4090_community_usd_hr": 0.34,
+        "rtx4090_secure_usd_hr": 0.89,
+        "billing": "per-second prepaid credits",
+        "auto_pay_crypto": false,
+        "evidence_type": "MEASURED"
       },
       "source_urls": [
-        "https://www.runpod.io"
+        "https://docs.runpod.io/accounts-billing/billing",
+        "https://runpod.io/startup-program",
+        "https://dtf.ru/howto/5155842-oplata-runpod-v-rossii-i-belarusi",
+        "https://www.solcard.cc/blog/pay-runpod-with-crypto"
       ],
       "confidence": 9.0,
       "created_at": "2026-11-30T04:56:19.103874Z",
-      "updated_at": "2026-11-30T05:14:04.168673Z"
+      "updated_at": "2026-11-30T05:51:18.266616Z"
     },
     {
       "id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
@@ -139,7 +143,7 @@
       "id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
       "type": "Hardware",
       "name": "A100 80GB",
-      "canonical_name": "a100_80gb",
+      "canonical_name": "deprecated:a100_80gb",
       "description": "Datacenter GPU, 80GB VRAM, Ampere architecture",
       "attributes": {
         "vram_gb": 80,
@@ -147,12 +151,14 @@
         "cuda_capability": "8.0",
         "tflops_fp32": 19.5,
         "tflops_tensor": 312,
-        "memory_bandwidth_gbps": 2039
+        "memory_bandwidth_gbps": 2039,
+        "merged_into": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [
         "https://www.nvidia.com/en-us/data-center/a100/"
       ],
-      "confidence": 10.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T04:58:37.207242Z",
       "updated_at": "2026-11-30T05:00:12.483910Z"
     },
@@ -221,18 +227,20 @@
       "id": "1abfed35-3751-4699-a628-1d251862faa0",
       "type": "Hardware",
       "name": "V100 32GB",
-      "canonical_name": "v100_32gb",
+      "canonical_name": "deprecated:v100_32gb",
       "description": "Volta datacenter GPU",
       "attributes": {
         "vram_gb": 32,
         "architecture": "Volta",
-        "cloud_price_range": "0.20-0.24"
+        "cloud_price_range": "0.20-0.24",
+        "merged_into": "f6b56502-cf61-462f-8c0b-8fe82dbe6736",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [
         "https://vast.ai/pricing",
         "https://www.paperspace.com/pricing"
       ],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T04:58:37.207242Z",
       "updated_at": "2026-11-30T05:08:46.483805Z"
     },
@@ -260,138 +268,136 @@
       "id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
       "type": "Hardware",
       "name": "A10G 24GB",
-      "canonical_name": "a10g_24gb",
+      "canonical_name": "deprecated:a10g_24gb",
       "description": "Datacenter GPU, 24GB VRAM, Ampere architecture (GCP/AWS)",
       "attributes": {
         "vram_gb": 24,
         "architecture": "Ampere",
         "cuda_capability": "8.0",
         "tflops_fp32": 31.2,
-        "tflops_tensor": 249
+        "tflops_tensor": 249,
+        "merged_into": "5e158e22-44dd-4ef7-a945-431a994f7609",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [
         "https://cloud.google.com/compute/docs/gpus"
       ],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T04:58:37.207242Z",
       "updated_at": "2026-11-30T05:00:12.483910Z"
     },
     {
       "id": "0c951349-f732-4ca9-ae90-3dd1d3874e73",
-      "type": "Service",
+      "type": "Concept",
       "name": "Vast.ai",
       "canonical_name": "vastai",
-      "description": "Vast.ai",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "marketplace": true,
-        "tiers": [
-          "On-Demand",
-          "Interruptible",
-          "Reserved"
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": true,
+        "crypto_processors": [
+          "BitPay",
+          "Crypto.com"
         ],
-        "persistence": "volumes",
-        "ssh": true,
-        "jupyter": true,
-        "reliability_scoring": true,
-        "dlperf_benchmark": true,
-        "cli": "vastai",
-        "min_runtime_before_preemption_min": 30,
-        "sla": "Variable (host-dependent)",
-        "website": "https://vast.ai"
+        "crypto_kyc_required": false,
+        "reseller_workarounds": [
+          "Oplatym.ru",
+          "IZIPAY",
+          "Zarub"
+        ],
+        "startup_credits_max_usd": 2500,
+        "startup_credits_type": "spend_match",
+        "rtx4090_marketplace_usd_hr": 0.37,
+        "billing": "per-second prepaid credits",
+        "auto_pay_crypto": false,
+        "evidence_type": "MEASURED"
       },
       "source_urls": [
-        "https://vast.ai"
+        "https://docs.vast.ai/guides/reference/billing",
+        "https://dtf.ru/howto/5087955-oplata-vast-ai-v-rossii-i-belarusi",
+        "https://www.solcard.cc/blog/pay-vast-ai-with-crypto"
       ],
       "confidence": 9.0,
       "created_at": "2026-11-30T04:58:39.259186Z",
-      "updated_at": "2026-11-30T05:14:04.405855Z"
+      "updated_at": "2026-11-30T05:51:18.508265Z"
     },
     {
       "id": "590fb2d0-b464-49c4-85ee-6c140e5c7556",
-      "type": "Service",
+      "type": "Concept",
       "name": "Lambda Labs",
       "canonical_name": "lambda_labs",
-      "description": "Lambda Labs",
+      "description": "",
       "attributes": {
-        "billing": "per_hour",
-        "tiers": [
-          "On-Demand",
-          "Reserved"
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": false,
+        "payment_methods": [
+          "credit_card",
+          "invoice",
+          "wire"
         ],
-        "persistence": "persistent_storage",
-        "jupyter_1click": true,
-        "lambda_stack": true,
-        "regions": [
-          "US",
-          "EU"
-        ],
-        "website": "https://lambdalabs.com"
+        "startup_credits_research_usd": 5000,
+        "startup_credits_yc_usd": 20000,
+        "startup_credits_nvidia_inception_usd": 1000,
+        "rtx4090_usd_hr": "not_offered",
+        "a100_80gb_usd_hr": 3.19,
+        "h100_sxm_usd_hr": 4.29,
+        "billing": "per-minute",
+        "evidence_type": "REPORTED"
       },
       "source_urls": [
-        "https://lambdalabs.com"
+        "https://lambda.ai/pricing",
+        "https://lordofpearls.xyz/blog/best-h100-cloud-gpu-providers-2026",
+        "https://china-llm.com/provider/lambda-labs"
       ],
-      "confidence": 9.0,
+      "confidence": 8.0,
       "created_at": "2026-11-30T04:58:39.259186Z",
-      "updated_at": "2026-11-30T05:14:05.201887Z"
+      "updated_at": "2026-11-30T05:51:18.665453Z"
     },
     {
       "id": "b59d0953-f895-4d78-9bd9-fb51800dcc68",
-      "type": "Service",
+      "type": "Concept",
       "name": "Jarvis Labs",
       "canonical_name": "jarvis_labs",
-      "description": "Jarvis Labs",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "tiers": [
-          "On-Demand",
-          "Spot"
-        ],
-        "persistence": "disks_filesystems",
-        "ssh": true,
-        "jupyter": true,
-        "vscode": true,
-        "regions": [
-          "India (Noida)"
-        ],
-        "free_egress_in_region": true,
-        "storage_price_usd_gb_mo": 0.1,
-        "website": "https://jarvislabs.ai"
+        "based_in": "India",
+        "accepts_russian_cards": "unknown",
+        "accepts_crypto": "unknown",
+        "prepaid_wallet": true,
+        "h100_usd_hr_from": 0.39,
+        "evidence_type": "INFERRED"
       },
       "source_urls": [
-        "https://jarvislabs.ai"
+        "https://jarvislabs.ai/",
+        "https://www.digitalocean.com/resources/articles/gpu-rental-for-ai-projects"
       ],
-      "confidence": 9.0,
+      "confidence": 5.0,
       "created_at": "2026-11-30T04:58:39.259186Z",
-      "updated_at": "2026-11-30T05:14:05.022829Z"
+      "updated_at": "2026-11-30T05:51:20.381810Z"
     },
     {
       "id": "dc53bf26-c556-4709-be59-6179f4173bfe",
-      "type": "Service",
+      "type": "Concept",
       "name": "Massed Compute",
       "canonical_name": "massed_compute",
-      "description": "Massed Compute",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "tiers": [
-          "On-Demand"
-        ],
-        "persistence": "storage",
-        "bare_metal": true,
-        "clusters": true,
-        "infinitiband": true,
-        "regions": [
-          "US (Las Vegas)"
-        ],
-        "nvidia_partner": true,
-        "website": "https://massedcompute.com"
+        "accepts_russian_cards": false,
+        "accepts_crypto": true,
+        "crypto_type": "direct P2P",
+        "crypto_kyc_required": false,
+        "h100_usd_hr": 2.32,
+        "evidence_type": "MEASURED"
       },
       "source_urls": [
-        "https://massedcompute.com"
+        "https://vm-docs.massedcompute.com/docs/billing/crypto/overview",
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto"
       ],
-      "confidence": 9.0,
+      "confidence": 8.0,
       "created_at": "2026-11-30T04:58:39.259186Z",
-      "updated_at": "2026-11-30T05:14:05.410783Z"
+      "updated_at": "2026-11-30T05:51:20.016809Z"
     },
     {
       "id": "a1589e6f-dbfe-498b-8cb1-f494199454d1",
@@ -452,22 +458,24 @@
     },
     {
       "id": "719a7469-0a2b-4f2a-8f26-3d87afc224f6",
-      "type": "Service",
+      "type": "Concept",
       "name": "FluidStack",
       "canonical_name": "fluidstack",
-      "description": "Consumer GPUs + datacenter, per-hour, VPN access",
+      "description": "",
       "attributes": {
-        "billing": "per_hour",
-        "consumer_gpus": true,
-        "datacenter_gpus": true,
-        "vpn": true
+        "accepts_russian_cards": "unknown",
+        "accepts_crypto": "unknown",
+        "sales_led": true,
+        "public_pricing": false,
+        "evidence_type": "INFERRED"
       },
       "source_urls": [
-        "https://fluidstack.io/pricing"
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto",
+        "https://saturncloud.io/reports/gpu-cloud-comparison-report"
       ],
-      "confidence": 8.0,
+      "confidence": 5.0,
       "created_at": "2026-11-30T04:58:39.260291Z",
-      "updated_at": "2026-11-30T05:00:14.738313Z"
+      "updated_at": "2026-11-30T05:51:20.176392Z"
     },
     {
       "id": "df01398e-ae9b-4abe-853e-f61e7001dc5b",
@@ -491,32 +499,27 @@
     },
     {
       "id": "62faeab0-d86d-4c56-9730-63d5ea9c3d89",
-      "type": "Service",
+      "type": "Concept",
       "name": "SaladCloud",
       "canonical_name": "saladcloud",
-      "description": "SaladCloud",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "tiers": [
-          "High",
-          "Medium",
-          "Low",
-          "Lowest (Batch)"
-        ],
-        "distributed": true,
-        "consumer_gpus": true,
-        "persistence": "none",
-        "preemptible": true,
-        "container_based": true,
-        "virtual_kubelet": true,
-        "website": "https://salad.com"
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "fiat_only": true,
+        "gpu_class": "consumer RTX only",
+        "lowest_usd_hr": 0.015,
+        "billing": "per-second",
+        "soc2_certified": true,
+        "evidence_type": "REPORTED"
       },
       "source_urls": [
-        "https://salad.com"
+        "https://www.bestcloudmining.net/providers/salad",
+        "https://salad.com/pricing"
       ],
-      "confidence": 9.0,
+      "confidence": 8.0,
       "created_at": "2026-11-30T04:58:39.260291Z",
-      "updated_at": "2026-11-30T05:14:05.829962Z"
+      "updated_at": "2026-11-30T05:51:20.619027Z"
     },
     {
       "id": "94f5199d-f767-4f0a-bd1a-1732fc57c1ce",
@@ -1273,32 +1276,25 @@
     },
     {
       "id": "f8c89ca5-814a-4c43-b917-427dffbc75d3",
-      "type": "Model",
+      "type": "Concept",
       "name": "Depth-Anything-V2 Small",
       "canonical_name": "depth-anything-v2_small",
-      "description": "Depth-Anything-V2 Small - monocular_depth_estimation, 0.5 GB",
+      "description": "",
       "attributes": {
-        "task": "monocular_depth_estimation",
-        "size_gb": 0.5,
-        "vram_fp16_gb": 0.8,
-        "vram_int8_gb": 0.4,
-        "github_repo": "https://github.com/DepthAnything/Depth-Anything-V2",
-        "huggingface_id": "depth-anything/Depth-Anything-V2-Small",
-        "checkpoint": "depth_anything_v2_vits.pth",
-        "params_m": 24.8,
-        "precision_support": [
-          "fp16",
-          "int8"
-        ],
-        "encoder": "ViT-S"
+        "repo": "DepthAnything/Depth-Anything-V2",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "params": "24.8M",
+        "vram_est_gb": 2,
+        "evidence_type": "MEASURED"
       },
       "source_urls": [
-        "https://github.com/DepthAnything/Depth-Anything-V2",
-        "https://huggingface.co/depth-anything/Depth-Anything-V2-Small"
+        "https://github.com/DepthAnything/Depth-Anything-V2/blob/main/LICENSE",
+        "https://github.com/DepthAnything/Depth-Anything-V2"
       ],
-      "confidence": 9.5,
+      "confidence": 10.0,
       "created_at": "2026-11-30T04:58:46.044859Z",
-      "updated_at": "2026-11-30T05:14:03.414456Z"
+      "updated_at": "2026-11-30T05:51:26.111361Z"
     },
     {
       "id": "f5139484-58a6-4e85-a355-db62a5ef2aa9",
@@ -2129,20 +2125,22 @@
       "id": "acd6ef43-e713-4131-8850-24334227243b",
       "type": "Hardware",
       "name": "B200 192GB",
-      "canonical_name": "b200_192gb",
+      "canonical_name": "deprecated:b200_192gb",
       "description": "Blackwell datacenter GPU",
       "attributes": {
         "vram_gb": 192,
         "architecture": "Blackwell",
         "hbm3e": true,
-        "cloud_price_range": "6.00-8.99"
+        "cloud_price_range": "6.00-8.99",
+        "merged_into": "78dcfb43-54a5-49fa-8eb5-743bcff11cc8",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [
         "https://www.hyperstack.cloud/gpu-pricing",
         "https://www.runpod.io/pricing",
         "https://massedcompute.com/pricing"
       ],
-      "confidence": 8.5,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:08:46.483805Z",
       "updated_at": "2026-11-30T05:08:46.483805Z"
     },
@@ -2725,7 +2723,7 @@
       "id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
       "type": "Hardware",
       "name": "NVIDIA RTX 3090",
-      "canonical_name": "nvidia_rtx_3090",
+      "canonical_name": "deprecated:nvidia_rtx_3090",
       "description": "NVIDIA RTX 3090 - Ampere architecture, 24 GB VRAM",
       "attributes": {
         "vram_gb": 24,
@@ -2741,10 +2739,12 @@
         "price_vast_ondemand_usd_hr": 0.4,
         "price_jarvis_ondemand_usd_hr": 0.41,
         "price_jarvis_spot_usd_hr": 0.29,
-        "price_salad_lowest_usd_hr": 0.1
+        "price_salad_lowest_usd_hr": 0.1,
+        "merged_into": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:45.707042Z",
       "updated_at": "2026-11-30T05:13:59.470718Z"
     },
@@ -2752,7 +2752,7 @@
       "id": "86d13e18-a364-446d-a367-e40496c6af19",
       "type": "Hardware",
       "name": "NVIDIA RTX 4090",
-      "canonical_name": "nvidia_rtx_4090",
+      "canonical_name": "deprecated:nvidia_rtx_4090",
       "description": "NVIDIA RTX 4090 - Ada Lovelace architecture, 24 GB VRAM",
       "attributes": {
         "vram_gb": 24,
@@ -2769,10 +2769,12 @@
         "price_jarvis_ondemand_usd_hr": 0.89,
         "price_jarvis_spot_usd_hr": 0.5,
         "price_salad_lowest_usd_hr": 0.16,
-        "price_beam_serverless_usd_hr": 0.69
+        "price_beam_serverless_usd_hr": 0.69,
+        "merged_into": "96601326-2b78-43e1-a67e-aae278bd4f6d",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:45.967252Z",
       "updated_at": "2026-11-30T05:13:59.652902Z"
     },
@@ -2800,7 +2802,7 @@
       "id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
       "type": "Hardware",
       "name": "NVIDIA RTX A6000",
-      "canonical_name": "nvidia_rtx_a6000",
+      "canonical_name": "deprecated:nvidia_rtx_a6000",
       "description": "NVIDIA RTX A6000 - Ampere architecture, 48 GB VRAM",
       "attributes": {
         "vram_gb": 48,
@@ -2812,10 +2814,12 @@
         "price_runpod_community_usd_hr": 0.33,
         "price_massed_ondemand_usd_hr": 0.57,
         "price_hyperstack_ondemand_usd_hr": 0.5,
-        "price_paperspace_ondemand_usd_hr": 1.1
+        "price_paperspace_ondemand_usd_hr": 1.1,
+        "merged_into": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:46.767603Z",
       "updated_at": "2026-11-30T05:14:00.081249Z"
     },
@@ -2846,7 +2850,7 @@
       "id": "60443285-fb56-4434-8feb-1f2083182ee4",
       "type": "Hardware",
       "name": "NVIDIA L4",
-      "canonical_name": "nvidia_l4",
+      "canonical_name": "deprecated:nvidia_l4",
       "description": "NVIDIA L4 - Ada Lovelace architecture, 24 GB VRAM",
       "attributes": {
         "vram_gb": 24,
@@ -2859,10 +2863,12 @@
         "price_modal_serverless_usd_hr": 0.8,
         "price_hf_spaces_usd_hr": 0.8,
         "price_jarvis_ondemand_usd_hr": 0.44,
-        "price_jarvis_spot_usd_hr": 0.29
+        "price_jarvis_spot_usd_hr": 0.29,
+        "merged_into": "8021abe5-b4a7-4953-9d0b-d385f148d770",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:47.209126Z",
       "updated_at": "2026-11-30T05:14:00.529031Z"
     },
@@ -2894,7 +2900,7 @@
       "id": "b34509b2-2adf-424f-859d-60adfafbedbe",
       "type": "Hardware",
       "name": "NVIDIA A100 40GB",
-      "canonical_name": "nvidia_a100_40gb",
+      "canonical_name": "deprecated:nvidia_a100_40gb",
       "description": "NVIDIA A100 40GB - Ampere architecture, 40 GB VRAM",
       "attributes": {
         "vram_gb": 40,
@@ -2906,10 +2912,12 @@
         "price_runpod_community_usd_hr": 1.19,
         "price_lambda_ondemand_usd_hr": 1.5,
         "price_modal_serverless_usd_hr": 2.1,
-        "price_hyperstack_ondemand_usd_hr": 1.35
+        "price_hyperstack_ondemand_usd_hr": 1.35,
+        "merged_into": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:47.691572Z",
       "updated_at": "2026-11-30T05:14:00.951795Z"
     },
@@ -2917,7 +2925,7 @@
       "id": "5114bf70-d764-484f-bb39-5ecd0005a780",
       "type": "Hardware",
       "name": "NVIDIA A100 80GB",
-      "canonical_name": "nvidia_a100_80gb",
+      "canonical_name": "deprecated:nvidia_a100_80gb",
       "description": "NVIDIA A100 80GB - Ampere architecture, 80 GB VRAM",
       "attributes": {
         "vram_gb": 80,
@@ -2933,10 +2941,12 @@
         "price_hyperstack_ondemand_usd_hr": 1.6,
         "price_massed_ondemand_usd_hr": 1.39,
         "price_paperspace_ondemand_usd_hr": 2.24,
-        "price_replicate_usd_hr": 5.04
+        "price_replicate_usd_hr": 5.04,
+        "merged_into": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:47.897115Z",
       "updated_at": "2026-11-30T05:14:01.131710Z"
     },
@@ -2944,7 +2954,7 @@
       "id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
       "type": "Hardware",
       "name": "NVIDIA H100 80GB",
-      "canonical_name": "nvidia_h100_80gb",
+      "canonical_name": "deprecated:nvidia_h100_80gb",
       "description": "NVIDIA H100 80GB - Hopper architecture, 80 GB VRAM",
       "attributes": {
         "vram_gb": 80,
@@ -2966,10 +2976,12 @@
         "price_paperspace_ondemand_usd_hr": 3.09,
         "price_replicate_usd_hr": 5.49,
         "price_beam_ondemand_usd_hr": 2.75,
-        "price_digitalocean_ondemand_usd_hr": 4.41
+        "price_digitalocean_ondemand_usd_hr": 4.41,
+        "merged_into": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:48.092085Z",
       "updated_at": "2026-11-30T05:14:01.317833Z"
     },
@@ -3024,7 +3036,7 @@
       "id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
       "type": "Hardware",
       "name": "NVIDIA T4",
-      "canonical_name": "nvidia_t4",
+      "canonical_name": "deprecated:nvidia_t4",
       "description": "NVIDIA T4 - Turing architecture, 16 GB VRAM",
       "attributes": {
         "vram_gb": 16,
@@ -3038,10 +3050,12 @@
         "price_replicate_usd_hr": 0.81,
         "price_aws_spot_usd_hr": 0.13,
         "price_gcp_preemptible_usd_hr": 0.11,
-        "price_azure_spot_usd_hr": 0.12
+        "price_azure_spot_usd_hr": 0.12,
+        "merged_into": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:48.728619Z",
       "updated_at": "2026-11-30T05:14:01.948511Z"
     },
@@ -3049,7 +3063,7 @@
       "id": "6291f0af-a195-4988-9783-c3e6fb1e6005",
       "type": "Hardware",
       "name": "NVIDIA V100 16GB",
-      "canonical_name": "nvidia_v100_16gb",
+      "canonical_name": "deprecated:nvidia_v100_16gb",
       "description": "NVIDIA V100 16GB - Volta architecture, 16 GB VRAM",
       "attributes": {
         "vram_gb": 16,
@@ -3059,10 +3073,12 @@
         "sm_version": "7.0",
         "price_aws_spot_usd_hr": 0.9,
         "price_gcp_preemptible_usd_hr": 0.74,
-        "price_paperspace_ondemand_usd_hr": 2.3
+        "price_paperspace_ondemand_usd_hr": 2.3,
+        "merged_into": "f6b56502-cf61-462f-8c0b-8fe82dbe6736",
+        "deprecated_reason": "duplicate entity merged by dedupe_kb.py; no data deleted"
       },
       "source_urls": [],
-      "confidence": 9.0,
+      "confidence": 3.0,
       "created_at": "2026-11-30T05:11:48.941210Z",
       "updated_at": "2026-11-30T05:14:02.116333Z"
     },
@@ -3153,29 +3169,24 @@
     },
     {
       "id": "3b1b01aa-9d81-4c09-998a-f79558c11e59",
-      "type": "Model",
-      "name": "MediaPipe Face Landmarker",
+      "type": "Concept",
+      "name": "MediaPipe face_landmarker",
       "canonical_name": "mediapipe_face_landmarker",
-      "description": "MediaPipe Face Landmarker - face_landmark_detection, 0.004 GB",
+      "description": "",
       "attributes": {
-        "task": "face_landmark_detection",
-        "size_gb": 0.004,
-        "vram_fp16_gb": 0.01,
-        "vram_int8_gb": 0.01,
-        "github_repo": "https://github.com/google/mediapipe",
-        "precision_support": [
-          "fp16",
-          "int8",
-          "fp32"
-        ],
-        "notes": "Negligible VRAM; runs on CPU or GPU"
+        "repo": "google-ai-edge/mediapipe",
+        "license": "Apache-2.0 (per maintainer)",
+        "commercial_use": true,
+        "bundle_license_clarity": "maintainer confirms Apache-2.0 for face_landmarker.task",
+        "evidence_type": "REPORTED"
       },
       "source_urls": [
-        "https://github.com/google/mediapipe"
+        "https://github.com/google-ai-edge/mediapipe/issues/6355",
+        "https://docs.comfy.org/tutorials/utility/face-detection/mediapipe"
       ],
-      "confidence": 9.5,
+      "confidence": 8.0,
       "created_at": "2026-11-30T05:11:50.539311Z",
-      "updated_at": "2026-11-30T05:14:03.772795Z"
+      "updated_at": "2026-11-30T05:51:29.166987Z"
     },
     {
       "id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
@@ -3216,30 +3227,29 @@
     },
     {
       "id": "a5d130ff-8021-49e1-b534-6c1378663899",
-      "type": "Service",
+      "type": "Concept",
       "name": "Modal",
       "canonical_name": "modal",
-      "description": "Modal",
+      "description": "",
       "attributes": {
-        "billing": "per_second",
-        "serverless": true,
-        "persistence": "modal_volumes",
-        "python_sdk": true,
-        "cold_start_sec": 10,
-        "autoscale": true,
-        "max_containers": 1000000,
-        "max_gpu_concurrency_starter": 10,
-        "max_gpu_concurrency_team": 50,
-        "free_credits_monthly_usd": 30,
-        "free_network_egress_tib_mo": 1,
-        "website": "https://modal.com"
+        "accepts_russian_cards": false,
+        "accepts_mir": false,
+        "accepts_crypto": false,
+        "free_tier_monthly_usd": 30,
+        "academic_credits_max_usd": 10000,
+        "startup_credits_published": false,
+        "h100_usd_hr": 3.95,
+        "billing": "per-second serverless",
+        "evidence_type": "MEASURED"
       },
       "source_urls": [
-        "https://modal.com"
+        "https://modal.com/pricing",
+        "https://www.beam.cloud/blog/modal-pricing-explained",
+        "https://thegrantindex.com/guides/free-gpu-credits-for-startups"
       ],
-      "confidence": 9.0,
+      "confidence": 8.0,
       "created_at": "2026-11-30T05:11:51.447452Z",
-      "updated_at": "2026-11-30T05:14:04.599453Z"
+      "updated_at": "2026-11-30T05:51:18.860171Z"
     },
     {
       "id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
@@ -3320,35 +3330,822 @@
     },
     {
       "id": "1a7c4797-ff45-448b-b74d-553208cb66a4",
-      "type": "Service",
+      "type": "Concept",
       "name": "Google Colab",
       "canonical_name": "google_colab",
-      "description": "Google Colab",
+      "description": "",
       "attributes": {
-        "billing": "compute_units",
-        "free_tier": true,
-        "pro_price_usd_mo": 9.99,
-        "pro_plus_price_usd_mo": 49.99,
-        "max_session_hr": 12,
-        "idle_timeout_min": 90,
-        "background_execution_free": false,
-        "background_execution_pro_plus": true,
-        "persistence": "google_drive_gcs",
-        "gpu_types": [
-          "T4",
-          "V100",
-          "A100",
-          "L4"
-        ],
-        "enterprise_integration": "vertex_ai",
-        "website": "https://colab.research.google.com"
+        "accepts_russian_cards": true,
+        "payment_via": "Google Pay / Google Play",
+        "free_tier_gpu": "T4 (when available)",
+        "free_session_hours": 12,
+        "pro_price_usd_month": 9.99,
+        "compute_units_per_100": 9.99,
+        "evidence_type": "REPORTED"
       },
       "source_urls": [
-        "https://colab.research.google.com"
+        "https://gpuperhour.com/blog/free-cloud-gpus-and-credits",
+        "https://www.aquanode.io/blog/google-colab-alternatives"
+      ],
+      "confidence": 8.0,
+      "created_at": "2026-11-30T05:11:54.122907Z",
+      "updated_at": "2026-11-30T05:51:19.076995Z"
+    },
+    {
+      "id": "3d88a6dc-bc7e-43ce-a3ec-aae5e2084bd9",
+      "type": "Concept",
+      "name": "Kaggle Notebooks",
+      "canonical_name": "kaggle_notebooks",
+      "description": "",
+      "attributes": {
+        "free_tier_gpu": "T4/P100",
+        "free_weekly_hours": 30,
+        "payment_required": false,
+        "storage_gb": 20,
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://gpuperhour.com/blog/free-cloud-gpus-and-credits"
       ],
       "confidence": 9.0,
-      "created_at": "2026-11-30T05:11:54.122907Z",
-      "updated_at": "2026-11-30T05:14:07.259254Z"
+      "created_at": "2026-11-30T05:51:19.270329Z",
+      "updated_at": "2026-11-30T05:51:19.270329Z"
+    },
+    {
+      "id": "1ba71177-211c-41ea-8477-83dd643cdb7a",
+      "type": "Concept",
+      "name": "Paperspace (DigitalOcean)",
+      "canonical_name": "paperspace_(digitalocean)",
+      "description": "",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "free_tier_gpu": "M4000",
+        "free_session_hours": 6,
+        "h100_usd_hr": 5.95,
+        "a100_80gb_usd_hr": 3.18,
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://docs.digitalocean.com/products/paperspace",
+        "https://fastero.com/blog/paperspace-gradient"
+      ],
+      "confidence": 8.0,
+      "created_at": "2026-11-30T05:51:19.509711Z",
+      "updated_at": "2026-11-30T05:51:19.509711Z"
+    },
+    {
+      "id": "819ff5d3-03ad-41ad-bb5a-7aa87198d855",
+      "type": "Concept",
+      "name": "Hyperstack",
+      "canonical_name": "hyperstack",
+      "description": "",
+      "attributes": {
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_processor": "Stripe (prepaid)",
+        "h100_usd_hr_range": "1.90-2.40",
+        "a100_usd_hr_range": "1.35-1.60",
+        "regions": [
+          "CANADA-1",
+          "NORWAY-1",
+          "US-1"
+        ],
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://www.findhost.app/hyperstack",
+        "https://www.hyperstack.cloud/blog/comparison/cloud-gpu-rental-platforms",
+        "https://gpuwithcrypto.com/rent-gpu-with-crypto"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:19.744650Z",
+      "updated_at": "2026-11-30T05:51:19.744650Z"
+    },
+    {
+      "id": "407bc98f-b36a-48a2-82b0-7a024537e2a4",
+      "type": "Concept",
+      "name": "AutoDL",
+      "canonical_name": "autodl",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": false,
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": [
+          "WeChat Pay",
+          "Alipay",
+          "UnionPay",
+          "Corporate wire (SWIFT)",
+          "PayPal (coming soon)"
+        ],
+        "rtx3090_cny_hr": 1.32,
+        "rtx4090_cny_hr": 1.88,
+        "a100_80gb_cny_hr": 5.98,
+        "billing": "per-second",
+        "spot_discount": "40-60% off midnight-6am Beijing",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://www.autodl.com/",
+        "https://www.autodl.com/docs/price",
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026",
+        "https://rackrate.org/providers/autodl"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:20.793901Z",
+      "updated_at": "2026-11-30T05:51:20.793901Z"
+    },
+    {
+      "id": "3900cd51-cb2b-47c6-b64b-9a059a2ce749",
+      "type": "Concept",
+      "name": "恒源云 (Gpushare)",
+      "canonical_name": "恒源云_(gpushare)",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "english_docs_url": "https://en.gpushare.com/",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": [
+          "Alipay",
+          "WeChat Pay",
+          "UnionPay",
+          "International wire (SWIFT)"
+        ],
+        "rtx3090_cny_hr": 1.62,
+        "rtx4090_cny_hr": 1.87,
+        "a100_80gb_cny_hr": 10.75,
+        "billing": "per-second + weekly/monthly/yearly",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://gpushare.com/",
+        "https://en.gpushare.com/",
+        "https://en.gpushare.com/docs",
+        "https://rentgpu.link/en/posts/autodl-vs-gpushare-vs-matpool"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:21.015879Z",
+      "updated_at": "2026-11-30T05:51:21.015879Z"
+    },
+    {
+      "id": "9716a04f-71b7-4545-bc8a-79714508bce6",
+      "type": "Concept",
+      "name": "Featurize",
+      "canonical_name": "featurize",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "english_site": "https://www.featurize.ai/",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": [
+          "Alipay",
+          "WeChat Pay",
+          "UnionPay"
+        ],
+        "rtx3090_cny_hr": 1.62,
+        "rtx4090_cny_hr": 1.87,
+        "rtx4090_usd_hr": 0.38,
+        "billing": "per-minute",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://featurize.cn/",
+        "https://www.featurize.ai/",
+        "https://www.featurize.ai/gpupricing",
+        "https://github.com/Han-1413141/awesome-compute-access/blob/main/docs/programs/featurize-gpu.md"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:21.191791Z",
+      "updated_at": "2026-11-30T05:51:21.191791Z"
+    },
+    {
+      "id": "c1988697-e5d8-49c7-a242-1801ce9c7dde",
+      "type": "Concept",
+      "name": "优云智算 (UCloud)",
+      "canonical_name": "优云智算_(ucloud)",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "public_company": "UCloud (科创板 688158)",
+        "accepts_russian_cards": false,
+        "accepts_crypto": false,
+        "payment_methods": [
+          "Alipay",
+          "WeChat Pay",
+          "International wire (SWIFT to Bank of Ningbo)"
+        ],
+        "rtx3090_cny_hr": 1.19,
+        "rtx4090_cny_hr": 1.92,
+        "a100_80gb_cny_hr": 10.75,
+        "trial_9_9_cny_day": true,
+        "student_discount": "1.4x off",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://www.compshare.cn/price-list",
+        "https://www.ucloud.cn/yun/articles/2768",
+        "https://www.ucloud.cn/site/active/gpu.html"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:21.507366Z",
+      "updated_at": "2026-11-30T05:51:21.507366Z"
+    },
+    {
+      "id": "064b5a85-37c0-4daf-8d18-37a59893e3c0",
+      "type": "Concept",
+      "name": "阿里云 PAI",
+      "canonical_name": "阿里云_pai",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "consumer_gpus": false,
+        "a100_usd_hr_est": 4.79,
+        "optimized_for": "Qwen inference",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:21.709660Z",
+      "updated_at": "2026-11-30T05:51:21.709660Z"
+    },
+    {
+      "id": "ba1381cc-6998-425a-970d-7a317e620d5c",
+      "type": "Concept",
+      "name": "腾讯云 TI-ONE",
+      "canonical_name": "腾讯云_ti-one",
+      "description": "",
+      "attributes": {
+        "country": "China",
+        "english_ui": true,
+        "rtx4090_cny_hr": 16.51,
+        "a100_40gb_cny_hr": 31.5,
+        "includes_software_fee": true,
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://www.promptquorum.com/local-llms/alibaba-cloud-vs-tencent-cloud-gpu-ai-2026",
+        "https://www.ucloud.cn/yun/articles/2892"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:21.914797Z",
+      "updated_at": "2026-11-30T05:51:21.914797Z"
+    },
+    {
+      "id": "4bf2a069-757b-4cb4-be65-1bb52d9611c1",
+      "type": "Concept",
+      "name": "Zarub",
+      "canonical_name": "zarub",
+      "description": "",
+      "attributes": {
+        "type": "virtual_card_service",
+        "target_users": "Russian",
+        "funding_method": "SBP / Russian bank cards (RUB)",
+        "card_bin_countries": [
+          "Singapore",
+          "UK"
+        ],
+        "auto_renewal": true,
+        "self_reported_runpod_payments": 15000,
+        "self_reported_vast_payments": 6000,
+        "compliance_risk": "gray_zone (Crystal Intelligence flags sanctions exposure)",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://crystalintelligence.com/investigations/crypto-card-compliance-western-ai-access",
+        "https://zarub.io/"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:22.151503Z",
+      "updated_at": "2026-11-30T05:51:22.151503Z"
+    },
+    {
+      "id": "fa4782b9-04d8-48f5-8e44-870675e1a98c",
+      "type": "Concept",
+      "name": "Oplatym.ru",
+      "canonical_name": "oplatymru",
+      "description": "",
+      "attributes": {
+        "type": "reseller_service",
+        "target_users": "Russian",
+        "methods": [
+          "specialist_logs_in",
+          "remote_access_user_types"
+        ],
+        "fee_rub": "350-1000+ (tiered by amount), ~5-20% for large",
+        "time_minutes": "15-60",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://dtf.ru/howto/5155842-oplata-runpod-v-rossii-i-belarusi",
+        "https://vc.ru/services/3035006-sposoby-oplaty-runpod-iz-rossii"
+      ],
+      "confidence": 8.0,
+      "created_at": "2026-11-30T05:51:22.372492Z",
+      "updated_at": "2026-11-30T05:51:22.372492Z"
+    },
+    {
+      "id": "16133c50-ff00-41df-b2ec-6631f258a19e",
+      "type": "Concept",
+      "name": "Mehbit / SolCard / IZIPAY",
+      "canonical_name": "mehbit___solcard___izipay",
+      "description": "",
+      "attributes": {
+        "type": "crypto_funded_virtual_card",
+        "card_networks": [
+          "Mastercard (Singapore)",
+          "Mastercard (UK)"
+        ],
+        "funding": "USDT/USDC/ETH/BNB/SOL/etc",
+        "issuance_fee_usdt": "9.99-20",
+        "load_fee_pct": 5,
+        "txn_fee_usdt": 0.35,
+        "vat_pct": "9-20% by country",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://mehbit.com/en/services/cloud-hosting/runpod",
+        "https://www.solcard.cc/blog/pay-runpod-with-crypto",
+        "https://izipay.me/blog/pay-vast-ai-with-crypto-usdt"
+      ],
+      "confidence": 8.0,
+      "created_at": "2026-11-30T05:51:22.597277Z",
+      "updated_at": "2026-11-30T05:51:22.597277Z"
+    },
+    {
+      "id": "716ffe8f-6a90-4a62-bf7a-5aec547b1987",
+      "type": "Concept",
+      "name": "MatAnyone2",
+      "canonical_name": "matanyone2",
+      "description": "",
+      "attributes": {
+        "repo": "pq-yang/MatAnyone2",
+        "license": "NTU S-Lab License 1.0",
+        "commercial_use": false,
+        "license_text": "Redistribution and use for non-commercial purpose only. Commercial use requires permission from authors.",
+        "authors_contact": [
+          "peiqingyang99@outlook.com",
+          "shangchenzhou@gmail.com",
+          "ccloy@ntu.edu.sg"
+        ],
+        "paper": "CVPR 2026 Highlight",
+        "vram_est_gb": "8-12",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/pq-yang/MatAnyone2/blob/main/LICENSE.txt",
+        "https://github.com/pq-yang/MatAnyone2"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:22.804826Z",
+      "updated_at": "2026-11-30T05:51:22.804826Z"
+    },
+    {
+      "id": "1fce38f8-021c-46b1-a3c9-27e44dbe59bd",
+      "type": "Concept",
+      "name": "GroundingDINO",
+      "canonical_name": "groundingdino",
+      "description": "",
+      "attributes": {
+        "repo": "IDEA-Research/GroundingDINO",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "attribution_required": true,
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/IDEA-Research/GroundingDINO"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:23.490971Z",
+      "updated_at": "2026-11-30T05:51:23.490971Z"
+    },
+    {
+      "id": "1e063d4b-6866-4baf-8f3d-bcf895f54327",
+      "type": "Concept",
+      "name": "SAM 2.1",
+      "canonical_name": "sam_21",
+      "description": "",
+      "attributes": {
+        "repo": "facebookresearch/sam2",
+        "license": "Apache-2.0",
+        "commercial_use": true,
+        "attribution_required": true,
+        "font_licenses": [
+          "SIL Open Font License 1.1 (Inter, Noto Color Emoji)"
+        ],
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/facebookresearch/sam2"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:24.177277Z",
+      "updated_at": "2026-11-30T05:51:24.177277Z"
+    },
+    {
+      "id": "b85d6e6c-9196-4006-8bca-aa825b6b5d77",
+      "type": "Concept",
+      "name": "faster-whisper",
+      "canonical_name": "faster-whisper",
+      "description": "",
+      "attributes": {
+        "repo": "SYSTRAN/faster-whisper",
+        "license": "MIT",
+        "commercial_use": true,
+        "attribution_required": true,
+        "dependencies": [
+          "CTranslate2 (MIT)",
+          "Whisper weights (MIT)"
+        ],
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
+        "https://www.promptquorum.com/power-local-llm/faster-whisper-review"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:24.795206Z",
+      "updated_at": "2026-11-30T05:51:24.795206Z"
+    },
+    {
+      "id": "8d7a3b1f-8bd1-470f-ad33-535204a9e8ad",
+      "type": "Concept",
+      "name": "ClearVoice (Hermes plugin)",
+      "canonical_name": "clearvoice_(hermes_plugin)",
+      "description": "",
+      "attributes": {
+        "repo": "thebangarang/clearvoice",
+        "license": "MIT",
+        "commercial_use": true,
+        "components": [
+          "faster-whisper (MIT)",
+          "Piper (MIT)",
+          "Phonon (Apache-2.0)"
+        ],
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://hermes-agent.nousresearch.com/marketplace/clearvoice"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:25.509905Z",
+      "updated_at": "2026-11-30T05:51:25.509905Z"
+    },
+    {
+      "id": "ec34656b-c329-4a1e-a3f2-c53bcd63067f",
+      "type": "Concept",
+      "name": "Depth-Anything-V2 Base/Large/Giant",
+      "canonical_name": "depth-anything-v2_base_large_giant",
+      "description": "",
+      "attributes": {
+        "repo": "DepthAnything/Depth-Anything-V2",
+        "license": "CC-BY-NC-4.0",
+        "commercial_use": false,
+        "restriction": "forbids commercial use outright",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/DepthAnything/Depth-Anything-V2/blob/main/LICENSE",
+        "https://www.libreyolo.com/docs/models/depth-anything-v2"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:26.751673Z",
+      "updated_at": "2026-11-30T05:51:26.751673Z"
+    },
+    {
+      "id": "3c1fb0e2-08ca-4e3b-a7de-edf8c475620e",
+      "type": "Concept",
+      "name": "IC-Light V1",
+      "canonical_name": "ic-light_v1",
+      "description": "",
+      "attributes": {
+        "repo": "lllyasviel/IC-Light",
+        "code_license": "Apache-2.0",
+        "weights_license": "CreativeML OpenRAIL-M",
+        "commercial_use": "conditional (OpenRAIL-M allows with restrictions: no military, no illegal, share-alike)",
+        "base_model": "SD 1.5",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/lllyasviel/IC-Light/blob/main/LICENSE",
+        "https://huggingface.co/lllyasviel/ic-light",
+        "https://comfyui-wiki.com/en/models/ic-light"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:27.486769Z",
+      "updated_at": "2026-11-30T05:51:27.486769Z"
+    },
+    {
+      "id": "de298043-aa41-4406-ba2f-d08ba8e47d0b",
+      "type": "Concept",
+      "name": "IC-Light V2",
+      "canonical_name": "ic-light_v2",
+      "description": "",
+      "attributes": {
+        "repo": "lllyasviel/IC-Light",
+        "base_model": "FLUX",
+        "license": "non-commercial only",
+        "commercial_use": false,
+        "availability": "Hugging Face Space only (weights not open)",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://github.com/lllyasviel/IC-Light/discussions/98",
+        "https://comfyui-wiki.com/en/tutorial/advanced/ic-light-v2"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:27.919244Z",
+      "updated_at": "2026-11-30T05:51:27.919244Z"
+    },
+    {
+      "id": "ec932141-5ef8-49ff-97da-6f955e88351b",
+      "type": "Concept",
+      "name": "Realistic Vision",
+      "canonical_name": "realistic_vision",
+      "description": "",
+      "attributes": {
+        "author": "SG161222",
+        "license": "CreativeML OpenRAIL++-M",
+        "commercial_use": "conditional (ethical use restrictions, no harmful content)",
+        "base": "Stable Diffusion 1.5",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://openlaboratory.com/models/realistic-vision",
+        "https://github.com/Stability-AI/generative-models/blob/main/model_licenses/LICENSE-SDXL1.0"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:28.563022Z",
+      "updated_at": "2026-11-30T05:51:28.563022Z"
+    },
+    {
+      "id": "cec680e5-a28e-47fd-8c34-c399e30bda66",
+      "type": "Concept",
+      "name": "RobustVideoMatting (RVM)",
+      "canonical_name": "robustvideomatting_(rvm)",
+      "description": "",
+      "attributes": {
+        "repo": "PeterL1n/RobustVideoMatting",
+        "license": "GPL-3.0",
+        "commercial_use": true,
+        "copyleft": true,
+        "vram_mobilenetv3_gb": "3.5-5",
+        "vram_resnet50_gb": "5-7",
+        "speed_4k_fps_1080ti": 76,
+        "speed_hd_fps_1080ti": 104,
+        "architecture": "recurrent neural network with temporal memory",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://github.com/PeterL1n/RobustVideoMatting"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:29.880340Z",
+      "updated_at": "2026-11-30T05:51:29.880340Z"
+    },
+    {
+      "id": "c405777a-acb4-48cf-aa32-637a9152b121",
+      "type": "Concept",
+      "name": "BiRefNet",
+      "canonical_name": "birefnet",
+      "description": "",
+      "attributes": {
+        "repo": "ZhengPeng7/BiRefNet",
+        "code_license": "MIT",
+        "weights_license": "MIT (but trained on DIS5K which has non-commercial terms)",
+        "commercial_use": "uncertain - author acknowledges dataset license conflict",
+        "author_plan": "v2 will separate academic/commercial weights with clear licenses",
+        "vram_swin_b_gb": "6-7",
+        "vram_swin_l_gb": "10-11",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://github.com/ZhengPeng7/BiRefNet",
+        "https://github.com/ZhengPeng7/BiRefNet/issues/306"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:30.672005Z",
+      "updated_at": "2026-11-30T05:51:30.672005Z"
+    },
+    {
+      "id": "b2597852-dce3-4866-aabf-4a92c8f41c2b",
+      "type": "Concept",
+      "name": "BRIA RMBG-1.4/2.0",
+      "canonical_name": "bria_rmbg-14_20",
+      "description": "",
+      "attributes": {
+        "license": "CC-BY-NC-4.0",
+        "commercial_use": false,
+        "rmbg_2_0_architecture": "BiRefNet fine-tune on 15k licensed images",
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://bgremovefree.com/blog/ai-ml-models-background-removal-survey-2004-2025"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:31.130747Z",
+      "updated_at": "2026-11-30T05:51:31.130747Z"
+    },
+    {
+      "id": "9150351b-989a-404a-91df-bbefad66384e",
+      "type": "Concept",
+      "name": "Qudata.ai",
+      "canonical_name": "qudataai",
+      "description": "",
+      "attributes": {
+        "type": "marketplace + own servers",
+        "region": "CIS (Dubai entity)",
+        "entity": "CYPHER GOODS WHOLESALERS LLC (Dubai)",
+        "payment": [
+          "USDT",
+          "Card"
+        ],
+        "gpus": [
+          "RTX",
+          "Tesla",
+          "Quadro"
+        ],
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://qudata.ai/en"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:31.851889Z",
+      "updated_at": "2026-11-30T05:51:31.851889Z"
+    },
+    {
+      "id": "2f5849ed-f0a3-49bf-aed8-608f0e773506",
+      "type": "Concept",
+      "name": "GPU Aggregator (gpuaggregator.ru)",
+      "canonical_name": "gpu_aggregator_(gpuaggregatorru)",
+      "description": "",
+      "attributes": {
+        "type": "marketplace/aggregator",
+        "region": "Russia",
+        "payment": "RUB (per minute)",
+        "access": "SSH / Web UI",
+        "language": "Russian",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://gpuaggregator.ru/"
+      ],
+      "confidence": 7.0,
+      "created_at": "2026-11-30T05:51:32.057631Z",
+      "updated_at": "2026-11-30T05:51:32.057631Z"
+    },
+    {
+      "id": "87a515d3-de2c-4ad5-8f31-cebc6f76bf09",
+      "type": "Concept",
+      "name": "CloakNet",
+      "canonical_name": "cloaknet",
+      "description": "",
+      "attributes": {
+        "type": "P2P GPU compute",
+        "region": "Global",
+        "payment": "Crypto (escrow)",
+        "open_source": true,
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://cloaknet.org/"
+      ],
+      "confidence": 6.0,
+      "created_at": "2026-11-30T05:51:32.243500Z",
+      "updated_at": "2026-11-30T05:51:32.243500Z"
+    },
+    {
+      "id": "43777337-f75b-4506-9cd6-909baf4ec514",
+      "type": "Concept",
+      "name": "RunPod Startup Program",
+      "canonical_name": "runpod_startup_program",
+      "description": "",
+      "attributes": {
+        "starter_usd": 1000,
+        "venture_usd": 5000,
+        "growth_bonus_usd": 25000,
+        "growth_commit_usd": 50000,
+        "expiry_years": 1,
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://runpod.io/startup-program"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:32.443214Z",
+      "updated_at": "2026-11-30T05:51:32.443214Z"
+    },
+    {
+      "id": "e6c01489-c7c4-4e4a-942b-3a51a741ee0c",
+      "type": "Concept",
+      "name": "Modal Free Tier / Starter",
+      "canonical_name": "modal_free_tier___starter",
+      "description": "",
+      "attributes": {
+        "monthly_free_usd": 30,
+        "academic_max_usd": 10000,
+        "evidence_type": "MEASURED"
+      },
+      "source_urls": [
+        "https://modal.com/pricing"
+      ],
+      "confidence": 10.0,
+      "created_at": "2026-11-30T05:51:32.632741Z",
+      "updated_at": "2026-11-30T05:51:32.632741Z"
+    },
+    {
+      "id": "809c7b1a-8d10-4aae-a350-18fa53621c40",
+      "type": "Concept",
+      "name": "AWS Activate",
+      "canonical_name": "aws_activate",
+      "description": "",
+      "attributes": {
+        "founders_usd": 1000,
+        "portfolio_usd": 200000,
+        "ai_invite_usd": "200000+",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://www.nodus-compute.ai/blog/startup-gpu-credits/"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:32.866046Z",
+      "updated_at": "2026-11-30T05:51:32.866046Z"
+    },
+    {
+      "id": "78e4c262-b9a7-45f9-81dd-e66dfa34aee3",
+      "type": "Concept",
+      "name": "Google for Startups Cloud Program",
+      "canonical_name": "google_for_startups_cloud_program",
+      "description": "",
+      "attributes": {
+        "start_usd": 2000,
+        "scale_usd": 200000,
+        "ai_tier_usd": 350000,
+        "ai_tier_condition": "building on Gemini",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://fin.ai/learn/ai-credits-for-startups"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:33.138385Z",
+      "updated_at": "2026-11-30T05:51:33.138385Z"
+    },
+    {
+      "id": "c9c8a68e-0d1c-4d69-9751-9f2d8b9e90b1",
+      "type": "Concept",
+      "name": "Microsoft for Startups",
+      "canonical_name": "microsoft_for_startups",
+      "description": "",
+      "attributes": {
+        "after_verification_usd": 5000,
+        "max_usd": 150000,
+        "investor_network_usd": "100000+",
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/cloud-credits-for-startups",
+        "https://fin.ai/learn/ai-credits-for-startups"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:33.324393Z",
+      "updated_at": "2026-11-30T05:51:33.324393Z"
+    },
+    {
+      "id": "fb0edc54-79dd-49df-933e-d90416b2e4f8",
+      "type": "Concept",
+      "name": "NVIDIA Inception",
+      "canonical_name": "nvidia_inception",
+      "description": "",
+      "attributes": {
+        "cost": "free",
+        "unlocks": [
+          "Lambda $1000 credits (eligible countries, card required)",
+          "partner offers"
+        ],
+        "evidence_type": "REPORTED"
+      },
+      "source_urls": [
+        "https://thegrantindex.com/guides/free-gpu-credits-for-startups",
+        "https://www.nodus-compute.ai/blog/startup-gpu-credits/"
+      ],
+      "confidence": 9.0,
+      "created_at": "2026-11-30T05:51:33.549028Z",
+      "updated_at": "2026-11-30T05:51:33.549028Z"
     }
   ],
   "triplets": [
@@ -3400,7 +4197,7 @@
       "id": "f317e83a-7a06-4645-a67b-939906010d0d",
       "subject_id": "5df86454-dfc6-436a-8663-0405482b0e93",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://runpod.io/pricing",
@@ -3444,7 +4241,7 @@
       "id": "50c044de-e128-4d80-9019-897d150a2f35",
       "subject_id": "0c951349-f732-4ca9-ae90-3dd1d3874e73",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://vast.ai/pricing",
@@ -3466,7 +4263,7 @@
       "id": "eab0edc3-904a-45c9-ad72-be94aac66c59",
       "subject_id": "590fb2d0-b464-49c4-85ee-6c140e5c7556",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://lambdalabs.com/service/gpu-cloud",
@@ -3521,7 +4318,7 @@
       "id": "238fa6e3-94f6-461d-ade5-0e5ad72cb725",
       "subject_id": "b59d0953-f895-4d78-9bd9-fb51800dcc68",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://jarvislabs.ai/pricing",
@@ -3543,7 +4340,7 @@
       "id": "a83f2bac-eb21-48dd-9404-4802657bda8d",
       "subject_id": "dc53bf26-c556-4709-be59-6179f4173bfe",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://massedcompute.com/pricing",
@@ -3576,7 +4373,7 @@
       "id": "648e6451-6b83-4378-840f-2da18c8f1946",
       "subject_id": "c216ed13-0271-484c-a2dc-c4706ed244a4",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://hyperstack.io/pricing",
@@ -3620,7 +4417,7 @@
       "id": "0bd05399-7fb3-4ad0-8536-ffc63806fbfb",
       "subject_id": "719a7469-0a2b-4f2a-8f26-3d87afc224f6",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://fluidstack.io/pricing",
@@ -3653,7 +4450,7 @@
       "id": "67d9d279-b271-4c75-a1b9-417ea9724c41",
       "subject_id": "df01398e-ae9b-4abe-853e-f61e7001dc5b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://cudocompute.com/pricing",
@@ -3697,7 +4494,7 @@
       "id": "319e8798-206f-4915-a146-a6f9e5b669a6",
       "subject_id": "c67dc9ed-a380-4d19-aa20-e52e20c86c5e",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://aws.amazon.com/ec2/instance-types/",
@@ -3796,7 +4593,7 @@
       "id": "e481e10a-6a21-4cc5-827d-fbf677482f59",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -3807,7 +4604,7 @@
       "id": "0fa46f63-d1b2-4cf2-95fc-0fe8c3b58988",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -3840,7 +4637,7 @@
       "id": "1db6f8a7-5132-4ba8-aba4-6d206362d47a",
       "subject_id": "228f461e-3578-4c4e-b441-67faab3fc093",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
@@ -3851,7 +4648,7 @@
       "id": "a2bfefc9-563f-4708-a5dc-329e3b6762a8",
       "subject_id": "8dcb7a54-9a4d-4f64-a219-3e72019e474f",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.vultr.com/products/gpu/",
@@ -3873,7 +4670,7 @@
       "id": "4a2f715f-2e3e-4c34-bd6d-e8aa3e7659dc",
       "subject_id": "1c0ff176-2491-4e64-97c0-509b314c3b45",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.linode.com/pricing/gpu/",
@@ -3917,7 +4714,7 @@
       "id": "3335b8ee-d57f-4f6d-8193-79d71e2fe1f5",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -3928,7 +4725,7 @@
       "id": "8bee7332-4679-487a-83d8-4a2f9abee355",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -3994,7 +4791,7 @@
       "id": "4bdbd10e-b14c-4297-8cac-23efed57f987",
       "subject_id": "5df86454-dfc6-436a-8663-0405482b0e93",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://runpod.io/pricing",
@@ -4038,7 +4835,7 @@
       "id": "b38d7794-e2df-4359-b44a-e103898015ee",
       "subject_id": "0c951349-f732-4ca9-ae90-3dd1d3874e73",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://vast.ai/pricing",
@@ -4060,7 +4857,7 @@
       "id": "f7c7eb15-8681-43b6-9f03-eec4ae2fd127",
       "subject_id": "590fb2d0-b464-49c4-85ee-6c140e5c7556",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://lambdalabs.com/service/gpu-cloud",
@@ -4115,7 +4912,7 @@
       "id": "995e0077-ad4c-4e1f-91be-0bfbc30f09b1",
       "subject_id": "b59d0953-f895-4d78-9bd9-fb51800dcc68",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://jarvislabs.ai/pricing",
@@ -4137,7 +4934,7 @@
       "id": "f021afa2-d124-4a26-b19c-00cc985fb7af",
       "subject_id": "dc53bf26-c556-4709-be59-6179f4173bfe",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://massedcompute.com/pricing",
@@ -4170,7 +4967,7 @@
       "id": "e34ea662-bed7-4dd2-9848-905c1b7174f0",
       "subject_id": "c216ed13-0271-484c-a2dc-c4706ed244a4",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://hyperstack.io/pricing",
@@ -4214,7 +5011,7 @@
       "id": "f41c6f60-701d-4320-84cd-a82b6ce41c95",
       "subject_id": "719a7469-0a2b-4f2a-8f26-3d87afc224f6",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://fluidstack.io/pricing",
@@ -4247,7 +5044,7 @@
       "id": "1f8521f8-d8a7-4881-aa0a-1f29a09b30d6",
       "subject_id": "df01398e-ae9b-4abe-853e-f61e7001dc5b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://cudocompute.com/pricing",
@@ -4291,7 +5088,7 @@
       "id": "e57a8943-9b4c-4c06-94f0-16c09424a8fd",
       "subject_id": "c67dc9ed-a380-4d19-aa20-e52e20c86c5e",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://aws.amazon.com/ec2/instance-types/",
@@ -4390,7 +5187,7 @@
       "id": "1e55d0f1-9267-4eb6-988f-e03f96fe1d87",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -4401,7 +5198,7 @@
       "id": "4940ef50-0df9-4859-8ad6-3ec480d10029",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -4434,7 +5231,7 @@
       "id": "3819e50c-d76f-42b2-bbd6-3f22b3d94691",
       "subject_id": "228f461e-3578-4c4e-b441-67faab3fc093",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
@@ -4445,7 +5242,7 @@
       "id": "8c2400d6-9ee6-42ea-b383-3270a8e5b1c8",
       "subject_id": "8dcb7a54-9a4d-4f64-a219-3e72019e474f",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.vultr.com/products/gpu/",
@@ -4467,7 +5264,7 @@
       "id": "f612f223-dc28-4aab-a4f7-2f7777485a66",
       "subject_id": "1c0ff176-2491-4e64-97c0-509b314c3b45",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.linode.com/pricing/gpu/",
@@ -4511,7 +5308,7 @@
       "id": "cae968c5-089a-4b57-a63c-2012ec319485",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -4522,7 +5319,7 @@
       "id": "ce9055d1-78f6-4bcd-85d0-28f4ae808cda",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -4566,7 +5363,7 @@
       "id": "d270f2e5-5cce-4771-b2e6-55db431dbb2d",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://modal.com/pricing",
@@ -4577,7 +5374,7 @@
       "id": "27ac7013-1bf5-4c36-b94d-dd71380adb15",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://modal.com/pricing",
@@ -4599,7 +5396,7 @@
       "id": "9d1ad8c3-de2e-4a07-b3d0-574bf025d22b",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://beam.cloud/pricing",
@@ -4610,7 +5407,7 @@
       "id": "3879ecc7-087a-4d7a-87b8-3ec81fc7e451",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://beam.cloud/pricing",
@@ -5743,7 +6540,7 @@
       "id": "9150093a-a9ac-41f4-ac8f-c30e672d4dee",
       "subject_id": "5df86454-dfc6-436a-8663-0405482b0e93",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://runpod.io/pricing",
@@ -5787,7 +6584,7 @@
       "id": "95f50b88-0f2b-4169-8c29-6135005afc8a",
       "subject_id": "0c951349-f732-4ca9-ae90-3dd1d3874e73",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://vast.ai/pricing",
@@ -5809,7 +6606,7 @@
       "id": "f657922f-ab93-4804-a2da-15d75626658e",
       "subject_id": "590fb2d0-b464-49c4-85ee-6c140e5c7556",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://lambdalabs.com/service/gpu-cloud",
@@ -5864,7 +6661,7 @@
       "id": "a5e51697-8497-4c1e-94cf-779f74bd5815",
       "subject_id": "b59d0953-f895-4d78-9bd9-fb51800dcc68",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://jarvislabs.ai/pricing",
@@ -5886,7 +6683,7 @@
       "id": "f9e6d700-e664-4f7f-85db-c11d5eed139e",
       "subject_id": "dc53bf26-c556-4709-be59-6179f4173bfe",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://massedcompute.com/pricing",
@@ -5919,7 +6716,7 @@
       "id": "238ed226-7611-45fd-85c0-22123a52b03b",
       "subject_id": "c216ed13-0271-484c-a2dc-c4706ed244a4",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://hyperstack.io/pricing",
@@ -5963,7 +6760,7 @@
       "id": "11d2801e-a0e4-431f-b0c5-84c1a12d8827",
       "subject_id": "719a7469-0a2b-4f2a-8f26-3d87afc224f6",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://fluidstack.io/pricing",
@@ -5996,7 +6793,7 @@
       "id": "1724b1d8-f3aa-42d7-a29e-ca5d1730cf64",
       "subject_id": "df01398e-ae9b-4abe-853e-f61e7001dc5b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://cudocompute.com/pricing",
@@ -6040,7 +6837,7 @@
       "id": "ca9f7a98-98d0-4564-bbe4-4984f4058a2e",
       "subject_id": "c67dc9ed-a380-4d19-aa20-e52e20c86c5e",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://aws.amazon.com/ec2/instance-types/",
@@ -6139,7 +6936,7 @@
       "id": "308d5324-3f33-427d-8a80-0809cc8a2b8c",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -6150,7 +6947,7 @@
       "id": "c9f6138e-a93c-4d1b-905b-2b432d70c1c9",
       "subject_id": "0dbc28ba-f406-49bb-9b24-cb9c6805b715",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
@@ -6183,7 +6980,7 @@
       "id": "6a133ef3-63f1-4a80-84b1-d43125c628cb",
       "subject_id": "228f461e-3578-4c4e-b441-67faab3fc093",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
@@ -6194,7 +6991,7 @@
       "id": "4e818364-38d7-4431-9aa6-fc6ac4d1c84d",
       "subject_id": "8dcb7a54-9a4d-4f64-a219-3e72019e474f",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.vultr.com/products/gpu/",
@@ -6216,7 +7013,7 @@
       "id": "b63729a4-f6f6-4038-8041-5407c9205504",
       "subject_id": "1c0ff176-2491-4e64-97c0-509b314c3b45",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "https://www.linode.com/pricing/gpu/",
@@ -6260,7 +7057,7 @@
       "id": "727f8c21-7c6c-4bb6-bffd-8c13f0c77229",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -6271,7 +7068,7 @@
       "id": "687a938d-ddc5-493d-8724-6e072a55dc00",
       "subject_id": "b4547907-f5a6-4b44-9d07-a179e286bbeb",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://huggingface.co/pricing",
@@ -6315,7 +7112,7 @@
       "id": "9d305d62-7e53-4e88-9e6a-5949a16c6cc7",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://modal.com/pricing",
@@ -6326,7 +7123,7 @@
       "id": "6df75a18-0699-4ef7-9608-10c397e7c596",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.5,
       "source_url": "https://modal.com/pricing",
@@ -6348,7 +7145,7 @@
       "id": "3431a0ba-ab9f-4d79-a6b1-f97b3245581f",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://beam.cloud/pricing",
@@ -6359,7 +7156,7 @@
       "id": "38dfa27b-40a6-4900-a686-e3d7583a2cb1",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "https://beam.cloud/pricing",
@@ -7459,7 +8256,7 @@
       "id": "bf3b70b5-eea4-4910-89c6-f3753db5a915",
       "subject_id": "b3a7a4b1-b603-4a13-a020-0f128fb8597d",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://gpuleaderboard.marktechpost.com/dashboard",
@@ -7492,7 +8289,7 @@
       "id": "1eb59edd-1828-4364-89be-a7deb6997c32",
       "subject_id": "98a085db-0aeb-4dd7-9753-db373a1b35d4",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.coreweave.com/pricing",
@@ -7514,7 +8311,7 @@
       "id": "a7c09c37-019e-4ffa-8441-41a1fd2c90b9",
       "subject_id": "98a085db-0aeb-4dd7-9753-db373a1b35d4",
       "predicate": "provides_gpu",
-      "object_id": "acd6ef43-e713-4131-8850-24334227243b",
+      "object_id": "78dcfb43-54a5-49fa-8eb5-743bcff11cc8",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.coreweave.com/pricing",
@@ -7536,7 +8333,7 @@
       "id": "c8efab0b-a567-41f8-bec8-908b9a7fcae4",
       "subject_id": "64eaf674-099e-4eb8-ad0d-2dc94b1405bb",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://nebius.com/",
@@ -7569,7 +8366,7 @@
       "id": "1671132a-dbbe-4356-bc4a-50a4d6140f6e",
       "subject_id": "dec23e45-b7a3-40ee-a279-78ae12fecc8c",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.oracle.com/cloud/gpu/",
@@ -7591,7 +8388,7 @@
       "id": "31e19620-e7d0-4fe4-8ac9-15b0d2ba3301",
       "subject_id": "4fd208a0-dbb9-4a05-a2a3-704021e0ae1f",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://crusoecloud.com/",
@@ -7613,7 +8410,7 @@
       "id": "b5dfaef0-03ad-4cb2-9634-5eef1ecb244c",
       "subject_id": "4fd208a0-dbb9-4a05-a2a3-704021e0ae1f",
       "predicate": "provides_gpu",
-      "object_id": "acd6ef43-e713-4131-8850-24334227243b",
+      "object_id": "78dcfb43-54a5-49fa-8eb5-743bcff11cc8",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://crusoecloud.com/",
@@ -7635,7 +8432,7 @@
       "id": "529d4de4-38f5-4e2e-ba6e-4099923c166f",
       "subject_id": "ec5cacd5-661d-4d9e-9976-681bb146b6f2",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://datacrunch.io/",
@@ -7723,7 +8520,7 @@
       "id": "4094f39b-7aad-479b-a5ba-e1a42199382c",
       "subject_id": "f6d92427-3a4d-465b-b552-3090ac4703be",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://blog.clore.ai/gpu-cloud-pricing-comparison",
@@ -7745,7 +8542,7 @@
       "id": "e45d4bdd-409a-4531-9926-ca9bb32705cf",
       "subject_id": "94f5199d-f767-4f0a-bd1a-1732fc57c1ce",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://akash.network/",
@@ -7778,7 +8575,7 @@
       "id": "a2d15230-ef35-4aee-bb34-30cdffcd843f",
       "subject_id": "a1589e6f-dbfe-498b-8cb1-f494199454d1",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://tensordock.com/",
@@ -7811,7 +8608,7 @@
       "id": "1dfe010d-9be1-46d8-93e3-0a42688d4dde",
       "subject_id": "be512bd3-1164-4e53-aae8-a644f2331b5c",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://lightning.ai/pricing",
@@ -7833,7 +8630,7 @@
       "id": "2b085850-1b52-421b-ae65-76da6c739519",
       "subject_id": "c7bf5467-95ff-4ba2-af45-088a5c02d8ab",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.spheron.network/",
@@ -7888,7 +8685,7 @@
       "id": "42080347-ca1c-4bb7-b277-00c5e3d3a56e",
       "subject_id": "50381d73-fdab-47c9-a82c-e450e04cecd5",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://www.koyeb.com/",
@@ -7910,7 +8707,7 @@
       "id": "5014466d-8dd3-4d77-ba56-487c618eee33",
       "subject_id": "901d18b0-cc31-40d9-a2e6-f60e113615fe",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://shadeform.ai/",
@@ -7943,7 +8740,7 @@
       "id": "e59b8b0e-66b8-470d-a7ab-ff4c29755571",
       "subject_id": "213c499a-4616-4d6c-a215-97863ebab11e",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://primeintellect.ai/",
@@ -7965,7 +8762,7 @@
       "id": "e964f570-e22f-4fbe-b693-d1af61e20268",
       "subject_id": "af25617c-2814-46f3-b786-b2f7c300ae3c",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://vastdata.com/",
@@ -7987,7 +8784,7 @@
       "id": "48f22880-52c1-4272-99dd-7ee9d8ca419a",
       "subject_id": "bacb772a-d0e1-4159-8bf6-796cb91e2693",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://docs.digitalocean.com/products/paperspace/pricing",
@@ -8009,7 +8806,7 @@
       "id": "955429d6-7d5a-4ac2-8f8c-49484502fc5d",
       "subject_id": "bacb772a-d0e1-4159-8bf6-796cb91e2693",
       "predicate": "provides_gpu",
-      "object_id": "1abfed35-3751-4699-a628-1d251862faa0",
+      "object_id": "f6b56502-cf61-462f-8c0b-8fe82dbe6736",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://docs.digitalocean.com/products/paperspace/pricing",
@@ -8152,7 +8949,7 @@
       "id": "4546cab4-772d-4885-8917-de5b1c4d9cca",
       "subject_id": "df9ddcf6-a3e6-4247-bf30-137871ac243d",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://lightning.ai/pricing",
@@ -8229,7 +9026,7 @@
       "id": "98eff58a-c8cb-412c-a285-67edd3799f5e",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://modal.com/pricing",
@@ -8251,7 +9048,7 @@
       "id": "d6074b81-d139-43bd-b3d7-1ff0b120c536",
       "subject_id": "19cf6cac-4796-4257-85f3-632387c1f46d",
       "predicate": "provides_gpu",
-      "object_id": "acd6ef43-e713-4131-8850-24334227243b",
+      "object_id": "78dcfb43-54a5-49fa-8eb5-743bcff11cc8",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://modal.com/pricing",
@@ -8284,7 +9081,7 @@
       "id": "c457c0e8-a4f4-4b3a-bcbe-fe4e9696ae8e",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://beam.cloud/pricing",
@@ -8295,7 +9092,7 @@
       "id": "6a35dc4e-b05a-448d-b1f0-1ca80aa75b04",
       "subject_id": "51c6cea7-8e5e-4085-b5a1-a0f16b71333b",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://beam.cloud/pricing",
@@ -8317,7 +9114,7 @@
       "id": "5de7a217-1605-4702-a60d-fe9960aa061e",
       "subject_id": "ce87e2e0-f1a0-4ac6-bd3a-a135d49ce336",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://banana.dev/pricing",
@@ -8328,7 +9125,7 @@
       "id": "5e7cbe01-0edd-41ec-a09a-6cf30f152b62",
       "subject_id": "ce87e2e0-f1a0-4ac6-bd3a-a135d49ce336",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://banana.dev/pricing",
@@ -8339,7 +9136,7 @@
       "id": "21bc5f0a-2a4d-4a7d-8195-1cde37ba8f0d",
       "subject_id": "2a933ff3-2261-4965-a6f5-9e19dd3669b4",
       "predicate": "provides_gpu",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://fal.ai/pricing",
@@ -8350,7 +9147,7 @@
       "id": "1302f0d2-21e9-4ec6-adaa-ee6e13672d41",
       "subject_id": "2a933ff3-2261-4965-a6f5-9e19dd3669b4",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://fal.ai/pricing",
@@ -8383,7 +9180,7 @@
       "id": "f99353d4-3fc8-4998-8de4-678db4bf7b94",
       "subject_id": "7b32c1a8-c1cf-4d1e-bc59-02eddacbbb81",
       "predicate": "provides_gpu",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.5,
       "source_url": "https://api.together.xyz/pricing",
@@ -10528,7 +11325,7 @@
       "id": "318a6240-8eb8-4079-b3c5-91383d73f4aa",
       "subject_id": "11cb3901-5fe6-4732-b6a7-bcf28fad3933",
       "predicate": "gpu_suitability_marginal",
-      "object_id": "1abfed35-3751-4699-a628-1d251862faa0",
+      "object_id": "f6b56502-cf61-462f-8c0b-8fe82dbe6736",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "research_analysis",
@@ -10550,7 +11347,7 @@
       "id": "49eb978f-95b4-4f9b-934d-d2d585399a7d",
       "subject_id": "11cb3901-5fe6-4732-b6a7-bcf28fad3933",
       "predicate": "gpu_suitability_suitable_inference",
-      "object_id": "3dddda6f-f55c-4e5d-ad03-3f4db32d76b4",
+      "object_id": "5e158e22-44dd-4ef7-a945-431a994f7609",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "research_analysis",
@@ -10572,7 +11369,7 @@
       "id": "37ac99c3-3b47-4485-a6c2-1f5698b54ca6",
       "subject_id": "11cb3901-5fe6-4732-b6a7-bcf28fad3933",
       "predicate": "gpu_suitability_optimal",
-      "object_id": "15080259-4f51-4731-87c6-3ae3b46f9d59",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "research_analysis",
@@ -10649,7 +11446,7 @@
       "id": "029c9089-845f-40ce-a83b-6d4402e458f4",
       "subject_id": "11cb3901-5fe6-4732-b6a7-bcf28fad3933",
       "predicate": "gpu_suitability_blackwell_frontier",
-      "object_id": "acd6ef43-e713-4131-8850-24334227243b",
+      "object_id": "78dcfb43-54a5-49fa-8eb5-743bcff11cc8",
       "object_value": null,
       "confidence": 8.0,
       "source_url": "research_analysis",
@@ -10658,7 +11455,7 @@
     },
     {
       "id": "843e92db-6a97-44b8-9f75-07d0cee1f6b5",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "24",
@@ -10669,7 +11466,7 @@
     },
     {
       "id": "80861217-bb4b-4394-8c09-212228083f44",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "10496",
@@ -10680,7 +11477,7 @@
     },
     {
       "id": "68aa575f-7fbe-41f0-b15d-a7edce6b35b3",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "35.6",
@@ -10691,7 +11488,7 @@
     },
     {
       "id": "2c62b4b4-4f3f-4fc6-a45e-82800e394813",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Ampere",
@@ -10702,7 +11499,7 @@
     },
     {
       "id": "63a29271-38fe-46af-bf5f-e1393ad5d251",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "8.6",
@@ -10713,7 +11510,7 @@
     },
     {
       "id": "3cd0335d-543d-4d3b-b804-5425fb158c8a",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10724,7 +11521,7 @@
     },
     {
       "id": "7224ac65-b39d-42ae-838f-c6aa46df70c9",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10735,7 +11532,7 @@
     },
     {
       "id": "f872b2b5-de0e-431b-9f0c-6d7e6d724e0b",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_availableOn",
       "object_id": "c18ee5af-3ced-40bf-9ee2-af069f59b3e7",
       "object_value": null,
@@ -10746,7 +11543,7 @@
     },
     {
       "id": "cb78699d-28f4-4ff1-b9e8-b8d3e51cc169",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_availableOn",
       "object_id": "cc05886f-dfbd-40db-90f2-3230c14754ec",
       "object_value": null,
@@ -10757,7 +11554,7 @@
     },
     {
       "id": "0dbb1ca5-d670-4b68-b62c-6669d897d304",
-      "subject_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "subject_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "predicate": "prop_availableOn",
       "object_id": "0ce362ca-84b7-4650-ba7d-c7b1caaca74a",
       "object_value": null,
@@ -10768,7 +11565,7 @@
     },
     {
       "id": "6ce78329-11e4-47c8-addc-c9d625c269fe",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "24",
@@ -10779,7 +11576,7 @@
     },
     {
       "id": "c3d81e03-21c4-4189-8d49-5af897a4d7f0",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "16384",
@@ -10790,7 +11587,7 @@
     },
     {
       "id": "9826de34-06fc-45e9-b2e3-a01c3b58a78a",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "82.6",
@@ -10801,7 +11598,7 @@
     },
     {
       "id": "8e174232-93d0-4ec7-8511-3a0c0ab30aa2",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Ada Lovelace",
@@ -10812,7 +11609,7 @@
     },
     {
       "id": "c3ab181f-980f-46c4-b981-e8f4808bedd0",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "8.9",
@@ -10823,7 +11620,7 @@
     },
     {
       "id": "6277629f-ec4d-4a99-b5b7-2b6e9f059e21",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10834,7 +11631,7 @@
     },
     {
       "id": "b1c82bc0-cc9c-46c6-a7fd-002691c7f69d",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10845,7 +11642,7 @@
     },
     {
       "id": "c380ef6f-67b4-403a-bcc5-49f756eac189",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "c18ee5af-3ced-40bf-9ee2-af069f59b3e7",
       "object_value": null,
@@ -10856,7 +11653,7 @@
     },
     {
       "id": "109b792e-0c37-4b6f-ba12-f04747587080",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "cc05886f-dfbd-40db-90f2-3230c14754ec",
       "object_value": null,
@@ -10867,7 +11664,7 @@
     },
     {
       "id": "995ddfce-ec5c-464c-816a-c7aa9ca592d5",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "0ce362ca-84b7-4650-ba7d-c7b1caaca74a",
       "object_value": null,
@@ -10878,7 +11675,7 @@
     },
     {
       "id": "a4539bc5-05ba-4237-bd6e-ea31527df6ac",
-      "subject_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "subject_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "predicate": "prop_availableOn",
       "object_id": "0ec8af4e-cefa-4429-9c09-977f213e7f20",
       "object_value": null,
@@ -10889,7 +11686,7 @@
     },
     {
       "id": "6bea51b1-800a-4915-af18-a9999a2977c1",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "48",
@@ -10900,7 +11697,7 @@
     },
     {
       "id": "b5cbc4a7-eabf-451a-98ec-aed96349850e",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "10752",
@@ -10911,7 +11708,7 @@
     },
     {
       "id": "c91110de-0604-4c97-82f3-f168926d389d",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "38.7",
@@ -10922,7 +11719,7 @@
     },
     {
       "id": "c576459b-5ef8-493c-8f73-1653c78ce020",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Ampere",
@@ -10933,7 +11730,7 @@
     },
     {
       "id": "eab71eda-5e16-4d4d-b138-48e293548b19",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "8.6",
@@ -10944,7 +11741,7 @@
     },
     {
       "id": "dab9c72e-4b1a-42c7-ab55-317417797408",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10955,7 +11752,7 @@
     },
     {
       "id": "e0edb760-2e6b-472f-9d6d-d2fba2d13169",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -10966,7 +11763,7 @@
     },
     {
       "id": "0a0b1b1c-dfd8-4462-8c84-2230d810b9fe",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -10977,7 +11774,7 @@
     },
     {
       "id": "2b87abd9-7e99-4c4b-9a4f-653af0c56481",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -10988,7 +11785,7 @@
     },
     {
       "id": "a30f7b17-ab56-4391-9919-3cbf3e99f383",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -10999,7 +11796,7 @@
     },
     {
       "id": "12605729-5e14-403b-bd9b-06d3027822c6",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_availableOn",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11010,7 +11807,7 @@
     },
     {
       "id": "046867d3-894e-4aee-8072-cea97ebc4a87",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_availableOn",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11021,7 +11818,7 @@
     },
     {
       "id": "fa58a528-29a6-4cf7-82f6-8350eb8fd289",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_availableOn",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11032,7 +11829,7 @@
     },
     {
       "id": "9ef39e29-2e00-408a-bbcc-29a4304059a7",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11043,7 +11840,7 @@
     },
     {
       "id": "1f35a9a6-cd90-4aa6-a6df-a696e504dc87",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11054,7 +11851,7 @@
     },
     {
       "id": "67f4768e-ba08-4459-99e9-6546593e0de7",
-      "subject_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "subject_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11241,7 +12038,7 @@
     },
     {
       "id": "890d7aa2-d711-4a27-bfc5-7eac11bebba5",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "24",
@@ -11252,7 +12049,7 @@
     },
     {
       "id": "46264824-71de-472e-bf71-01d2b1a0cd4a",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "7424",
@@ -11263,7 +12060,7 @@
     },
     {
       "id": "147dff32-c4d6-4d1e-a66a-f0ce8d318726",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "30.3",
@@ -11274,7 +12071,7 @@
     },
     {
       "id": "a3639c0d-9307-46b7-b1ea-656a459cdc06",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Ada Lovelace",
@@ -11285,7 +12082,7 @@
     },
     {
       "id": "942dba48-ab7b-4539-9027-2e185620c516",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "8.9",
@@ -11296,7 +12093,7 @@
     },
     {
       "id": "3a6b1363-a385-40f1-b664-4e6ade84f86d",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11307,7 +12104,7 @@
     },
     {
       "id": "b968dd6d-0cfd-4950-a392-ab9e4108020a",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_pricePerHour",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -11318,7 +12115,7 @@
     },
     {
       "id": "75457459-adc5-485a-88d7-bef7476593a1",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11329,7 +12126,7 @@
     },
     {
       "id": "391e4e0b-87f4-47b1-a03e-7dc42251712d",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "a5d130ff-8021-49e1-b534-6c1378663899",
       "object_value": null,
@@ -11340,7 +12137,7 @@
     },
     {
       "id": "6997bbde-1059-448b-ac66-8091893d7d21",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "85aafb01-d54c-41a2-83d4-340b5e8fd610",
       "object_value": null,
@@ -11351,7 +12148,7 @@
     },
     {
       "id": "10be52be-637a-4203-a37c-592ebe5c553e",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "cc05886f-dfbd-40db-90f2-3230c14754ec",
       "object_value": null,
@@ -11362,7 +12159,7 @@
     },
     {
       "id": "a1c8d6c0-38d8-4ee7-a776-90a7e4f551e4",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_availableOn",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -11373,7 +12170,7 @@
     },
     {
       "id": "68f4cd40-7a31-429e-8b9c-7830b1f08a35",
-      "subject_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "subject_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "predicate": "prop_pricePerHour",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -11538,7 +12335,7 @@
     },
     {
       "id": "0b9ad2ab-7248-41f5-b7ae-12fccbbde55b",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "80",
@@ -11549,7 +12346,7 @@
     },
     {
       "id": "2295508b-ba28-4f45-876b-8b24a36cb8b2",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "6912",
@@ -11560,7 +12357,7 @@
     },
     {
       "id": "5a4cd3c8-21ab-4664-8e4c-63a4ef62cca1",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "312.0",
@@ -11571,7 +12368,7 @@
     },
     {
       "id": "9d96c430-cc97-461b-9d27-6088910d5a71",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Ampere",
@@ -11582,7 +12379,7 @@
     },
     {
       "id": "ed48f1dd-13be-4606-9573-701ea2aef7b8",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "8.0",
@@ -11593,7 +12390,7 @@
     },
     {
       "id": "80fc01d4-81f8-43eb-bf36-f6d55334acbd",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11604,7 +12401,7 @@
     },
     {
       "id": "c45b2a7f-6b1d-42c7-a1ab-99b3741dee3e",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11615,7 +12412,7 @@
     },
     {
       "id": "ba74a6d9-207f-466a-a968-d149104e90ea",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11626,7 +12423,7 @@
     },
     {
       "id": "87e62026-5d19-4882-8c5d-6bc9a4cff80e",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11637,7 +12434,7 @@
     },
     {
       "id": "869311d8-895d-4fdf-9f6d-4bc475e8f2cf",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -11648,7 +12445,7 @@
     },
     {
       "id": "2d0df76e-a6c6-4e73-9612-72afc3e8a057",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11659,7 +12456,7 @@
     },
     {
       "id": "0b623c35-adf9-4ebb-85db-b24ca4587b28",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "804c853e-51f3-4284-b604-0bda6a5e7664",
       "object_value": null,
@@ -11670,7 +12467,7 @@
     },
     {
       "id": "f28e9d2e-3e19-433a-b2e3-2d09b285177f",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "a5d130ff-8021-49e1-b534-6c1378663899",
       "object_value": null,
@@ -11681,7 +12478,7 @@
     },
     {
       "id": "c62d9953-6820-439e-84a0-0b8f95faa3f5",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "85aafb01-d54c-41a2-83d4-340b5e8fd610",
       "object_value": null,
@@ -11692,7 +12489,7 @@
     },
     {
       "id": "329ee3fe-35ac-4a04-bb9a-0d930c2d75f7",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11703,7 +12500,7 @@
     },
     {
       "id": "d5b6122c-6dfb-4a75-aaaf-3b2092f5b6af",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11714,7 +12511,7 @@
     },
     {
       "id": "f07677a5-d5a0-4710-840f-3fa6bc45a76f",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11725,7 +12522,7 @@
     },
     {
       "id": "fec9b896-66dd-46e1-9103-e5ceca361e46",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_availableOn",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -11736,7 +12533,7 @@
     },
     {
       "id": "b2a703c2-55ec-484c-ba00-b14a84dbe168",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11747,7 +12544,7 @@
     },
     {
       "id": "1405924d-60de-4715-a098-d1e2cd681374",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11758,7 +12555,7 @@
     },
     {
       "id": "28d87149-0826-4e21-9ad5-3868e6f62025",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11769,7 +12566,7 @@
     },
     {
       "id": "d7fd4fc5-9c31-4ef0-ba42-215327dd1bd9",
-      "subject_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "subject_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -11780,7 +12577,7 @@
     },
     {
       "id": "ff616726-7520-431c-99e4-ad1d29abc92f",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "80",
@@ -11791,7 +12588,7 @@
     },
     {
       "id": "01a73934-1405-499e-8558-c2a46d352737",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "14592",
@@ -11802,7 +12599,7 @@
     },
     {
       "id": "18c3bf59-84c5-4273-ae80-b33ba282fd1a",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "756.0",
@@ -11813,7 +12610,7 @@
     },
     {
       "id": "d0dd7134-279f-443c-ad57-32e140fa65fb",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Hopper",
@@ -11824,7 +12621,7 @@
     },
     {
       "id": "9ba51347-7786-4900-adb2-a2ad84dc4444",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "9.0",
@@ -11835,7 +12632,7 @@
     },
     {
       "id": "c94b3d22-7cae-40b5-8593-54041d1bda76",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11846,7 +12643,7 @@
     },
     {
       "id": "22787a30-3e8a-4ad9-96ba-ee3dd2f46807",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11857,7 +12654,7 @@
     },
     {
       "id": "44376fbc-3820-4071-b7df-e2c3d0c425d5",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11868,7 +12665,7 @@
     },
     {
       "id": "48b76492-e060-468f-a0c5-88a2c55e7d7a",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11879,7 +12676,7 @@
     },
     {
       "id": "f41bd9a6-dc74-4ee0-bf26-eb1c800c6137",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -11890,7 +12687,7 @@
     },
     {
       "id": "75723b54-0bef-4676-b5e8-2dd2924a8d7f",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "f165f12b-f066-42d6-bf66-bf0abfe19af3",
       "object_value": null,
@@ -11901,7 +12698,7 @@
     },
     {
       "id": "d4e460c8-bff6-4baa-92f9-e473589191d3",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "a5d130ff-8021-49e1-b534-6c1378663899",
       "object_value": null,
@@ -11912,7 +12709,7 @@
     },
     {
       "id": "cd1ee6f8-1218-4773-810d-3d97c6217dbc",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -11923,7 +12720,7 @@
     },
     {
       "id": "bd040d98-d7e7-4ceb-9d68-b7faf0ff1e56",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -11934,7 +12731,7 @@
     },
     {
       "id": "a68b696d-1967-43df-84d1-f60ba4f1c2cc",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "cc05886f-dfbd-40db-90f2-3230c14754ec",
       "object_value": null,
@@ -11945,7 +12742,7 @@
     },
     {
       "id": "22a8a4f4-c6b4-469c-9861-2bde4217690d",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "804c853e-51f3-4284-b604-0bda6a5e7664",
       "object_value": null,
@@ -11956,7 +12753,7 @@
     },
     {
       "id": "acd1f573-3388-401b-9172-df52e9f66f68",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -11967,7 +12764,7 @@
     },
     {
       "id": "73141348-b6cf-4143-a112-239e540fed77",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "0ec8af4e-cefa-4429-9c09-977f213e7f20",
       "object_value": null,
@@ -11978,7 +12775,7 @@
     },
     {
       "id": "1c31e4c8-a8bf-4361-9a83-1789ead0c97f",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -11989,7 +12786,7 @@
     },
     {
       "id": "3c5db302-04fe-4086-a3cf-eb125c8fb621",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_availableOn",
       "object_id": "e34f2d86-a2b7-4132-a96b-f19ee82f28d9",
       "object_value": null,
@@ -12000,7 +12797,7 @@
     },
     {
       "id": "c6414bea-b6a1-4a3d-a499-5225033982dc",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "85f4fc3f-9253-4636-82d0-d29b174f2906",
       "object_value": null,
@@ -12011,7 +12808,7 @@
     },
     {
       "id": "d8ad2d05-8cd2-4d97-865e-b9aa8d92ba77",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "a8cc3416-23d1-4092-97c9-0baf4d691d41",
       "object_value": null,
@@ -12022,7 +12819,7 @@
     },
     {
       "id": "9d2033dc-cc75-449c-bd63-5be0402dcbb5",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "1c94c753-5d6a-421c-9a8f-0f2e7dbb6ccf",
       "object_value": null,
@@ -12033,7 +12830,7 @@
     },
     {
       "id": "cf0a670e-0bb2-4d2c-8052-6ee0d043f85d",
-      "subject_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "subject_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -12209,7 +13006,7 @@
     },
     {
       "id": "1fc6ab5e-f41c-43f1-88bc-206265afd229",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_hasVRAM",
       "object_id": null,
       "object_value": "16",
@@ -12220,7 +13017,7 @@
     },
     {
       "id": "6a7d7d28-729f-405c-8799-07117c024009",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_hasCUDACores",
       "object_id": null,
       "object_value": "2560",
@@ -12231,7 +13028,7 @@
     },
     {
       "id": "5ede843a-27f0-4ab6-9b62-993827cd5070",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_hasFP16TFLOPS",
       "object_id": null,
       "object_value": "11.2",
@@ -12242,7 +13039,7 @@
     },
     {
       "id": "107c4597-b45c-4fe6-91aa-147b43014fe5",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_hasArchitecture",
       "object_id": null,
       "object_value": "Turing",
@@ -12253,7 +13050,7 @@
     },
     {
       "id": "64d22c94-7622-4ad2-b8bc-cea71364f18f",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_hasSMVersion",
       "object_id": null,
       "object_value": "7.5",
@@ -12264,7 +13061,7 @@
     },
     {
       "id": "fdd6d8fa-0aca-4727-88ee-7cff21965e1e",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "a5d130ff-8021-49e1-b534-6c1378663899",
       "object_value": null,
@@ -12275,7 +13072,7 @@
     },
     {
       "id": "61645621-b997-4ab3-aa0a-761011b0d541",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -12286,7 +13083,7 @@
     },
     {
       "id": "01db4558-ff6c-446b-87db-10569baf0b21",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "aa820338-81da-4bca-aaaf-f459f2dfd9cb",
       "object_value": null,
@@ -12297,7 +13094,7 @@
     },
     {
       "id": "5589b1ff-e527-470c-ba45-de53329f4fb6",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -12308,7 +13105,7 @@
     },
     {
       "id": "df954247-1dbb-4ef1-87bc-692b5f1554c8",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "aaaf5746-d66d-47c9-9102-8a8e69dcc96e",
       "object_value": null,
@@ -12319,7 +13116,7 @@
     },
     {
       "id": "a911de2b-b384-4ea1-a720-dac8f37cf91c",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "a5d130ff-8021-49e1-b534-6c1378663899",
       "object_value": null,
@@ -12330,7 +13127,7 @@
     },
     {
       "id": "0e8a15d7-5538-4398-929a-9bb072ee7321",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "85aafb01-d54c-41a2-83d4-340b5e8fd610",
       "object_value": null,
@@ -12341,7 +13138,7 @@
     },
     {
       "id": "99491234-7ba5-44dc-83a6-54f44d31b15f",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -12352,7 +13149,7 @@
     },
     {
       "id": "99eb8662-3ade-46e9-96aa-d89ba555c871",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "aa820338-81da-4bca-aaaf-f459f2dfd9cb",
       "object_value": null,
@@ -12363,7 +13160,7 @@
     },
     {
       "id": "39bdabc7-9c77-47c2-8a0e-714e0caacea2",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -12374,7 +13171,7 @@
     },
     {
       "id": "08800691-12fa-409f-93a4-a4ad969ba304",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "aaaf5746-d66d-47c9-9102-8a8e69dcc96e",
       "object_value": null,
@@ -12385,7 +13182,7 @@
     },
     {
       "id": "49577f50-e066-420e-ba1c-7719036e13aa",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_availableOn",
       "object_id": "1a7c4797-ff45-448b-b74d-553208cb66a4",
       "object_value": null,
@@ -12396,7 +13193,7 @@
     },
     {
       "id": "ea1905ae-a16d-4f37-92da-1c042b270900",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "bdab8dc6-36e7-48d1-b823-d7059c9c9962",
       "object_value": null,
@@ -12407,7 +13204,7 @@
     },
     {
       "id": "85257f9b-f6d6-44be-8f72-b52be45dcea3",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "aa820338-81da-4bca-aaaf-f459f2dfd9cb",
       "object_value": null,
@@ -12418,7 +13215,7 @@
     },
     {
       "id": "f7a1dbb5-4f39-4587-8c46-0e48da77241c",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "d0110847-4936-4fa3-a7d1-70bacea34d70",
       "object_value": null,
@@ -12429,7 +13226,7 @@
     },
     {
       "id": "e97cfa4b-3266-4cbe-9976-db2f78b12134",
-      "subject_id": "2cd694e8-b3be-45bc-82f3-12383aeacc13",
+      "subject_id": "fe08969d-e987-435f-b63c-4f5db40fcfaa",
       "predicate": "prop_pricePerHour",
       "object_id": "aaaf5746-d66d-47c9-9102-8a8e69dcc96e",
       "object_value": null,
@@ -13267,7 +14064,7 @@
       "id": "545e2659-2e82-4c8c-b68d-b0323a7595c4",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_recommendedGPU",
-      "object_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "object_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13278,7 +14075,7 @@
       "id": "e286f138-e692-4e72-aa38-b5323caf90eb",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_optimalGPU",
-      "object_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "object_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13377,7 +14174,7 @@
       "id": "fb41e7f7-c884-4bcb-b7c4-f552b316396d",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_recommendedGPU",
-      "object_id": "8bf90c04-d54c-45c6-9159-d4d7c7955522",
+      "object_id": "a7b2eb04-2b4d-4515-9c7f-c9aeadbce0fc",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13388,7 +14185,7 @@
       "id": "7b929c81-682f-42bb-bf4e-6884165d2f49",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_recommendedGPU",
-      "object_id": "86d13e18-a364-446d-a367-e40496c6af19",
+      "object_id": "96601326-2b78-43e1-a67e-aae278bd4f6d",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13399,7 +14196,7 @@
       "id": "d3c4959e-9950-4f54-ad42-e985b4d32615",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_recommendedGPU",
-      "object_id": "60443285-fb56-4434-8feb-1f2083182ee4",
+      "object_id": "8021abe5-b4a7-4953-9d0b-d385f148d770",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13421,7 +14218,7 @@
       "id": "1ad690cd-11cf-40f3-b89b-dad5d9485992",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_optimalGPU",
-      "object_id": "5bcf2481-56c5-4e26-87c4-6c0e4f822a31",
+      "object_id": "cd46e214-7046-4790-9c65-1ba0b6df87b4",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13432,7 +14229,7 @@
       "id": "8a6f51c1-0cb9-45d1-b8f8-3e1f3ebcfd3a",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_optimalGPU",
-      "object_id": "5114bf70-d764-484f-bb39-5ecd0005a780",
+      "object_id": "fcbc4aba-5043-40c2-9ffd-58bdf51b5b65",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -13443,7 +14240,7 @@
       "id": "e8507451-c0d7-452e-b35a-49f67eddd04f",
       "subject_id": "cea991d7-6e13-49ff-bdbe-5a16215586af",
       "predicate": "prop_optimalGPU",
-      "object_id": "71fcafb8-1815-4daa-b9e4-b54fbeaac898",
+      "object_id": "1b892d26-d5d9-4df5-84ab-4ee1c6710c2e",
       "object_value": null,
       "confidence": 9.0,
       "source_url": "knowledge_base/kg/triplets.ttl",
@@ -17607,7 +18404,293 @@
       "source_url": "knowledge_base/kg/triplets.ttl",
       "evidence": "",
       "created_at": "2026-11-30T05:15:33.122853Z"
+    },
+    {
+      "id": "851ff0df-6905-4a3e-9ad9-23f8cb07d36a",
+      "subject_id": "716ffe8f-6a90-4a62-bf7a-5aec547b1987",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "NTU S-Lab License 1.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:23.037178Z"
+    },
+    {
+      "id": "70cf0079-915d-4f85-bdfb-e47fa7469f3b",
+      "subject_id": "716ffe8f-6a90-4a62-bf7a-5aec547b1987",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "False",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:23.236729Z"
+    },
+    {
+      "id": "04985198-f2ae-4000-a642-819de874842d",
+      "subject_id": "1fce38f8-021c-46b1-a3c9-27e44dbe59bd",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "Apache-2.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:23.674098Z"
+    },
+    {
+      "id": "7e078414-8bb2-4560-bd67-e01d11f55bb6",
+      "subject_id": "1fce38f8-021c-46b1-a3c9-27e44dbe59bd",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:23.923837Z"
+    },
+    {
+      "id": "61d15d0b-06f5-47c2-bf33-4f935e6c012c",
+      "subject_id": "1e063d4b-6866-4baf-8f3d-bcf895f54327",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "Apache-2.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:24.359172Z"
+    },
+    {
+      "id": "1dc5a611-522d-4f14-93a7-dcfd2de336af",
+      "subject_id": "1e063d4b-6866-4baf-8f3d-bcf895f54327",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:24.533045Z"
+    },
+    {
+      "id": "f49836f0-ef1c-40a0-be88-768cecae9747",
+      "subject_id": "b85d6e6c-9196-4006-8bca-aa825b6b5d77",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "MIT",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:24.996344Z"
+    },
+    {
+      "id": "6e56922d-4231-4cfd-a214-a9b9baccecd6",
+      "subject_id": "b85d6e6c-9196-4006-8bca-aa825b6b5d77",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:25.241446Z"
+    },
+    {
+      "id": "028c587b-692c-4dce-b7bb-563a2be069d5",
+      "subject_id": "8d7a3b1f-8bd1-470f-ad33-535204a9e8ad",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "MIT",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:25.716278Z"
+    },
+    {
+      "id": "06445b35-64cc-455a-ae79-93ef193ac2f6",
+      "subject_id": "8d7a3b1f-8bd1-470f-ad33-535204a9e8ad",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:25.933432Z"
+    },
+    {
+      "id": "26346591-5406-4c0d-9b62-1503106d1ac7",
+      "subject_id": "abbfabe7-af4e-4d72-a1be-656222f2644b",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "Apache-2.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:26.359753Z"
+    },
+    {
+      "id": "fa2b6e9b-95cb-41a0-9407-74e89dba0201",
+      "subject_id": "abbfabe7-af4e-4d72-a1be-656222f2644b",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:26.548145Z"
+    },
+    {
+      "id": "f9bbb777-2b34-450f-9552-60e3e7c8b8ec",
+      "subject_id": "ec34656b-c329-4a1e-a3f2-c53bcd63067f",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "CC-BY-NC-4.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:26.961242Z"
+    },
+    {
+      "id": "66fb8565-c40f-4a3b-ad74-85fed8f9ff12",
+      "subject_id": "ec34656b-c329-4a1e-a3f2-c53bcd63067f",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "False",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:27.205919Z"
+    },
+    {
+      "id": "642731dd-2dbc-4bfd-adfb-3a78a034e945",
+      "subject_id": "3c1fb0e2-08ca-4e3b-a7de-edf8c475620e",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "conditional (OpenRAIL-M allows with restrictions: no military, no illegal, share-alike)",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:27.669296Z"
+    },
+    {
+      "id": "a4862aae-fe5c-49f4-a497-87d622ffd0fc",
+      "subject_id": "de298043-aa41-4406-ba2f-d08ba8e47d0b",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "non-commercial only",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:28.127429Z"
+    },
+    {
+      "id": "5a4fa949-e963-4569-84fb-d4f5656adb24",
+      "subject_id": "de298043-aa41-4406-ba2f-d08ba8e47d0b",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "False",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:28.333282Z"
+    },
+    {
+      "id": "27738ce7-ab84-4b54-aa1b-3eb87b9b6c48",
+      "subject_id": "ec932141-5ef8-49ff-97da-6f955e88351b",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "CreativeML OpenRAIL++-M",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:28.766221Z"
+    },
+    {
+      "id": "b137920f-94ef-41e8-887b-ccf45b1e02b5",
+      "subject_id": "ec932141-5ef8-49ff-97da-6f955e88351b",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "conditional (ethical use restrictions, no harmful content)",
+      "confidence": 9.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:28.957181Z"
+    },
+    {
+      "id": "d3dd7fb2-d6f2-41d1-8b11-aa6b787e7924",
+      "subject_id": "79d128d9-d79a-4ed2-8688-67e4036e0fe5",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "Apache-2.0 (per maintainer)",
+      "confidence": 8.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:29.359435Z"
+    },
+    {
+      "id": "9b54947a-7a3d-4903-9068-7c63a7878c0c",
+      "subject_id": "79d128d9-d79a-4ed2-8688-67e4036e0fe5",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 8.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:29.656888Z"
+    },
+    {
+      "id": "50e39f63-c114-48d7-a871-8a90b8271702",
+      "subject_id": "cec680e5-a28e-47fd-8c34-c399e30bda66",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "GPL-3.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:30.110080Z"
+    },
+    {
+      "id": "68c77536-ff72-48a3-a6ed-a685a7a80403",
+      "subject_id": "cec680e5-a28e-47fd-8c34-c399e30bda66",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "True",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:30.396378Z"
+    },
+    {
+      "id": "16a9abf6-ab61-4741-a03a-0065fcc68b7e",
+      "subject_id": "c405777a-acb4-48cf-aa32-637a9152b121",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "uncertain - author acknowledges dataset license conflict",
+      "confidence": 7.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:30.951194Z"
+    },
+    {
+      "id": "b23815ff-1e56-44de-884c-10872cebc2fc",
+      "subject_id": "b2597852-dce3-4866-aabf-4a92c8f41c2b",
+      "predicate": "has_license",
+      "object_id": null,
+      "object_value": "CC-BY-NC-4.0",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:31.376373Z"
+    },
+    {
+      "id": "b1f926a5-b609-4769-bb56-08672d700334",
+      "subject_id": "b2597852-dce3-4866-aabf-4a92c8f41c2b",
+      "predicate": "commercial_use",
+      "object_id": null,
+      "object_value": "False",
+      "confidence": 10.0,
+      "source_url": "research/RESEARCH_EXPANSION.md",
+      "evidence": "",
+      "created_at": "2026-11-30T05:51:31.611374Z"
     }
   ],
-  "exported_at": "2026-11-30T05:15:35.684465Z"
+  "exported_at": "2026-11-30T05:51:33.784109Z"
 }

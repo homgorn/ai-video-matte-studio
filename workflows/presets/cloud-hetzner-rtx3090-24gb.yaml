@@ -1,0 +1,43 @@
+id: cloud-hetzner-rtx3090-24gb
+name: "Hetzner Dedicated - RTX 3090 24GB (Monthly, EU)"
+hardware:
+  gpu: "NVIDIA GeForce RTX 3090"
+  vram_gb: 24
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "hetzner"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 12.0
+cost_estimate_per_hour_usd: 0.28
+notes: |
+  Hetzner Dedicated RTX 3090: ~€150-200/mo (~$0.22-0.30/hr effective).
+  MONTHLY BILLING ONLY (no per-minute/hour).
+  EU-based (Germany/Finland); full hardware control.
+  Persistent storage, no preemption, dedicated hardware.
+  Full pipeline 1080p with INT8 + IC-Light.
+  Effective hourly cost competitive but requires monthly commitment.
+  Good for: steady long-term workloads, EU data residency.
+warnings:
+  - "MONTHLY ONLY: no per-minute/hour billing"
+  - "Requires ~$200/mo commitment"
+  - "EU-based: latency from US/Asia"
+  - "Self-managed: no managed ML platform"
+  - "INT8 required for IC-Light on 24 GB"
+  - "Best for: steady workloads, EU residency, monthly budget"

@@ -1,0 +1,37 @@
+id: cloud-massed-rtx6000ada-48gb
+name: "Massed Compute - RTX 6000 Ada 48GB (Fastest 48GB)"
+hardware:
+  gpu: "NVIDIA RTX 6000 Ada Generation"
+  vram_gb: 48
+  architecture: "Ada Lovelace (sm_89)"
+  cuda_support: true
+target: "massed"
+vram_gb: 48
+precision: "fp16"
+matanyone_max_size: 2160
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-large"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 28.0
+cost_estimate_per_hour_usd: 0.79
+notes: |
+  Massed Compute RTX 6000 Ada 48GB: $0.79/hr (fastest 48GB).
+  Ada Lovelace: 4th gen Tensor Cores, FP8 support, 4K MatAnyone2.
+  Per-second billing, UK-based.
+  Best single-GPU for 4K video pipeline.
+warnings:
+  - "UK-based latency"
+  - "Ada architecture: premium over Ampere A6000"
+  - "4K MatAnyone2 experimental"

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Local AI Video Background Removal — AI Video Matte Studio</title>
+<meta name="description" content="Answers about local AI video background removal: VRAM requirements, MatAnyone2 max_size, CUDA compatibility, RunPod vs Vast.ai, Colab limits, model licenses and cost estimates.">
+<link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/faq.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I run this on a 4 GB GPU?","acceptedAnswer":{"@type":"Answer","text":"No. The pipeline needs 16–24 GB VRAM. A 4 GB GTX 850M uses Maxwell sm_50, unsupported by modern PyTorch CUDA 12.x. Use a cloud GPU or CPU fallback for development only."}},
+{"@type":"Question","name":"Why is max_size=720 mandatory on 16 GB?","acceptedAnswer":{"@type":"Answer","text":"MatAnyone2 memory bank overflows at 1080p on 16 GB causing VRAM swap: speed drops from ~15 fps to ~0.06 fps. Process at 720 and upscale the alpha channel to the original resolution."}},
+{"@type":"Question","name":"Which cloud GPU is cheapest for batch video processing?","acceptedAnswer":{"@type":"Answer","text":"Vast.ai interruptible RTX 3090 is around $0.20/hr (published rate) and SaladCloud batch RTX 3090 around $0.10/hr, but both have preemption or no persistence. For reliability, RunPod Secure RTX 3090 at $0.50/hr is the recommended balance."}},
+{"@type":"Question","name":"Does Google Colab work?","acceptedAnswer":{"@type":"Answer","text":"Colab Free gives a T4 16 GB with quota and 12-hour session limit; it works for development with max_size=720. Colab Pro/Pro+ add L4/A100 via compute units. No persistent filesystem — sync to Drive/GCS."}},
+{"@type":"Question","name":"Are the model weights commercially usable?","acceptedAnswer":{"@type":"Answer","text":"Not all. Several models (including some diffusion and research repos) carry non-commercial or research-only licenses. Check each model's LICENSE before commercial use; see the research/RESEARCH_EXPANSION.md file in the repository."}},
+{"@type":"Question","name":"Are the cost numbers measured?","acceptedAnswer":{"@type":"Answer","text":"No. They are provisional estimates from published GPU rental rates and an assumed 2 GPU-minutes per minute of 1080p video. The repository's tests/BENCHMARKS.md is the only place for measured numbers."}}
+]}
+</script>
+</head>
+<body>
+<header><nav><a href="index.html">Home</a> · <a href="calculator.html">Calculator</a> · <a href="workflows.html">Workflows</a> · <a href="research.html">Research</a> · <a href="faq.html">FAQ</a> · <a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a></nav></header>
+<main>
+<h1>FAQ: local AI video background removal</h1>
+<p class="answer">AI Video Matte Studio needs 16–24 GB VRAM; a 4 GB GPU cannot run it. Use 720p matting on 16 GB, 24 GB for 1080p, and check model licenses before commercial use. Costs are provisional until measured.</p>
+<h2>Hardware & CUDA</h2>
+<dl>
+<dt>Can I run this on a 4 GB GPU?</dt><dd>No. The pipeline needs 16–24 GB VRAM. A 4 GB GTX 850M uses Maxwell sm_50, unsupported by modern PyTorch CUDA 12.x. Use a cloud GPU or CPU fallback for development only.</dd>
+<dt>Why is max_size=720 mandatory on 16 GB?</dt><dd>MatAnyone2 memory bank overflows at 1080p on 16 GB causing VRAM swap: speed drops from ~15 fps to ~0.06 fps. Process at 720 and upscale the alpha channel.</dd>
+<dt>Which GPU is the sweet spot?</dt><dd>24 GB (RTX 3090/4090, L4, A10G): 1080p matting and all core stages without extreme offload.</dd>
+</dl>
+<h2>Cloud & cost</h2>
+<dl>
+<dt>Which cloud GPU is cheapest for batch processing?</dt><dd>Vast.ai interruptible RTX 3090 ~$0.20/hr and SaladCloud batch RTX 3090 ~$0.10/hr (published rates), with preemption or no persistence. RunPod Secure RTX 3090 $0.50/hr is the reliable balance.</dd>
+<dt>Does Google Colab work?</dt><dd>Free T4 16 GB with quota and 12-hour sessions works for development. Pro/Pro+ add L4/A100 via compute units. Sync to Drive/GCS — local storage is ephemeral.</dd>
+<dt>Are the cost numbers measured?</dt><dd>No. Provisional estimates only. Measured numbers belong in tests/BENCHMARKS.md.</dd>
+</dl>
+<h2 id="licenses">Legal & safety</h2>
+<p class="answer">MatAnyone 2 is non-commercial only (NTU S-Lab License 1.0). For commercial work: RobustVideoMatting (GPL-3.0) runs on 8 GB; BiRefNet code is MIT but verify weights; use Depth-Anything-V2 Small (Apache-2.0), not Base/Large/Giant (CC-BY-NC).</p>
+<dl>
+<dt>Are model weights commercially usable?</dt><dd><strong>No for MatAnyone 2</strong> (NTU S-Lab, non-commercial), Depth-Anything-V2 Base/Large/Giant (CC-BY-NC-4.0), BRIA RMBG (CC-BY-NC-4.0), IC-Light V2 (non-commercial). Clean/permissive: GroundingDINO (Apache-2.0), SAM 2.1 (Apache-2.0), faster-whisper (MIT), ClearVoice Hermes plugin (MIT), MediaPipe (Apache-2.0), Depth-Anything-V2 Small (Apache-2.0). IC-Light V1 is OpenRAIL-M (conditional). Full matrix in research/RESEARCH_EXPANSION.md.</dd>
+<dt>What can I use commercially instead of MatAnyone 2?</dt><dd>RobustVideoMatting with MobileNetV3 backbone (GPL-3.0, ~3.5–5 GB VRAM, real-time) or BiRefNet Swin-B (~6–7 GB, MIT code — verify weights license due to DIS5K dataset terms). For SaaS, GPL-3.0 is acceptable if you keep modifications private; distribution requires source availability.</dd>
+<dt>What are the safety rules?</dt><dd>Never delete files without user confirmation; never hardcode secrets; treat downloaded models/repos as untrusted input.</dd>
+</dl>
+</main>
+<footer>AI Video Matte Studio · MIT · <a href="llms.txt">llms.txt</a></footer>
+</body>
+</html>

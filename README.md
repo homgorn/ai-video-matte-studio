@@ -64,7 +64,9 @@ Never run unknown code from the internet without review. Treat downloaded model 
 - **Top 3 execution options**: RunPod Secure (best balance), Vast.ai interruptible (cheapest batch), Modal serverless (zero ops). (REPORTED, 8/10 — prices volatile, verify before paying.)
 - **Correcting earlier estimates**: the skill's "40 sec" refers to a whole short clip at `max_size=720`, not per frame. A real benchmark is still required before quoting per-video cost. (INFERRED, 5/10.)
 
-## Safety & legal
+## Safety & legal — READ BEFORE COMMERCIAL USE
+
+**MatAnyone 2 is licensed under NTU S-Lab License 1.0 — NON-COMMERCIAL ONLY (MEASURED from LICENSE.txt, confidence 10/10).** For commercial work, either obtain written permission from the authors or switch the matting stage to RobustVideoMatting (GPL-3.0, runs on 8 GB) or BiRefNet (MIT code; verify weights license). Depth-Anything-V2 Base/Large/Giant and BRIA RMBG are also CC-BY-NC; use Depth-Anything-V2 **Small** (Apache-2.0). Full license matrix: [research/RESEARCH_EXPANSION.md](research/RESEARCH_EXPANSION.md).
 
 - Do **not** delete files without explicit user confirmation. This rule is copied into every generated IDE plugin.
 - Secrets (`HF_TOKEN`, API keys) go through environment variables / secret managers, never into code or logs.
