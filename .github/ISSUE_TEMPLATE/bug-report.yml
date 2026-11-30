@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a bug in a preset, plugin, calculator or script
+title: "[BUG] Short description"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - calculator
+        - workflows
+        - plugins
+        - scripts
+        - site
+        - knowledge base
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment (OS, Python version, GPU, VRAM)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual

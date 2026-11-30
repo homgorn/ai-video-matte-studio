@@ -1,0 +1,44 @@
+name: Update GPU provider price
+description: Report a new or changed GPU cloud price with a source
+title: "[PRICE] Provider / GPU / $per hour"
+labels: ["research"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: RunPod
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and VRAM
+      placeholder: RTX 3090 24GB
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price USD/hour
+      placeholder: 0.50
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      placeholder: https://runpod.io/pricing
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Retrieval date
+      placeholder: 2026-11-30
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (tier, persistence, caveats)

@@ -1,0 +1,41 @@
+id: cloud-paperspace-p6000-24gb
+name: "Paperspace - RTX 6000 (Pascal) 24GB"
+hardware:
+  gpu: "NVIDIA RTX 6000 (Pascal)"
+  vram_gb: 24
+  architecture: "Pascal (sm_60)"
+  cuda_support: true
+target: "paperspace"
+vram_gb: 24
+precision: "fp32"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp32_resident_selective"
+expected_fps: 6.0
+cost_estimate_per_hour_usd: 1.10
+notes: |
+  Paperspace RTX 6000 (Pascal, not Ada): 24 GB VRAM but Pascal architecture (sm_60).
+  No Tensor Cores → FP32 only, slower than Ampere/Ada 24 GB GPUs.
+  Full pipeline possible at 1080p but ~2-3x slower than RTX 3090.
+  $1.10/hr on-demand; persistent storage available.
+  Free tier: M4000/P4000 8GB only (insufficient for this pipeline).
+  Good if you need persistent Paperspace environment.
+warnings:
+  - "Pascal architecture (sm_60): NO Tensor Cores, FP32 only"
+  - "2-3x slower than RTX 3090/4090 for same VRAM"
+  - "Free tier GPUs (M4000/P4000 8GB) INSUFFICIENT"
+  - "Consider Gradient notebooks vs classic machines"
+  - "Persistent storage included"

@@ -1,0 +1,39 @@
+id: cloud-paperspace-a6000-48gb
+name: "Paperspace - RTX A6000 (Ampere) 48GB"
+hardware:
+  gpu: "NVIDIA RTX A6000"
+  vram_gb: 48
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "paperspace"
+vram_gb: 48
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 15.0
+cost_estimate_per_hour_usd: 1.89
+notes: |
+  Paperspace RTX A6000 48GB: Ampere professional, FP16 all models resident.
+  $1.89/hr on-demand; persistent storage.
+  More expensive than Massed Compute ($0.57/hr) or Hyperstack ($0.50/hr) for same GPU.
+  ECC VRAM, 24/7 rated, professional drivers.
+  Good for Paperspace-native workflows.
+warnings:
+  - "Significantly more expensive than Massed Compute/Hyperstack for A6000"
+  - "FP16 all models resident; no offloading needed"
+  - "Persistent storage included"
+  - "Consider Massed Compute UK for 48 GB at 1/3 cost"

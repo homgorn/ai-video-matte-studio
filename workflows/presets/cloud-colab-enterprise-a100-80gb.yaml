@@ -1,0 +1,41 @@
+id: cloud-colab-enterprise-a100-80gb
+name: "Google Colab Enterprise - A100 80GB (Persistent, Vertex AI)"
+hardware:
+  gpu: "NVIDIA A100 SXM"
+  vram_gb: 80
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "colab"
+vram_gb: 80
+precision: "fp16"
+matanyone_max_size: 2160
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-large"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 18.0
+cost_estimate_per_hour_usd: 2.50
+notes: |
+  Colab Enterprise: managed notebooks on Vertex AI with persistent disks.
+  A100 80GB SXM: full FP16 all models resident, 4K MatAnyone2 possible.
+  Persistent storage, background execution, IAM/VPC-SC/CMEK.
+  Pay-as-you-go via Vertex AI custom training + Colab Enterprise runtime.
+  ~$0.95/hr for A100 80GB + Vertex AI management fees.
+  Best for team collaboration, compliance, long-running jobs.
+warnings:
+  - "Higher cost than raw GPU clouds (Vertex AI overhead)"
+  - "Requires GCP project, billing setup"
+  - "Vertex AI quotas may limit GPU availability"
+  - "More complex setup than RunPod/Modal"
+  - "Best for enterprise teams, not individuals"

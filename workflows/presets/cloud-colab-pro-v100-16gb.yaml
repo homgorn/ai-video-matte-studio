@@ -1,0 +1,41 @@
+id: cloud-colab-pro-v100-16gb
+name: "Google Colab Pro - V100 16GB (Compute Units)"
+hardware:
+  gpu: "NVIDIA V100"
+  vram_gb: 16
+  architecture: "Volta (sm_70)"
+  cuda_support: true
+target: "colab"
+vram_gb: 16
+precision: "int8"
+matanyone_max_size: 720
+enabled_stages: ["matte", "face", "audio", "captions", "assemble"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-small"
+  - "faster-whisper-large-v3-turbo"
+  "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_sequential_offload_iclight_cpu"
+expected_fps: 5.5
+cost_estimate_per_hour_usd: 0.50
+notes: |
+  Colab Pro: V100 16GB available via compute units (~2-3 units/hr).
+  $9.99/mo for 100 units → ~33-50 hours of V100 time.
+  Still ephemeral, no background (Pro+ required), no persistent storage.
+  V100 faster than T4 for FP16 but same 16 GB VRAM limit.
+  IC-Light still disabled; use INT8 + max_size=720.
+  Better for experimentation than production.
+warnings:
+  - "Ephemeral: data lost on disconnect"
+  - "No background execution (Pro+ required)"
+  - "No persistent storage"
+  - "V100 availability not guaranteed"
+  - "Compute units: V100 ~2-3 units/hr, A100 ~5-10 units/hr"
+  - "IC-Light relighting DISABLED"

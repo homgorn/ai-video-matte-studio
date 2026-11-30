@@ -1,0 +1,40 @@
+id: cloud-vast-a100-40gb-interruptible
+name: "Vast.ai Interruptible - A100 40GB (FP16 40GB)"
+hardware:
+  gpu: "NVIDIA A100"
+  vram_gb: 40
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "vast"
+vram_gb: 40
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_resident_selective"
+expected_fps: 14.0
+cost_estimate_per_hour_usd: 1.20
+notes: |
+  Vast.ai Interruptible A100 40GB: FP16 with all models, 40 GB VRAM.
+  $1.00-1.50/hr interruptible (datacenter hosts, high reliability).
+  FP16 all models resident; MatAnyone2 1080p full memory bank.
+  GroundingDINO Base + Depth-Anything-V2 Base for quality.
+  High reliability datacenter hosts; still interruptible.
+  Good middle ground between 24 GB and 80 GB.
+warnings:
+  - "INTERRUPTIBLE: still preemptible (datacenter hosts more reliable)"
+  - "FP16 all models; no offloading needed"
+  - "40 GB: cannot do 4K MatAnyone2 (needs 48+ GB)"
+  - "Cost 6x RTX 3090 interruptible"

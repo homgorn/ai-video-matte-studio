@@ -1,0 +1,42 @@
+id: cloud-kaggle-t4-16gb
+name: "Kaggle Free - T4 16GB (30h/week, No Internet)"
+hardware:
+  gpu: "NVIDIA T4"
+  vram_gb: 16
+  architecture: "Turing (sm_75)"
+  cuda_support: true
+target: "kaggle"
+vram_gb: 16
+precision: "int8"
+matanyone_max_size: 720
+enabled_stages: ["matte", "face", "audio", "captions", "assemble"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-small"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_sequential_offload_iclight_cpu"
+expected_fps: 4.0
+cost_estimate_per_hour_usd: 0.0
+notes: |
+  Kaggle Free: T4 16GB, 30 hours/week quota.
+  CRITICAL: No internet access on free tier (fixed datasets only).
+  Must pre-upload all model weights as Kaggle Datasets (max 50 GB).
+  9-hour max session, no background execution.
+  IC-Light disabled; INT8 + max_size=720 mandatory.
+  Good for experimentation if you can pre-package models.
+warnings:
+  - "NO INTERNET on free tier (cannot download models at runtime)"
+  - "Must upload all weights as Kaggle Datasets beforehand"
+  - "30 hours/week quota"
+  - "9h max session, no background"
+  - "No persistent storage between sessions (use Datasets)"
+  - "IC-Light relighting DISABLED"
+  - "Not suitable for production or new model testing"

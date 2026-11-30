@@ -1,0 +1,40 @@
+id: cloud-runpod-l4-24gb-secure
+name: "RunPod Secure Cloud - L4 24GB (Datacenter Ada)"
+hardware:
+  gpu: "NVIDIA L4"
+  vram_gb: 24
+  architecture: "Ada Lovelace (sm_89)"
+  cuda_support: true
+target: "runpod"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 10.0
+cost_estimate_per_hour_usd: 0.69
+notes: |
+  RunPod Secure L4 24GB: Datacenter Ada Lovelace, 24 GB VRAM.
+  $0.69/hr Secure; Community $0.44/hr; Serverless $0.75/hr.
+  Lower power (72W) vs consumer 4090 (450W); stable clocks.
+  INT8 required for full pipeline on 24 GB.
+  Good for sustained workloads; no thermal throttling.
+  More expensive than RTX A5000 ($0.27/hr) for similar performance.
+warnings:
+  - "INT8 required for IC-Light on 24 GB"
+  - "Higher cost than RTX A5000 for similar VRAM/perf"
+  - "Datacenter GPU: stable clocks, no throttling"
+  - "Good for long-running sustained workloads"

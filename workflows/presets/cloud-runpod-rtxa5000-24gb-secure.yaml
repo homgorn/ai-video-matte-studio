@@ -1,0 +1,40 @@
+id: cloud-runpod-rtxa5000-24gb-secure
+name: "RunPod Secure Cloud - RTX A5000 24GB (Pro, Best Value 24GB)"
+hardware:
+  gpu: "NVIDIA RTX A5000"
+  vram_gb: 24
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "runpod"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 11.0
+cost_estimate_per_hour_usd: 0.27
+notes: |
+  RunPod Secure RTX A5000: BEST VALUE for 24 GB VRAM at $0.27/hr Secure.
+  Professional Ampere GPU with ECC VRAM, 24/7 rated.
+  Full pipeline 1080p with INT8 + IC-Light (selective offload).
+  Half the price of RTX 3090 for similar performance.
+  Community Cloud $0.16/hr; Serverless $0.58/hr.
+  Highly recommended for cost-conscious production.
+warnings:
+  - "INT8 required for IC-Light on 24 GB"
+  - "Professional GPU; ensure driver compatibility"
+  - "Slightly slower than 3090 (same arch, lower clocks)"
+  - "Best price/performance in 24 GB tier"

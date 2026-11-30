@@ -1,0 +1,42 @@
+id: cloud-colab-pro-a100-40gb
+name: "Google Colab Pro - A100 40GB (Compute Units, Rare)"
+hardware:
+  gpu: "NVIDIA A100"
+  vram_gb: 40
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "colab"
+vram_gb: 40
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_resident_selective"
+expected_fps: 14.0
+cost_estimate_per_hour_usd: 1.50
+notes: |
+  Colab Pro A100 40GB: rare availability, high compute unit cost (~5-10 units/hr).
+  $9.99/mo for 100 units → only 10-20 hours of A100 time.
+  40 GB VRAM enables FP16 with all models including IC-Light.
+  Full pipeline at 1080p with relighting enabled.
+  Still ephemeral; use GCS buckets for persistence.
+  Colab Enterprise recommended for production A100 workloads.
+warnings:
+  - "A100 availability RARE on Colab Pro"
+  - "High compute unit cost (5-10 units/hr)"
+  - "Ephemeral: data lost on disconnect"
+  - "No background execution"
+  - "Consider Colab Enterprise for guaranteed A100 + persistence"
+  - "Not cost-effective for regular use vs RunPod/Modal"

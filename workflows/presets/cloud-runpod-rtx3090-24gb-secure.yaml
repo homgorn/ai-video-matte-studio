@@ -1,0 +1,41 @@
+id: cloud-runpod-rtx3090-24gb-secure
+name: "RunPod Secure Cloud - RTX 3090 24GB (Recommended)"
+hardware:
+  gpu: "NVIDIA GeForce RTX 3090"
+  vram_gb: 24
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "runpod"
+vram_gb: 24
+precision: "int8"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-tiny"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-small"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "int8_resident_selective_offload"
+expected_fps: 12.0
+cost_estimate_per_hour_usd: 0.50
+notes: |
+  TOP RECOMMENDATION: Best balance of price, performance, reliability, persistence.
+  RunPod Secure Cloud: enterprise-grade infrastructure, per-second billing.
+  Persistent network volumes ($0.10/GB/mo container, $0.05-0.14/GB/mo network).
+  SSH + Jupyter access, 30+ regions, templates.
+  Pre-download models to persistent volume once; survives pod restart.
+  Full pipeline 1080p with INT8 + IC-Light (selective offload).
+  Estimated cost for 1 hour 1080p video: ~$5-7.
+warnings:
+  - "Use INT8 quantization; FP16 risks OOM with all models"
+  - "Community Cloud cheaper ($0.22/hr) but less reliable"
+  - "Serverless tier $0.75/hr (higher, no persistence)"
+  - "Monitor VRAM on first run; adjust offload if needed"
