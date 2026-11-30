@@ -199,9 +199,39 @@ ai-video-matte-studio/
 
 ---
 
+## ⚠️ License Warning — CRITICAL
+
+**Most presets load NON-COMMERCIAL models.** See `../research/RESEARCH_EXPANSION.md` for full audit.
+
+| Model | License | Commercial Use |
+|-------|---------|----------------|
+| **MatAnyone 2** | NTU S-Lab License 1.0 | ❌ **NON-COMMERCIAL ONLY** |
+| **IC-Light V2** | Non-commercial (custom) | ❌ **NON-COMMERCIAL ONLY** |
+| **Depth-Anything-V2 Base/Large** | CC-BY-NC-4.0 | ❌ **NON-COMMERCIAL ONLY** |
+| Depth-Anything-V2 Small | Apache-2.0 | ✅ Commercial OK |
+| GroundingDINO, SAM 2.1 | Apache-2.0 | ✅ Commercial OK |
+| faster-whisper, ClearVoice, MediaPipe | MIT / Apache-2.0 | ✅ Commercial OK |
+
+**Permissive alternatives for video matting:** RobustVideoMatting (GPL-3.0, 8GB VRAM), BiRefNet (MIT code — verify weights license).
+
+**Every preset YAML includes a `license_warning` field.** **These presets are for RESEARCH / PERSONAL / NON-COMMERCIAL use only.**
+
+---
+
+## Cost Estimates — PROVISIONAL
+
+**Published $/hr rates are sourced from provider pricing pages (see GPU_INFERENCE_RESEARCH_REPORT.md).**
+
+**Cost per video is PROVISIONAL — run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only.**
+
+Previous per-video estimates (e.g., "$5-7 per hour of video") were fabricated from a 5x miscalculation and have been removed.
+
+---
+
 ## References
 
 - `DEPLOY-LOCAL-AI-STUDIO-WINDOWS.md` — Original skill doc with 6 mandatory patches
 - `GPU_INFERENCE_RESEARCH_REPORT.md` — Cloud GPU pricing & analysis
-- `workflows/README.md` — Preset index with tables
+- `workflows/README.md` — Preset index with tables (~57 presets)
 - `workflows/DECISION_TREE.md` — Interactive selection guide
+- `research/RESEARCH_EXPANSION.md` — **License compliance audit & permissive alternatives**

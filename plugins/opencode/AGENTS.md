@@ -92,6 +92,32 @@ Presets in `workflows/presets/` (YAML). Key fields:
 
 ---
 
+## ⚠️ License Warning — CRITICAL
+
+**Most presets load NON-COMMERCIAL models.** See `../research/RESEARCH_EXPANSION.md` for full audit.
+
+| Model | License | Commercial Use |
+|-------|---------|----------------|
+| **MatAnyone 2** | NTU S-Lab License 1.0 | ❌ **NON-COMMERCIAL ONLY** |
+| **IC-Light V2** | Non-commercial (custom) | ❌ **NON-COMMERCIAL ONLY** |
+| **Depth-Anything-V2 Base/Large** | CC-BY-NC-4.0 | ❌ **NON-COMMERCIAL ONLY** |
+
+**Permissive alternatives for video matting:** RobustVideoMatting (GPL-3.0, 8GB VRAM), BiRefNet (MIT code — verify weights license).
+
+**Every preset YAML includes a `license_warning` field.** **These presets are for RESEARCH / PERSONAL / NON-COMMERCIAL use only.**
+
+---
+
+## Cost Estimates — PROVISIONAL
+
+**Published $/hr rates are sourced from provider pricing pages.**
+
+**Cost per video is PROVISIONAL — run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only.**
+
+Previous per-video estimates (e.g., "$5-7 per hour of video") were fabricated from a 5x miscalculation and have been removed.
+
+---
+
 ## File Structure
 
 ```
@@ -101,8 +127,9 @@ config/preset.yaml     # Active preset (copy from workflows/presets/)
 stages/                # 6 stage modules
 vendor/MatAnyone2/     # Cloned via .pth
 assets/face_landmarker.task
-workflows/presets/     # ~40 YAML presets
+workflows/presets/     # ~57 YAML presets
 workflows/README.md    # Index
 workflows/DECISION_TREE.md
+../research/RESEARCH_EXPANSION.md  # License audit
 plugins/opencode/AGENTS.md  # This file
 ```
