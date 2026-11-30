@@ -29,6 +29,14 @@
 - **Decision**: Calculator displays ranges and a "verify before paying" warning; `tests/BENCHMARKS.md` is the only place for MEASURED numbers.
 - **Consequences**: No fabricated precision; user runs one clip to calibrate.
 
+## ADR-006 — MatAnyone2 is non-commercial; commercial path requires model swap
+
+- **Status**: Accepted
+- **Context**: `pq-yang/MatAnyone2/LICENSE.txt` states "Redistribution and use for non-commercial purpose ... are permitted" and requires contacting authors for commercial use (MEASURED 10/10, retrieved 2026-11-30). Depth-Anything-V2 Base/Large/Giant and BRIA RMBG are CC-BY-NC. IC-Light V2 non-commercial.
+- **Decision**: Keep MatAnyone2 as the research/quality path; for commercial use, swap matting to RobustVideoMatting (GPL-3.0, 14.5 MB, measured 172 FPS HD on RTX 3090 FP16) or BiRefNet (owner confirmed MIT code+weights in issue #316, 2026-07-29; DIS5K dataset-lineage risk noted for v2). Depth stage → Depth-Anything-V2 Small (Apache-2.0).
+- **Consequences**: License warnings in every preset that loads non-commercial models; calculator has research/commercial mode; site FAQ and README warn. No legal advice is offered — users must verify.
+- **Confidence**: 10/10 for MatAnyone2 license, 9/10 for BiRefNet owner statement.
+
 ## ADR-005 — Knowledge base is SQLite + JSON graph, not a hosted DB
 
 - **Status**: Accepted
