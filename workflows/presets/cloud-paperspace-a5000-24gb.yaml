@@ -1,39 +1,60 @@
 id: cloud-paperspace-a5000-24gb
-name: "Paperspace - RTX A5000 (Ampere) 24GB"
+name: Paperspace - RTX A5000 (Ampere) 24GB
 hardware:
-  gpu: "NVIDIA RTX A5000"
+  gpu: NVIDIA RTX A5000
   vram_gb: 24
-  architecture: "Ampere (sm_80)"
+  architecture: Ampere (sm_80)
   cuda_support: true
-target: "paperspace"
+target: paperspace
 vram_gb: 24
-precision: "int8"
+precision: int8
 matanyone_max_size: 1080
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_resident_selective_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_resident_selective_offload
 expected_fps: 11.0
 cost_estimate_per_hour_usd: 1.38
-notes: |
-  Paperspace RTX A5000: Ampere 24 GB, professional GPU with ECC VRAM.
+notes: 'Paperspace RTX A5000: Ampere 24 GB, professional GPU with ECC VRAM.
+
   Full pipeline at 1080p with INT8 + IC-Light (selective offload).
+
   $1.38/hr on-demand; more expensive than RunPod/Lambda for same GPU.
+
   Persistent storage, Gradient platform integration.
-  Good if already on Paperspace ecosystem.
+
+  Good if already on Paperspace ecosystem.'
 warnings:
-  - "Higher cost than RunPod/RunPod/Vast for equivalent GPU"
-  - "INT8 required for IC-Light on 24 GB"
-  - "Persistent storage included"
-  - "Consider RunPod RTX A5000 at $0.27/hr (Secure) instead"
+- Higher cost than RunPod/RunPod/Vast for equivalent GPU
+- INT8 required for IC-Light on 24 GB
+- Persistent storage included
+- Consider RunPod RTX A5000 at $0.27/hr (Secure) instead
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

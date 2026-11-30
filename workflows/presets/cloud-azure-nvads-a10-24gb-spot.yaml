@@ -1,37 +1,57 @@
 id: cloud-azure-nvads-a10-24gb-spot
-name: "Azure Spot - NVadsA10 v5 A10G 24GB (Azure Integration)"
+name: Azure Spot - NVadsA10 v5 A10G 24GB (Azure Integration)
 hardware:
-  gpu: "NVIDIA A10G"
+  gpu: NVIDIA A10G
   vram_gb: 24
-  architecture: "Ampere (sm_80)"
+  architecture: Ampere (sm_80)
   cuda_support: true
-target: "azure"
+target: azure
 vram_gb: 24
-precision: "int8"
+precision: int8
 matanyone_max_size: 1080
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_resident_selective_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_resident_selective_offload
 expected_fps: 10.0
 cost_estimate_per_hour_usd: 0.45
-notes: |
-  Azure Spot NVadsA10 v5 (A10G 24GB): $0.45/hr spot.
+notes: 'Azure Spot NVadsA10 v5 (A10G 24GB): $0.45/hr spot.
+
   Azure integration: managed disks, VNet, Entra ID.
+
   Full pipeline 1080p with INT8 + IC-Light.
-  Good for Azure-native enterprise workloads.
+
+  Good for Azure-native enterprise workloads.'
 warnings:
-  - "Spot pricing variable"
-  - "INT8 required for IC-Light on 24 GB"
-  - "Best for: Azure ecosystem"
+- Spot pricing variable
+- INT8 required for IC-Light on 24 GB
+- 'Best for: Azure ecosystem'
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

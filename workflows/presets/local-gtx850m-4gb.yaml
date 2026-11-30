@@ -1,33 +1,41 @@
 id: local-gtx850m-4gb
-name: "Local GTX 850M 4GB (CPU Fallback Only)"
+name: Local GTX 850M 4GB (CPU Fallback Only)
 hardware:
-  gpu: "NVIDIA GeForce GTX 850M"
+  gpu: NVIDIA GeForce GTX 850M
   vram_gb: 4
-  architecture: "Maxwell (sm_50)"
+  architecture: Maxwell (sm_50)
   cuda_support: false
-target: "local-windows"
+target: local-windows
 vram_gb: 4
-precision: "fp32"
+precision: fp32
 matanyone_max_size: 0
 enabled_stages: []
 models_to_load: []
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-  CUDA_VISIBLE_DEVICES: "-1"
-model_offload_strategy: "cpu_only_all"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+  CUDA_VISIBLE_DEVICES: '-1'
+model_offload_strategy: cpu_only_all
 expected_fps: 0.02
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  GTX 850M (Maxwell sm_50) is NOT supported by modern PyTorch/CUDA 12.x.
+notes: 'GTX 850M (Maxwell sm_50) is NOT supported by modern PyTorch/CUDA 12.x.
+
   All GPU stages disabled. Pipeline runs CPU-only with severe performance penalties.
+
   MatAnyone2, GroundingDINO, SAM 2.1, IC-Light, Depth-Anything-V2 cannot run on GPU.
+
   faster-whisper and ClearVoice run CPU-only (slow).
-  Use only for testing/validation, not production.
+
+  Use only for testing/validation, not production.'
 warnings:
-  - "GPU unsupported by CUDA 12.x (Maxwell sm_50)"
-  - "All CUDA stages disabled; CPU fallback only"
-  - "MatAnyone2 video matting will NOT run (requires 8+ GB VRAM)"
-  - "Expected 50-100x slowdown vs 24 GB GPU"
-  - "Not recommended for any real workload"
+- GPU unsupported by CUDA 12.x (Maxwell sm_50)
+- All CUDA stages disabled; CPU fallback only
+- MatAnyone2 video matting will NOT run (requires 8+ GB VRAM)
+- Expected 50-100x slowdown vs 24 GB GPU
+- Not recommended for any real workload
+license_warning: 'No non-commercial models loaded in this preset.
+
+  All models: Apache-2.0, MIT, or permissive.
+
+  See research/RESEARCH_EXPANSION.md for full license audit.'

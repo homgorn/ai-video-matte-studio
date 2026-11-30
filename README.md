@@ -12,7 +12,7 @@ You have a video with a speaker and you want to remove or replace the background
 
 - **Research**: 30+ GPU cloud providers compared, with prices, VRAM, persistence and reliability — see [GPU_INFERENCE_RESEARCH_REPORT.md](GPU_INFERENCE_RESEARCH_REPORT.md), [wiki/](wiki/), [db/knowledge.db](db/knowledge.db), and [db/knowledge_graph.json](db/knowledge_graph.json).
 - **Decision support**: [cost calculator](calculator/) with a plugin generator that emits a ready-to-use workflow for your hardware and IDE.
-- **~50 workflow presets** for every GPU tier and major execution environment — [workflows/](workflows/).
+- **57 workflow presets** for every GPU tier and major execution environment — [workflows/](workflows/).
 - **Universal IDE plugins** (Claude Code, Cursor, Windsurf, Copilot, OpenCode, Aider, Continue, Roo, Cline, Gemini CLI, Codex, Antigravity, generic) — [plugins/](plugins/).
 - **Verification**: preflight scripts, QA protocol, acceptance tests — [tests/](tests/), [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
 

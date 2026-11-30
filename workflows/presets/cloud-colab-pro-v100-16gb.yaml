@@ -1,41 +1,62 @@
 id: cloud-colab-pro-v100-16gb
-name: "Google Colab Pro - V100 16GB (Compute Units)"
+name: Google Colab Pro - V100 16GB (Compute Units)
 hardware:
-  gpu: "NVIDIA V100"
+  gpu: NVIDIA V100
   vram_gb: 16
-  architecture: "Volta (sm_70)"
+  architecture: Volta (sm_70)
   cuda_support: true
-target: "colab"
+target: colab
 vram_gb: 16
-precision: "int8"
+precision: int8
 matanyone_max_size: 720
-enabled_stages: ["matte", "face", "audio", "captions", "assemble"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-small"
-  - "faster-whisper-large-v3-turbo"
-  "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-small
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_sequential_offload_iclight_cpu"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_sequential_offload_iclight_cpu
 expected_fps: 5.5
-cost_estimate_per_hour_usd: 0.50
-notes: |
-  Colab Pro: V100 16GB available via compute units (~2-3 units/hr).
+cost_estimate_per_hour_usd: 0.5
+notes: 'Colab Pro: V100 16GB available via compute units (~2-3 units/hr).
+
   $9.99/mo for 100 units → ~33-50 hours of V100 time.
+
   Still ephemeral, no background (Pro+ required), no persistent storage.
+
   V100 faster than T4 for FP16 but same 16 GB VRAM limit.
+
   IC-Light still disabled; use INT8 + max_size=720.
-  Better for experimentation than production.
+
+  Better for experimentation than production.'
 warnings:
-  - "Ephemeral: data lost on disconnect"
-  - "No background execution (Pro+ required)"
-  - "No persistent storage"
-  - "V100 availability not guaranteed"
-  - "Compute units: V100 ~2-3 units/hr, A100 ~5-10 units/hr"
-  - "IC-Light relighting DISABLED"
+- 'Ephemeral: data lost on disconnect'
+- No background execution (Pro+ required)
+- No persistent storage
+- V100 availability not guaranteed
+- 'Compute units: V100 ~2-3 units/hr, A100 ~5-10 units/hr'
+- IC-Light relighting DISABLED
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

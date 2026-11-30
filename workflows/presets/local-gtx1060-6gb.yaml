@@ -1,34 +1,47 @@
 id: local-gtx1060-6gb
-name: "Local GTX 1060 6GB (Pascal, CPU Fallback for Heavy Models)"
+name: Local GTX 1060 6GB (Pascal, CPU Fallback for Heavy Models)
 hardware:
-  gpu: "NVIDIA GeForce GTX 1060"
+  gpu: NVIDIA GeForce GTX 1060
   vram_gb: 6
-  architecture: "Pascal (sm_60)"
+  architecture: Pascal (sm_60)
   cuda_support: true
-target: "local-windows"
+target: local-windows
 vram_gb: 6
-precision: "fp32"
+precision: fp32
 matanyone_max_size: 0
-enabled_stages: ["face", "audio", "captions"]
+enabled_stages:
+- face
+- audio
+- captions
 models_to_load:
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "cpu_offload_heavy_models"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: cpu_offload_heavy_models
 expected_fps: 0.05
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  6 GB VRAM (Pascal sm_60) supported by CUDA 12.x but insufficient for MatAnyone2/SAM 2.1/IC-Light.
-  Enabled stages: face (MediaPipe, CPU/GPU minimal), audio (ClearVoice + faster-whisper CPU), captions (faster-whisper CPU).
-  Disabled stages: matte (MatAnyone2 needs 8+ GB), relight (IC-Light needs 8+ GB), assemble (depends on matte).
-  For video matting, use cloud preset or upgrade GPU.
+notes: '6 GB VRAM (Pascal sm_60) supported by CUDA 12.x but insufficient for MatAnyone2/SAM
+  2.1/IC-Light.
+
+  Enabled stages: face (MediaPipe, CPU/GPU minimal), audio (ClearVoice + faster-whisper
+  CPU), captions (faster-whisper CPU).
+
+  Disabled stages: matte (MatAnyone2 needs 8+ GB), relight (IC-Light needs 8+ GB),
+  assemble (depends on matte).
+
+  For video matting, use cloud preset or upgrade GPU.'
 warnings:
-  - "MatAnyone2 video matting DISABLED (needs 8+ GB VRAM)"
-  - "SAM 2.1 / GroundingDINO / IC-Light / Depth-Anything-V2 DISABLED"
-  - "Only audio transcription, enhancement, and face landmarks available"
-  - "FP32 only (no Tensor Cores on Pascal)"
-  - "Consider cloud GPU for full pipeline"
+- MatAnyone2 video matting DISABLED (needs 8+ GB VRAM)
+- SAM 2.1 / GroundingDINO / IC-Light / Depth-Anything-V2 DISABLED
+- Only audio transcription, enhancement, and face landmarks available
+- FP32 only (no Tensor Cores on Pascal)
+- Consider cloud GPU for full pipeline
+license_warning: 'No non-commercial models loaded in this preset.
+
+  All models: Apache-2.0, MIT, or permissive.
+
+  See research/RESEARCH_EXPANSION.md for full license audit.'

@@ -1,42 +1,63 @@
 id: cloud-kaggle-t4-16gb
-name: "Kaggle Free - T4 16GB (30h/week, No Internet)"
+name: Kaggle Free - T4 16GB (30h/week, No Internet)
 hardware:
-  gpu: "NVIDIA T4"
+  gpu: NVIDIA T4
   vram_gb: 16
-  architecture: "Turing (sm_75)"
+  architecture: Turing (sm_75)
   cuda_support: true
-target: "kaggle"
+target: kaggle
 vram_gb: 16
-precision: "int8"
+precision: int8
 matanyone_max_size: 720
-enabled_stages: ["matte", "face", "audio", "captions", "assemble"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-small"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-small
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_sequential_offload_iclight_cpu"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_sequential_offload_iclight_cpu
 expected_fps: 4.0
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  Kaggle Free: T4 16GB, 30 hours/week quota.
+notes: 'Kaggle Free: T4 16GB, 30 hours/week quota.
+
   CRITICAL: No internet access on free tier (fixed datasets only).
+
   Must pre-upload all model weights as Kaggle Datasets (max 50 GB).
+
   9-hour max session, no background execution.
+
   IC-Light disabled; INT8 + max_size=720 mandatory.
-  Good for experimentation if you can pre-package models.
+
+  Good for experimentation if you can pre-package models.'
 warnings:
-  - "NO INTERNET on free tier (cannot download models at runtime)"
-  - "Must upload all weights as Kaggle Datasets beforehand"
-  - "30 hours/week quota"
-  - "9h max session, no background"
-  - "No persistent storage between sessions (use Datasets)"
-  - "IC-Light relighting DISABLED"
-  - "Not suitable for production or new model testing"
+- NO INTERNET on free tier (cannot download models at runtime)
+- Must upload all weights as Kaggle Datasets beforehand
+- 30 hours/week quota
+- 9h max session, no background
+- No persistent storage between sessions (use Datasets)
+- IC-Light relighting DISABLED
+- Not suitable for production or new model testing
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

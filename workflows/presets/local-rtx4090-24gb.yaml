@@ -1,39 +1,61 @@
 id: local-rtx4090-24gb
-name: "Local RTX 4090 24GB (Ada Lovelace, Full Pipeline 1080p Fast)"
+name: Local RTX 4090 24GB (Ada Lovelace, Full Pipeline 1080p Fast)
 hardware:
-  gpu: "NVIDIA GeForce RTX 4090"
+  gpu: NVIDIA GeForce RTX 4090
   vram_gb: 24
-  architecture: "Ada Lovelace (sm_89)"
+  architecture: Ada Lovelace (sm_89)
   cuda_support: true
-target: "local-windows"
+target: local-windows
 vram_gb: 24
-precision: "int8"
+precision: int8
 matanyone_max_size: 1080
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_resident_selective_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_resident_selective_offload
 expected_fps: 18.0
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  RTX 4090 24GB: same VRAM as 3090 but 40-50% faster compute (Ada Lovelace, 4th gen Tensor Cores).
+notes: 'RTX 4090 24GB: same VRAM as 3090 but 40-50% faster compute (Ada Lovelace,
+  4th gen Tensor Cores).
+
   All 6 stages enabled at 1080p with INT8.
+
   FP8 quantization possible for additional speedup (experimental).
+
   Expected ~25-30 sec per minute of 1080p30 video.
-  Best consumer GPU for this pipeline.
+
+  Best consumer GPU for this pipeline.'
 warnings:
-  - "Use INT8 quantization; FP16 risks OOM with all models"
-  - "FP8 experimental; test thoroughly before production"
-  - "Power draw ~450W; ensure adequate PSU/cooling"
-  - "Same VRAM ceiling as 3090; 4K not feasible without tiling"
+- Use INT8 quantization; FP16 risks OOM with all models
+- FP8 experimental; test thoroughly before production
+- Power draw ~450W; ensure adequate PSU/cooling
+- Same VRAM ceiling as 3090; 4K not feasible without tiling
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

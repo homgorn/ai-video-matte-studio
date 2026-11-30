@@ -1,43 +1,63 @@
 id: local-apple-m1max
-name: "Local Apple M1 Max (MPS, Limited Support)"
+name: Local Apple M1 Max (MPS, Limited Support)
 hardware:
-  gpu: "Apple M1 Max (GPU cores: 24/32)"
+  gpu: 'Apple M1 Max (GPU cores: 24/32)'
   vram_gb: 32
-  architecture: "Apple Silicon (MPS)"
+  architecture: Apple Silicon (MPS)
   cuda_support: false
-target: "local-macos"
+target: local-macos
 vram_gb: 32
-precision: "fp16"
+precision: fp16
 matanyone_max_size: 720
-enabled_stages: ["matte", "face", "audio", "captions"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-small"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-small
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-  PYTORCH_ENABLE_MPS_FALLBACK: "1"
-model_offload_strategy: "mps_sequential_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+  PYTORCH_ENABLE_MPS_FALLBACK: '1'
+model_offload_strategy: mps_sequential_offload
 expected_fps: 1.5
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  Apple Silicon MPS backend: limited operator support for video models.
+notes: 'Apple Silicon MPS backend: limited operator support for video models.
+
   MatAnyone2, GroundingDINO, SAM 2.1 may fall back to CPU for unsupported ops.
+
   IC-Light relighting DISABLED (diffusers + custom attention not working on MPS).
+
   unified memory helps but MPS performance ~10-20% of equivalent NVIDIA GPU.
+
   Use max_size=720 for MatAnyone2; expect frequent MPS→CPU fallbacks.
-  Install: pip install torch torchvision torchaudio (auto-detects MPS).
+
+  Install: pip install torch torchvision torchaudio (auto-detects MPS).'
 warnings:
-  - "IC-Light relighting NOT SUPPORTED on MPS (custom CUDA kernels)"
-  - "Many video ops fall back to CPU (slow)"
-  - "MatAnyone2 memory bank may OOM unified memory at 1080p"
-  - "faster-whisper: use CPU backend (ctranslate2 no MPS)"
-  - "ClearVoice: may need CPU fallback"
-  - "Not recommended for production video pipeline"
-  - "Consider Mac + cloud GPU (RunPod/Modal) instead"
+- IC-Light relighting NOT SUPPORTED on MPS (custom CUDA kernels)
+- Many video ops fall back to CPU (slow)
+- MatAnyone2 memory bank may OOM unified memory at 1080p
+- 'faster-whisper: use CPU backend (ctranslate2 no MPS)'
+- 'ClearVoice: may need CPU fallback'
+- Not recommended for production video pipeline
+- Consider Mac + cloud GPU (RunPod/Modal) instead
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

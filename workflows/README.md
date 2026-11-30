@@ -1,6 +1,6 @@
 # GPU Workflow Presets Index
 
-This directory contains ~40 YAML preset files for the AI Video Matte Studio pipeline. Each preset defines hardware-specific configuration for running the 6-stage pipeline (matte, face, audio, captions, assemble, relight) on different GPUs and cloud platforms.
+This directory contains **~57 YAML preset files** for the AI Video Matte Studio pipeline. Each preset defines hardware-specific configuration for running the 6-stage pipeline (matte, face, audio, captions, assemble, relight) on different GPUs and cloud platforms.
 
 ## Quick Pick Guide
 
@@ -20,6 +20,25 @@ This directory contains ~40 YAML preset files for the AI Video Matte Studio pipe
 | **EU data residency / monthly** | `cloud-hetzner-rtx3090-24gb.yaml` (~$0.28/hr effective) |
 | **Ultra-cheap research (high failure)** | `cloud-salad-rtx3090-24gb-lowest.yaml` ($0.10/hr) |
 | **Free tier experimentation** | `cloud-colab-free-t4-16gb.yaml` / `cloud-kaggle-t4-16gb.yaml` |
+
+---
+
+## ⚠️ LICENSE WARNING — CRITICAL
+
+**Most presets load NON-COMMERCIAL models.** See `research/RESEARCH_EXPANSION.md` for full audit.
+
+| Model | License | Commercial Use |
+|-------|---------|----------------|
+| **MatAnyone 2** | NTU S-Lab License 1.0 | ❌ **NON-COMMERCIAL ONLY** |
+| **IC-Light V2** | Non-commercial (custom) | ❌ **NON-COMMERCIAL ONLY** |
+| **Depth-Anything-V2 Base/Large** | CC-BY-NC-4.0 | ❌ **NON-COMMERCIAL ONLY** |
+| **Depth-Anything-V2 Small** | Apache-2.0 | ✅ Commercial OK |
+| GroundingDINO, SAM 2.1 | Apache-2.0 | ✅ Commercial OK |
+| faster-whisper, ClearVoice, MediaPipe | MIT / Apache-2.0 | ✅ Commercial OK |
+
+**Permissive alternatives for video matting:** RobustVideoMatting (GPL-3.0, 8GB VRAM), BiRefNet (MIT code — verify weights license).
+
+**Every preset YAML includes a `license_warning` field** specifying which non-commercial models are loaded. **These presets are for RESEARCH / PERSONAL / NON-COMMERCIAL use only.**
 
 ---
 
@@ -150,7 +169,8 @@ This directory contains ~40 YAML preset files for the AI Video Matte Studio pipe
 | `env_vars` | Required environment variables |
 | `model_offload_strategy` | How to manage VRAM: `cpu_only_all`, `int8_sequential_offload_iclight_cpu`, `int8_resident_selective_offload`, `fp16_resident_selective`, `fp16_all_resident`, `mps_sequential_offload` |
 | `expected_fps` | Estimated processing FPS (1080p30 source) |
-| `cost_estimate_per_hour_usd` | Approximate GPU cost per hour |
+| `cost_estimate_per_hour_usd` | Published GPU hourly rate (sourced from provider pricing pages) |
+| `license_warning` | **NON-COMMERCIAL model alerts** — see research/RESEARCH_EXPANSION.md |
 | `warnings` | Critical limitations and gotchas |
 
 ---
@@ -192,9 +212,20 @@ These 6 patches from `DEPLOY-LOCAL-AI-STUDIO-WINDOWS.md` MUST be applied regardl
 
 ---
 
+## Cost Estimates — PROVISIONAL
+
+**Published $/hr rates are sourced from provider pricing pages (see GPU_INFERENCE_RESEARCH_REPORT.md).**
+
+**Cost per video is PROVISIONAL — run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only.**
+
+Previous per-video estimates (e.g., "$5-7 per hour of video") were fabricated from a 5x miscalculation and have been removed.
+
+---
+
 ## Related Files
 
 - [DECISION_TREE.md](DECISION_TREE.md) — Interactive flowchart for preset selection
 - [../plugins/README.md](../plugins/README.md) — IDE plugin installation guide
 - [../../DEPLOY-LOCAL-AI-STUDIO-WINDOWS.md](../../DEPLOY-LOCAL-AI-STUDIO-WINDOWS.md) — Original skill doc with Windows patches
 - [../../GPU_INFERENCE_RESEARCH_REPORT.md](../../GPU_INFERENCE_RESEARCH_REPORT.md) — Full cloud GPU research
+- [../../research/RESEARCH_EXPANSION.md](../../research/RESEARCH_EXPANSION.md) — **License compliance audit & permissive alternatives**

@@ -9,6 +9,9 @@ DB = Path(__file__).resolve().parent.parent / "db" / "knowledge.db"
 
 def init_fts(conn):
     conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS kb_fts USING fts5(name, description, attributes, content='entities', content_rowid='rowid')")
+    # External-content FTS5 tables need an explicit rebuild after entity imports.
+    conn.execute("INSERT INTO kb_fts(kb_fts) VALUES('rebuild')")
+    conn.commit()
 
 def search(term: str):
     with sqlite3.connect(DB) as conn:

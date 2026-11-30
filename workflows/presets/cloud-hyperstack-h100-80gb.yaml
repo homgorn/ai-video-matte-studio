@@ -1,37 +1,57 @@
 id: cloud-hyperstack-h100-80gb
-name: "Hyperstack - H100 80GB (NexGen, Per-Minute, EU)"
+name: Hyperstack - H100 80GB (NexGen, Per-Minute, EU)
 hardware:
-  gpu: "NVIDIA H100 SXM"
+  gpu: NVIDIA H100 SXM
   vram_gb: 80
-  architecture: "Hopper (sm_90)"
+  architecture: Hopper (sm_90)
   cuda_support: true
-target: "hyperstack"
+target: hyperstack
 vram_gb: 80
-precision: "fp16"
+precision: fp16
 matanyone_max_size: 2160
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-base"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-large"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-base
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-large
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "fp16_all_resident"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: fp16_all_resident
 expected_fps: 25.0
-cost_estimate_per_hour_usd: 3.20
-notes: |
-  Hyperstack H100 80GB SXM: $3.20/hr on-demand, $2.72/hr reserved.
+cost_estimate_per_hour_usd: 3.2
+notes: 'Hyperstack H100 80GB SXM: $3.20/hr on-demand, $2.72/hr reserved.
+
   Per-minute, free egress, EU.
+
   Hopper: 3x FP16, FP8, TEE.
-  Reserved $2.72/hr for committed workloads.
+
+  Reserved $2.72/hr for committed workloads.'
 warnings:
-  - "EU latency"
-  - "Per-minute billing"
-  - "Expensive; 4K/massive batch only"
+- EU latency
+- Per-minute billing
+- Expensive; 4K/massive batch only
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

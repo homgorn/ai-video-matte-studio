@@ -1,43 +1,65 @@
 id: cloud-colab-free-t4-16gb
-name: "Google Colab Free - T4 16GB (Ephemeral, 12h Max)"
+name: Google Colab Free - T4 16GB (Ephemeral, 12h Max)
 hardware:
-  gpu: "NVIDIA T4"
+  gpu: NVIDIA T4
   vram_gb: 16
-  architecture: "Turing (sm_75)"
+  architecture: Turing (sm_75)
   cuda_support: true
-target: "colab"
+target: colab
 vram_gb: 16
-precision: "int8"
+precision: int8
 matanyone_max_size: 720
-enabled_stages: ["matte", "face", "audio", "captions", "assemble"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-small"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-small
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_sequential_offload_iclight_cpu"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_sequential_offload_iclight_cpu
 expected_fps: 4.0
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  Colab Free T4 16GB: good for testing, NOT for production.
+notes: 'Colab Free T4 16GB: good for testing, NOT for production.
+
   12-hour max session, 90-min idle timeout, no background execution.
+
   No persistent storage; models re-download each session (30-60 sec from HF).
+
   IC-Light relighting DISABLED (needs 8-12 GB VRAM alone).
+
   Use max_size=720 for MatAnyone2; INT8 mandatory.
+
   Checkpoint to Google Drive / GCS every 10 minutes.
-  Mount Drive: from google.colab import drive; drive.mount('/content/drive')
+
+  Mount Drive: from google.colab import drive; drive.mount(''/content/drive'')'
 warnings:
-  - "Ephemeral: all data lost on disconnect"
-  - "12h max session; 90min idle timeout"
-  - "No background execution (browser tab must stay active)"
-  - "No persistent storage; re-download models every session"
-  - "IC-Light relighting DISABLED"
-  - "GPU availability not guaranteed (T4 most common)"
-  - "Not suitable for batch/long-running jobs"
+- 'Ephemeral: all data lost on disconnect'
+- 12h max session; 90min idle timeout
+- No background execution (browser tab must stay active)
+- No persistent storage; re-download models every session
+- IC-Light relighting DISABLED
+- GPU availability not guaranteed (T4 most common)
+- Not suitable for batch/long-running jobs
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

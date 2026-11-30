@@ -1,40 +1,62 @@
 id: cloud-lambda-a10g-24gb
-name: "Lambda Labs - A10G 24GB (Jupyter-First)"
+name: Lambda Labs - A10G 24GB (Jupyter-First)
 hardware:
-  gpu: "NVIDIA A10G"
+  gpu: NVIDIA A10G
   vram_gb: 24
-  architecture: "Ampere (sm_80)"
+  architecture: Ampere (sm_80)
   cuda_support: true
-target: "lambda"
+target: lambda
 vram_gb: 24
-precision: "int8"
+precision: int8
 matanyone_max_size: 1080
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_resident_selective_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_resident_selective_offload
 expected_fps: 10.0
 cost_estimate_per_hour_usd: 0.75
-notes: |
-  Lambda Labs A10G 24GB: $0.75/hr on-demand, $0.50/hr reserved (1yr).
+notes: 'Lambda Labs A10G 24GB: $0.75/hr on-demand, $0.50/hr reserved (1yr).
+
   1-click Jupyter, Lambda Stack (pre-installed ML frameworks).
+
   Persistent home directory storage included.
+
   Full pipeline 1080p with INT8 + IC-Light (selective offload).
+
   Good for interactive development; less CLI-focused than RunPod.
-  No per-second billing (hourly minimum).
+
+  No per-second billing (hourly minimum).'
 warnings:
-  - "Hourly billing minimum (no per-second)"
-  - "INT8 required for IC-Light on 24 GB"
-  - "Higher cost than RunPod RTX A5000 ($0.27/hr) for similar perf"
-  - "Best for: Jupyter notebook workflows, Lambda Stack users"
+- Hourly billing minimum (no per-second)
+- INT8 required for IC-Light on 24 GB
+- Higher cost than RunPod RTX A5000 ($0.27/hr) for similar perf
+- 'Best for: Jupyter notebook workflows, Lambda Stack users'
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

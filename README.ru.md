@@ -12,7 +12,7 @@
 
 - **Исследование**: сравнено 30+ облачных GPU-провайдеров (цены, VRAM, персистентность, надёжность) — [GPU_INFERENCE_RESEARCH_REPORT.md](GPU_INFERENCE_RESEARCH_REPORT.md), [wiki/](wiki/), [db/knowledge.db](db/knowledge.db).
 - **Калькулятор и генератор плагинов**: [calculator/](calculator/) — по железу и задаче выдаёт оценку стоимости и готовый воркфлоу/плагин под вашу IDE.
-- **~50 воркфлоу** под каждый уровень видеокарты и среды выполнения — [workflows/](workflows/).
+- **57 воркфлоу** под каждый уровень видеокарты и среды выполнения — [workflows/](workflows/).
 - **Универсальные плагины для IDE** (Claude Code, Cursor, Windsurf, Copilot, OpenCode, Aider, Continue, Roo, Cline, Gemini CLI, Codex, Antigravity, generic) — [plugins/](plugins/).
 - **Верификация**: preflight-скрипты, QA-протокол, приёмочные тесты — [tests/](tests/), [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
 

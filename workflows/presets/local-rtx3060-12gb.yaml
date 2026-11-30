@@ -1,39 +1,58 @@
 id: local-rtx3060-12gb
-name: "Local RTX 3060 12GB (Ampere, 720p MatAnyone2)"
+name: Local RTX 3060 12GB (Ampere, 720p MatAnyone2)
 hardware:
-  gpu: "NVIDIA GeForce RTX 3060"
+  gpu: NVIDIA GeForce RTX 3060
   vram_gb: 12
-  architecture: "Ampere (sm_80)"
+  architecture: Ampere (sm_80)
   cuda_support: true
-target: "local-windows"
+target: local-windows
 vram_gb: 12
-precision: "int8"
+precision: int8
 matanyone_max_size: 720
-enabled_stages: ["matte", "face", "audio", "captions"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-small"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-small
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "sequential_int8_offload_iclight"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: sequential_int8_offload_iclight
 expected_fps: 3.5
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  12 GB VRAM allows MatAnyone2 at max_size=720 with INT8 quantization.
+notes: '12 GB VRAM allows MatAnyone2 at max_size=720 with INT8 quantization.
+
   IC-Light relighting disabled (needs 8-12 GB alone, exceeds budget with other models).
+
   Depth-Anything-V2-Small enabled for 3D lighting (lightweight).
+
   Use INT8 for all models; offload IC-Light to CPU if attempted.
-  GroundingDINO (Swin-T) + SAM 2.1 (Small) fit with aggressive offloading.
+
+  GroundingDINO (Swin-T) + SAM 2.1 (Small) fit with aggressive offloading.'
 warnings:
-  - "IC-Light relighting DISABLED (exceeds VRAM budget)"
-  - "MatAnyone2 limited to 720p input (upscaled to 1080p output)"
-  - "Must use INT8 quantization for all models"
-  - "Sequential model loading required (offload to CPU between stages)"
-  - "1080p source video processed at 720p then upscaled"
+- IC-Light relighting DISABLED (exceeds VRAM budget)
+- MatAnyone2 limited to 720p input (upscaled to 1080p output)
+- Must use INT8 quantization for all models
+- Sequential model loading required (offload to CPU between stages)
+- 1080p source video processed at 720p then upscaled
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'

@@ -1,40 +1,62 @@
 id: local-rtx3090-24gb
-name: "Local RTX 3090 24GB (Ampere, Full Pipeline 1080p)"
+name: Local RTX 3090 24GB (Ampere, Full Pipeline 1080p)
 hardware:
-  gpu: "NVIDIA GeForce RTX 3090"
+  gpu: NVIDIA GeForce RTX 3090
   vram_gb: 24
-  architecture: "Ampere (sm_80)"
+  architecture: Ampere (sm_80)
   cuda_support: true
-target: "local-windows"
+target: local-windows
 vram_gb: 24
-precision: "int8"
+precision: int8
 matanyone_max_size: 1080
-enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+enabled_stages:
+- matte
+- face
+- audio
+- captions
+- assemble
+- relight
 models_to_load:
-  - "matanyone2"
-  - "grounding-dino-tiny"
-  - "sam2.1-hiera-large"
-  - "faster-whisper-large-v3-turbo"
-  - "clearvoice-mossformer2-se-48k"
-  - "mediapipe-face-landmarker"
-  - "depth-anything-v2-small"
-  - "ic-light-realisticvision"
+- matanyone2
+- grounding-dino-tiny
+- sam2.1-hiera-large
+- faster-whisper-large-v3-turbo
+- clearvoice-mossformer2-se-48k
+- mediapipe-face-landmarker
+- depth-anything-v2-small
+- ic-light-realisticvision
 env_vars:
-  HF_HUB_DISABLE_XET: "1"
-  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
-  PYTHONUNBUFFERED: "1"
-model_offload_strategy: "int8_resident_selective_offload"
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+  PYTHONUNBUFFERED: '1'
+model_offload_strategy: int8_resident_selective_offload
 expected_fps: 12.0
 cost_estimate_per_hour_usd: 0.0
-notes: |
-  24 GB VRAM (RTX 3090) is the sweet spot for full pipeline at 1080p.
+notes: '24 GB VRAM (RTX 3090) is the sweet spot for full pipeline at 1080p.
+
   All 6 stages enabled with INT8 quantization.
+
   MatAnyone2 runs at max_size=1080 (native 1080p).
+
   IC-Light + RealisticVision fits with INT8 (~5 GB) + selective offload.
+
   SAM 2.1 Large can be used (better quality than Small).
-  Expected ~40 sec per 1080p30 minute of video.
+
+  Expected ~40 sec per 1080p30 minute of video.'
 warnings:
-  - "Use INT8 quantization; FP16 will OOM with all models loaded"
-  - "IC-Light may need brief CPU offload during peak memory"
-  - "Monitor VRAM with nvidia-smi during first run"
-  - "Close other GPU apps (browsers, games) before running"
+- Use INT8 quantization; FP16 will OOM with all models loaded
+- IC-Light may need brief CPU offload during peak memory
+- Monitor VRAM with nvidia-smi during first run
+- Close other GPU apps (browsers, games) before running
+license_warning: 'NON-COMMERCIAL MODELS LOADED:
+
+  - MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)
+
+  - IC-Light: Non-commercial license
+
+  - Depth-Anything-V2 Base/Large: CC-BY-NC-4.0
+
+  See research/RESEARCH_EXPANSION.md for permissive alternatives (RobustVideoMatting
+  GPL-3.0, BiRefNet MIT-code, Depth-Anything-V2 Small Apache-2.0).
+
+  This preset is for RESEARCH / PERSONAL / NON-COMMERCIAL use only.'
