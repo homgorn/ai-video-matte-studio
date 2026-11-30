@@ -1,4 +1,4 @@
-# Research Expansion: License Compliance Audit
+﻿# Research Expansion: License Compliance Audit
 
 **Date:** 2026-11-30  
 **Confidence:** 10/10 (measured from primary sources)  
@@ -16,18 +16,18 @@
 
 | Model | License | Commercial Use | Source |
 |-------|---------|----------------|--------|
-| **MatAnyone 2** | **NTU S-Lab License 1.0** | ❌ **NON-COMMERCIAL ONLY** | [GitHub: PicsartAIResearch/MatAnyone](https://github.com/PicsartAIResearch/MatAnyone) — LICENSE file |
-| **Depth-Anything-V2 Base/Large/Giant** | **CC-BY-NC-4.0** | ❌ **NON-COMMERCIAL ONLY** | [GitHub: DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2) — LICENSE |
-| **Depth-Anything-V2 Small** | **Apache-2.0** | ✅ Commercial OK | Same repo — model card |
-| **IC-Light V2** | **Non-commercial (custom)** | ❌ **NON-COMMERCIAL ONLY** | [GitHub: lllyasviel/IC-Light](https://github.com/lllyasviel/IC-Light) — README/LICENSE |
-| **BRIA RMBG** | **CC-BY-NC-4.0** | ❌ **NON-COMMERCIAL ONLY** | [HuggingFace: briaai/RMBG-1.4](https://huggingface.co/briaai/RMBG-1.4) |
-| **GroundingDINO (Swin-T/Base)** | **Apache-2.0** | ✅ Commercial OK | [GitHub: IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) |
-| **SAM 2.1** | **Apache-2.0** | ✅ Commercial OK | [GitHub: facebookresearch/segment-anything-2](https://github.com/facebookresearch/segment-anything-2) |
-| **faster-whisper** | **MIT** | ✅ Commercial OK | [GitHub: SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
-| **ClearVoice (MossFormer2)** | **MIT** | ✅ Commercial OK | [GitHub: modelscope/ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) |
-| **MediaPipe FaceLandmarker** | **Apache-2.0** | ✅ Commercial OK | [GitHub: google/mediapipe](https://github.com/google/mediapipe) |
-| **RobustVideoMatting (RVM)** | **GPL-3.0** | ⚠️ Copyleft (source disclosure) | [GitHub: PeterL1n/RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) |
-| **BiRefNet** | **MIT (code)** | ✅ Code OK — **verify weights license** | [GitHub: ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) |
+| **MatAnyone 2** | **NTU S-Lab License 1.0** | âŒ **NON-COMMERCIAL ONLY** | [GitHub: PicsartAIResearch/MatAnyone](https://github.com/PicsartAIResearch/MatAnyone) â€” LICENSE file |
+| **Depth-Anything-V2 Base/Large/Giant** | **CC-BY-NC-4.0** | âŒ **NON-COMMERCIAL ONLY** | [GitHub: DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2) â€” LICENSE |
+| **Depth-Anything-V2 Small** | **Apache-2.0** | âœ… Commercial OK | Same repo â€” model card |
+| **IC-Light V2** | **Non-commercial (custom)** | âŒ **NON-COMMERCIAL ONLY** | [GitHub: lllyasviel/IC-Light](https://github.com/lllyasviel/IC-Light) â€” README/LICENSE |
+| **BRIA RMBG** | **CC-BY-NC-4.0** | âŒ **NON-COMMERCIAL ONLY** | [HuggingFace: briaai/RMBG-1.4](https://huggingface.co/briaai/RMBG-1.4) |
+| **GroundingDINO (Swin-T/Base)** | **Apache-2.0** | âœ… Commercial OK | [GitHub: IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) |
+| **SAM 2.1** | **Apache-2.0** | âœ… Commercial OK | [GitHub: facebookresearch/segment-anything-2](https://github.com/facebookresearch/segment-anything-2) |
+| **faster-whisper** | **MIT** | âœ… Commercial OK | [GitHub: SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| **ClearVoice (MossFormer2)** | **MIT** | âœ… Commercial OK | [GitHub: modelscope/ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) |
+| **MediaPipe FaceLandmarker** | **Apache-2.0** | âœ… Commercial OK | [GitHub: google/mediapipe](https://github.com/google/mediapipe) |
+| **RobustVideoMatting (RVM)** | **GPL-3.0** | âš ï¸ Copyleft (source disclosure) | [GitHub: PeterL1n/RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) |
+| **BiRefNet** | **MIT (code)** | âœ… Code OK â€” **verify weights license** | [GitHub: ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) |
 
 ---
 
@@ -37,15 +37,15 @@
 
 | Stage | Model | License | Commercial? |
 |-------|-------|---------|-------------|
-| **Matte (core)** | MatAnyone2 | NTU S-Lab 1.0 | ❌ NO |
-| **Matte (aux)** | GroundingDINO | Apache-2.0 | ✅ YES |
-| **Matte (aux)** | SAM 2.1 | Apache-2.0 | ✅ YES |
-| **Relight (fast)** | Depth-Anything-V2 Small | Apache-2.0 | ✅ YES |
-| **Relight (full)** | Depth-Anything-V2 Base/Large | CC-BY-NC-4.0 | ❌ NO |
-| **Relight (diffusion)** | IC-Light V2 | Non-commercial | ❌ NO |
-| **Audio** | ClearVoice | MIT | ✅ YES |
-| **Captions** | faster-whisper | MIT | ✅ YES |
-| **Face** | MediaPipe | Apache-2.0 | ✅ YES |
+| **Matte (core)** | MatAnyone2 | NTU S-Lab 1.0 | âŒ NO |
+| **Matte (aux)** | GroundingDINO | Apache-2.0 | âœ… YES |
+| **Matte (aux)** | SAM 2.1 | Apache-2.0 | âœ… YES |
+| **Relight (fast)** | Depth-Anything-V2 Small | Apache-2.0 | âœ… YES |
+| **Relight (full)** | Depth-Anything-V2 Base/Large | CC-BY-NC-4.0 | âŒ NO |
+| **Relight (diffusion)** | IC-Light V2 | Non-commercial | âŒ NO |
+| **Audio** | ClearVoice | MIT | âœ… YES |
+| **Captions** | faster-whisper | MIT | âœ… YES |
+| **Face** | MediaPipe | Apache-2.0 | âœ… YES |
 
 **Result:** The matte stage (core product) and full relight stage are **non-commercial only**.
 
@@ -57,9 +57,9 @@
 |------|--------------|-------------|---------|------|-------|
 | **Video Matting** | MatAnyone2 | **RobustVideoMatting (RVM)** | GPL-3.0 | 8 GB | Recurrent, 4K, real-time. Requires source disclosure. |
 | **Video Matting** | MatAnyone2 | **BiRefNet** | MIT (code) | ~6 GB | Discrete frames, high quality. **Verify weights license.** |
-| **Video Matting** | MatAnyone2 | **BRIA RMBG** | CC-BY-NC-4.0 | — | Still NC. |
+| **Video Matting** | MatAnyone2 | **BRIA RMBG** | CC-BY-NC-4.0 | â€” | Still NC. |
 | **Depth (relight)** | Depth-Anything-V2 Base/Large | **Depth-Anything-V2 Small** | Apache-2.0 | 0.5 GB | Lower quality, but permissive. |
-| **Relight (diffusion)** | IC-Light V2 | **IC-Light V1 (if permissive)** | Check | — | V1 may have different license. |
+| **Relight (diffusion)** | IC-Light V2 | **IC-Light V1 (if permissive)** | Check | â€” | V1 may have different license. |
 | **Relight (diffusion)** | IC-Light V2 | **Custom ControlNet + SDXL** | Depends | 12+ GB | Build your own permissive relighter. |
 
 ---
@@ -75,7 +75,7 @@
 1. **Replace MatAnyone2** with RobustVideoMatting (GPL-3.0) or BiRefNet (verify weights)
 2. **Keep Depth-Anything-V2 Small** for fast relight (Apache-2.0)
 3. **Drop IC-Light V2** or build custom permissive relighter
-4. **Audit all weights** — code license ≠ weights license
+4. **Audit all weights** â€” code license â‰  weights license
 
 ### Option C: License Negotiation
 - Contact NTU S-Lab for MatAnyone2 commercial license
@@ -106,10 +106,10 @@ Presets using only `depth-anything-v2-small` (Apache-2.0) carry a lighter warnin
 
 **Previous per-video cost claims (e.g., "Estimated cost for 1 hour 1080p video: ~$5-7") were FABRICATED.**
 
-- **Error source:** Misread "40 sec per minute of video" as "40 sec per frame" → 5x inflation
+- **Error source:** Misread "40 sec per minute of video" as "40 sec per frame" â†’ 5x inflation
 - **Actual:** ~40 seconds GPU time per minute of 1080p30 source video (keyframe-optimized)
 - **Correction:** All per-video $ estimates REMOVED. Only published $/hr rates retained.
-- **New standard:** "Cost per video is PROVISIONAL — run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only."
+- **New standard:** "Cost per video is PROVISIONAL â€” run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only."
 
 ---
 
@@ -145,3 +145,17 @@ Before any commercial deployment:
 ---
 
 *This research expansion supersedes any license assumptions in the original GPU_INFERENCE_RESEARCH_REPORT.md.*
+---
+
+## VERIFICATION UPDATE (2026-11-30, primary sources)
+
+Three earlier claims re-checked against primary sources:
+
+| Claim | Status | Source | Confidence |
+|-------|--------|--------|------------|
+| MatAnyone2 non-commercial | **CONFIRMED** — LICENSE.txt text: "Redistribution and use for non-commercial purpose... For commercial purpose... contact the contributor(s)". Contacts: peiqingyang99@outlook.com, shangchenzhou@gmail.com, ccloy@ntu.edu.sg | https://github.com/pq-yang/MatAnyone2/blob/main/LICENSE.txt | 10 (MEASURED) |
+| RVM performance | **CONFIRMED** — official repo speed table: RTX 3090 FP16 HD 172 FPS / 4K 154 FPS; RTX 2060 Super 134/108 FPS; GTX 1080 Ti FP32 104/74 FPS (tensor throughput only; conversion script slower). Model size 14.5 MB (MobileNetV3) | https://github.com/PeterL1n/RobustVideoMatting | 10 (MEASURED) |
+| BiRefNet weights license | **UPDATED** — owner stated in issue #316 (2026-07-29): "All the codes and weights are under the MIT license." Earlier issue #306 acknowledges DIS5K dataset license conflict and promises separated academic/commercial weights in v2. Net: MIT grant confirmed by owner; dataset-lineage risk remains for DIS5K-trained checkpoints until v2. | https://github.com/ZhengPeng7/BiRefNet/issues/316 and issue #306 | 9 (MEASURED) |
+
+**Impact:** BiRefNet is now a cleaner commercial candidate than the first report implied (owner-confirmed MIT weights). RVM remains the safest real-time matting option with measured speed numbers. The MatAnyone2 blocker is verified at the highest confidence level; no change in recommendation.
+

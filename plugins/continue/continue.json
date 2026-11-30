@@ -1,0 +1,73 @@
+{
+  "project": "AI Video Matte Studio",
+  "description": "100% local/remote video AI pipeline: MatAnyone2 video matting, GroundingDINO, SAM 2.1, faster-whisper large-v3-turbo, ClearVoice 48kHz, MediaPipe FaceLandmarker, Depth-Anything-V2, IC-Light, ffmpeg h264_nvenc.",
+  "stages": ["matte", "face", "audio", "captions", "assemble", "relight"],
+  "cli": "python studio.py --stages matte,face,audio,captions,assemble,relight --input video.mp4 --output out/ --preset config/preset.yaml",
+  "mandatoryWindowsPatches": [
+    "torchvision.read_video → cv2.VideoCapture in vendor/MatAnyone2/matanyone2/utils/inference_utils.py",
+    "Launch env vars: HF_HUB_DISABLE_XET=1, HF_HUB_DISABLE_SYMLINKS_WARNING=1, PYTHONUNBUFFERED=1",
+    "cublas64_12.dll PATH fix for faster-whisper (add torch lib to PATH)",
+    "PyAV decode_audio fix: ffmpeg → numpy array → transcribe(array)",
+    "Sam2Processor input_boxes: 3-level nesting [[[x1,y1,x2,y2],...]]",
+    "MatAnyone2 max_size: ALWAYS set (720/800/1080) — NEVER max_size=-1 on <48GB VRAM"
+  ],
+  "hardwarePresets": {
+    "location": "workflows/presets/",
+    "count": 57,
+    "quickPick": {
+      "localRTX3090": "local-rtx3090-24gb.yaml",
+      "localRTX4090": "local-rtx4090-24gb.yaml",
+      "localRTX3060": "local-rtx3060-12gb.yaml",
+      "runPodSecure": "cloud-runpod-rtx3090-24gb-secure.yaml",
+      "vastInterruptible": "cloud-vast-rtx3090-24gb-interruptible.yaml",
+      "modalServerless": "cloud-modal-a10g-24gb.yaml",
+      "beamServerless": "cloud-beam-rtx4090-24gb.yaml"
+    }
+  },
+  "licenseWarning": {
+    "critical": true,
+    "message": "Most presets load NON-COMMERCIAL models. See research/RESEARCH_EXPANSION.md for full audit.",
+    "nonCommercialModels": [
+      "MatAnyone2: NTU S-Lab License 1.0 (NON-COMMERCIAL ONLY)",
+      "IC-Light V2: Non-commercial license",
+      "Depth-Anything-V2 Base/Large: CC-BY-NC-4.0"
+    ],
+    "permissiveAlternatives": [
+      "RobustVideoMatting (GPL-3.0, 8GB VRAM)",
+      "BiRefNet (MIT code — verify weights license)",
+      "Depth-Anything-V2 Small (Apache-2.0)"
+    ],
+    "note": "Every preset YAML includes a license_warning field. These presets are for RESEARCH / PERSONAL / NON-COMMERCIAL use only."
+  },
+  "codeStandards": {
+    "pythonVersion": "3.12 only",
+    "typeHints": "required on all public functions",
+    "noHardcodedPaths": "use config/preset.yaml",
+    "hfToken": "via secret manager only",
+    "checkpointInterval": "10 min on spot instances",
+    "verifyGPU": "torch.cuda.is_available() at startup"
+  },
+  "costEstimates": {
+    "note": "Published $/hr rates are sourced from provider pricing pages. Cost per video is PROVISIONAL — run a benchmark and fill tests/BENCHMARKS.md. Published $/hr shown only.",
+    "previousEstimatesRemoved": "Previous per-video estimates (e.g., $5-7 per hour of video) were fabricated from a 5x miscalculation and have been removed."
+  },
+  "safetyRules": [
+    "NEVER delete files without double confirmation",
+    "HF_TOKEN via secret manager only",
+    "No hardcoded secrets, paths, or credentials",
+    "Validate preset VRAM vs actual GPU before running"
+  ],
+  "fileStructure": {
+    "studio.py": "CLI entry",
+    "setup.py": "Patch + install",
+    "config/preset.yaml": "Active preset (copy from workflows/presets/)",
+    "stages/": "6 stage modules",
+    "vendor/MatAnyone2/": "Cloned via .pth",
+    "assets/face_landmarker.task": "MediaPipe model",
+    "workflows/presets/": "~57 YAML presets",
+    "workflows/README.md": "Index",
+    "workflows/DECISION_TREE.md": "Selection flowchart",
+    "research/RESEARCH_EXPANSION.md": "License audit",
+    "plugins/continue/continue.json": "This file"
+  }
+}
