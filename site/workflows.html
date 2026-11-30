@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 GPU Workflow Presets & IDE Plugins — AI Video Matte Studio</title>
+<meta name="description" content="About 50 workflow presets for every GPU tier — local, RunPod, Vast.ai, Colab, Modal, Kaggle — plus universal plugins for Claude Code, Cursor, Windsurf, Copilot, OpenCode and more.">
+<link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/workflows.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a href="index.html">Home</a> · <a href="calculator.html">Calculator</a> · <a href="workflows.html">Workflows</a> · <a href="research.html">Research</a> · <a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a></nav></header>
+<main>
+<h1>~50 GPU workflow presets and universal IDE plugins</h1>
+<p class="answer">AI Video Matte Studio ships about 50 YAML presets covering 4–80 GB GPUs across local Windows, RunPod, Vast.ai, Colab, Kaggle, Lambda, Modal, Beam and Paperspace, plus 13 IDE adapters that teach Claude Code, Cursor, Windsurf, Copilot, OpenCode, Aider, Continue, Roo, Cline, Gemini CLI, Codex, Antigravity and generic agents to run the pipeline correctly.</p>
+
+<h2>Quick pick by VRAM</h2>
+<table>
+<thead><tr><th>Your GPU / service</th><th>Preset tier</th><th>max_size</th><th>Precision</th><th>What works</th></tr></thead>
+<tbody>
+<tr><td>GTX 850M 4 GB / CPU</td><td>unsupported</td><td>—</td><td>—</td><td>Development only; cloud required</td></tr>
+<tr><td>RTX 3060 12 GB</td><td>minimal</td><td>480</td><td>INT8</td><td>Matte + audio, heavy offload</td></tr>
+<tr><td>T4 / V100 16 GB</td><td>viable</td><td>720</td><td>INT8</td><td>Full core pipeline</td></tr>
+<tr><td>RTX 3090/4090/L4/A10G 24 GB</td><td>comfortable</td><td>800</td><td>FP16</td><td>1080p matting, optional IC-Light</td></tr>
+<tr><td>RTX A6000/L40S 48 GB</td><td>optimal</td><td>1080</td><td>FP16</td><td>All models resident, relight</td></tr>
+<tr><td>A100/H100 80 GB</td><td>flagship</td><td>1440</td><td>FP16</td><td>Multi-video parallel</td></tr>
+</tbody>
+</table>
+
+<h2>IDE plugins</h2>
+<dl>
+<dt>Claude Code</dt><dd><code>plugins/claude-code/CLAUDE.md</code></dd>
+<dt>Cursor</dt><dd><code>plugins/cursor/.cursorrules</code></dd>
+<dt>Windsurf</dt><dd><code>plugins/windsurf/.windsurfrules</code></dd>
+<dt>GitHub Copilot</dt><dd><code>plugins/copilot/.github/copilot-instructions.md</code></dd>
+<dt>OpenCode / OpenChamber</dt><dd><code>plugins/opencode/AGENTS.md</code></dd>
+<dt>Aider / Continue / Roo / Cline</dt><dd><code>plugins/aider|continue|roo|cline/</code></dd>
+<dt>Gemini CLI / Codex / Antigravity / generic</dt><dd><code>plugins/&lt;ide&gt;/</code></dd>
+</dl>
+
+<p>Every adapter encodes the 6 mandatory Windows patches, safety rules (no deletion without confirmation, no hardcoded secrets), GPU verification and the QA protocol. Full index: <a href="https://github.com/homgorn/ai-video-matte-studio/tree/main/workflows">workflows/</a> and <a href="https://github.com/homgorn/ai-video-matte-studio/tree/main/plugins">plugins/</a>.</p>
+</main>
+<footer>AI Video Matte Studio · MIT · <a href="llms.txt">llms.txt</a></footer>
+</body>
+</html>

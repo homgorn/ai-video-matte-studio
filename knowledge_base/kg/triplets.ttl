@@ -1,0 +1,478 @@
+# Knowledge Graph Triplets (RDF/Turtle format)
+# Generated: 2026-11-30
+# Prefixes
+@prefix gpu: <http://example.org/gpu/> .
+@prefix model: <http://example.org/model/> .
+@prefix pipeline: <http://example.org/pipeline/> .
+@prefix provider: <http://example.org/provider/> .
+@prefix prop: <http://example.org/property/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# GPU Properties
+gpu:rtx_3090 prop:hasVRAM "24"^^xsd:integer ;
+    prop:hasArchitecture "Ampere" ;
+    prop:hasCUDACores "10496"^^xsd:integer ;
+    prop:hasFP16TFLOPS "35.6"^^xsd:decimal ;
+    prop:hasSMVersion "8.6" ;
+    prop:availableOn provider:runpod, provider:vast_ai, provider:jarvis_labs, provider:salad_cloud ;
+    prop:pricePerHour provider:runpod_secure "0.50"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "0.22"^^xsd:decimal ;
+    prop:pricePerHour provider:vast_interruptible "0.20"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_ondemand "0.41"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_spot "0.29"^^xsd:decimal ;
+    prop:pricePerHour provider:salad_lowest "0.10"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:rtx_4090 prop:hasVRAM "24"^^xsd:integer ;
+    prop:hasArchitecture "Ada Lovelace" ;
+    prop:hasCUDACores "16384"^^xsd:integer ;
+    prop:hasFP16TFLOPS "82.6"^^xsd:decimal ;
+    prop:hasSMVersion "8.9" ;
+    prop:availableOn provider:runpod, provider:vast_ai, provider:jarvis_labs, provider:salad_cloud, provider:beam ;
+    prop:pricePerHour provider:runpod_secure "0.89"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "0.34"^^xsd:decimal ;
+    prop:pricePerHour provider:vast_interruptible "0.40"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_ondemand "0.89"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_spot "0.50"^^xsd:decimal ;
+    prop:pricePerHour provider:salad_lowest "0.16"^^xsd:decimal ;
+    prop:pricePerHour provider:beam_serverless "0.69"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:rtx_a6000 prop:hasVRAM "48"^^xsd:integer ;
+    prop:hasArchitecture "Ampere" ;
+    prop:hasCUDACores "10752"^^xsd:integer ;
+    prop:hasFP16TFLOPS "38.7"^^xsd:decimal ;
+    prop:hasSMVersion "8.6" ;
+    prop:availableOn provider:runpod, provider:mased_compute, provider:hyperstack, provider:paperspace ;
+    prop:pricePerHour provider:runpod_secure "0.69"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "0.33"^^xsd:decimal ;
+    prop:pricePerHour provider:mased_compute "0.57"^^xsd:decimal ;
+    prop:pricePerHour provider:hyperstack "0.50"^^xsd:decimal ;
+    prop:pricePerHour provider:paperspace "1.10"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:rtx_6000_ada prop:hasVRAM "48"^^xsd:integer ;
+    prop:hasArchitecture "Ada Lovelace" ;
+    prop:hasCUDACores "18176"^^xsd:integer ;
+    prop:hasFP16TFLOPS "91.1"^^xsd:decimal ;
+    prop:hasSMVersion "8.9" ;
+    prop:availableOn provider:runpod, provider:mased_compute, provider:paperspace, provider:beam ;
+    prop:pricePerHour provider:runpod_secure "1.09"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "0.74"^^xsd:decimal ;
+    prop:pricePerHour provider:mased_compute "0.79"^^xsd:decimal ;
+    prop:pricePerHour provider:paperspace "1.89"^^xsd:decimal ;
+    prop:pricePerHour provider:beam "0.81"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:l4 prop:hasVRAM "24"^^xsd:integer ;
+    prop:hasArchitecture "Ada Lovelace" ;
+    prop:hasCUDACores "7424"^^xsd:integer ;
+    prop:hasFP16TFLOPS "30.3"^^xsd:decimal ;
+    prop:hasSMVersion "8.9" ;
+    prop:availableOn provider:runpod, provider:modal, provider:huggingface_spaces, provider:jarvis_labs, provider:gcp_spot ;
+    prop:pricePerHour provider:runpod_secure "0.69"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "0.44"^^xsd:decimal ;
+    prop:pricePerHour provider:modal_serverless "0.80"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces "0.80"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_ondemand "0.44"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_spot "0.29"^^xsd:decimal ;
+    prop:pricePerHour provider:gcp_spot "0.40"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:a10g prop:hasVRAM "24"^^xsd:integer ;
+    prop:hasArchitecture "Ampere" ;
+    prop:hasCUDACores "9216"^^xsd:integer ;
+    prop:hasFP16TFLOPS "31.2"^^xsd:decimal ;
+    prop:hasSMVersion "8.0" ;
+    prop:availableOn provider:lambda_labs, provider:modal, provider:huggingface_spaces, provider:aws_spot, provider:beam, provider:digitalocean_gpu ;
+    prop:pricePerHour provider:lambda_ondemand "0.75"^^xsd:decimal ;
+    prop:pricePerHour provider:modal_serverless "1.10"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces_small "1.00"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces_large "1.50"^^xsd:decimal ;
+    prop:pricePerHour provider:aws_spot "0.40"^^xsd:decimal ;
+    prop:pricePerHour provider:beam_ondemand "1.42"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+gpu:a100_80gb prop:hasVRAM "80"^^xsd:integer ;
+    prop:hasArchitecture "Ampere" ;
+    prop:hasCUDACores "6912"^^xsd:integer ;
+    prop:hasFP16TFLOPS "312"^^xsd:decimal ;
+    prop:hasSMVersion "8.0" ;
+    prop:availableOn provider:runpod, provider:lambda_labs, provider:modal, provider:huggingface_spaces, provider:hyperstack, provider:mased_compute, provider:paperspace, provider:replicate ;
+    prop:pricePerHour provider:runpod_secure "2.19"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "1.39"^^xsd:decimal ;
+    prop:pricePerHour provider:lambda_ondemand "2.50"^^xsd:decimal ;
+    prop:pricePerHour provider:modal_serverless "2.50"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces "2.50"^^xsd:decimal ;
+    prop:pricePerHour provider:hyperstack "1.60"^^xsd:decimal ;
+    prop:pricePerHour provider:mased_compute "1.39"^^xsd:decimal ;
+    prop:pricePerHour provider:paperspace "2.24"^^xsd:decimal ;
+    prop:pricePerHour provider:replicate "5.04"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "bf16", "int8" .
+
+gpu:h100_80gb prop:hasVRAM "80"^^xsd:integer ;
+    prop:hasArchitecture "Hopper" ;
+    prop:hasCUDACores "14592"^^xsd:integer ;
+    prop:hasFP16TFLOPS "756"^^xsd:decimal ;
+    prop:hasSMVersion "9.0" ;
+    prop:availableOn provider:runpod, provider:modal, provider:hyperstack, provider:mased_compute, provider:jarvis_labs, provider:lambda_labs, provider:paperspace, provider:beam, provider:replicate, provider:digitalocean_gpu ;
+    prop:pricePerHour provider:runpod_secure_pcie "2.89"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_secure_sxm "4.39"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community_pcie "1.99"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community_sxm "2.69"^^xsd:decimal ;
+    prop:pricePerHour provider:modal_serverless "3.95"^^xsd:decimal ;
+    prop:pricePerHour provider:hyperstack "2.50"^^xsd:decimal ;
+    prop:pricePerHour provider:hyperstack_sxm "3.20"^^xsd:decimal ;
+    prop:pricePerHour provider:mased_compute "3.10"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_sxm_ondemand "3.49"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_sxm_spot "1.54"^^xsd:decimal ;
+    prop:pricePerHour provider:lambda_ondemand "3.50"^^xsd:decimal ;
+    prop:pricePerHour provider:paperspace "3.09"^^xsd:decimal ;
+    prop:pricePerHour provider:replicate "5.49"^^xsd:decimal ;
+    prop:pricePerHour provider:beam_ondemand "2.75"^^xsd:decimal ;
+    prop:pricePerHour provider:digitalocean_ondemand "4.41"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "bf16", "fp8", "int8" .
+
+gpu:h200_141gb prop:hasVRAM "141"^^xsd:integer ;
+    prop:hasArchitecture "Hopper" ;
+    prop:hasCUDACores "14592"^^xsd:integer ;
+    prop:hasFP16TFLOPS "756"^^xsd:decimal ;
+    prop:hasSMVersion "9.0" ;
+    prop:availableOn provider:runpod, provider:modal, provider:hyperstack, provider:mased_compute, provider:jarvis_labs ;
+    prop:pricePerHour provider:runpod_secure "5.29"^^xsd:decimal ;
+    prop:pricePerHour provider:runpod_community "3.59"^^xsd:decimal ;
+    prop:pricePerHour provider:modal_serverless "4.54"^^xsd:decimal ;
+    prop:pricePerHour provider:hyperstack "3.99"^^xsd:decimal ;
+    prop:pricePerHour provider:mased_compute "3.95"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_sxm_ondemand "4.59"^^xsd:decimal ;
+    prop:pricePerHour provider:jarvis_sxm_spot "2.29"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "bf16", "fp8", "int8" .
+
+gpu:t4 prop:hasVRAM "16"^^xsd:integer ;
+    prop:hasArchitecture "Turing" ;
+    prop:hasCUDACores "2560"^^xsd:integer ;
+    prop:hasFP16TFLOPS "11.2"^^xsd:decimal ;
+    prop:hasSMVersion "7.5" ;
+    prop:availableOn provider:modal, provider:huggingface_spaces, provider:replicate, provider:aws_spot, provider:gcp_spot, provider:azure_spot, provider:colab ;
+    prop:pricePerHour provider:modal_serverless "0.59"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces_small "0.40"^^xsd:decimal ;
+    prop:pricePerHour provider:hf_spaces_medium "0.60"^^xsd:decimal ;
+    prop:pricePerHour provider:replicate "0.81"^^xsd:decimal ;
+    prop:pricePerHour provider:aws_spot "0.13"^^xsd:decimal ;
+    prop:pricePerHour provider:gcp_spot "0.11"^^xsd:decimal ;
+    prop:pricePerHour provider:azure_spot "0.12"^^xsd:decimal ;
+    prop:supportsPrecision "fp16", "int8" .
+
+# Model Properties
+model:matanyone2 prop:hasTask "video_matting" ;
+    prop:hasSizeGB "3.5"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "8"^^xsd:integer ;
+    prop:requiresVRAMINT8 "4"^^xsd:integer ;
+    prop:maxResolutionOn16GB "720p" ;
+    prop:maxResolutionOn24GB "1080p" ;
+    prop:maxResolutionOn48GB "4K" ;
+    prop:hasGitHubRepo "https://github.com/PicsartAIResearch/MatAnyone" ;
+    prop:hasHFRepo "PicsartAIResearch/MatAnyone2" ;
+    prop:supportsPrecision "fp16", "int8" ;
+    prop:dominatesCompute true ;
+    prop:processingTime1080pSec "40"^^xsd:integer .
+
+model:grounding_dino prop:hasTask "open_vocabulary_detection" ;
+    prop:hasSizeGB "0.9"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "2.5"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "1.2"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/IDEA-Research/GroundingDINO" ;
+    prop:hasHFRepo "ShilongLiu/GroundingDINO" ;
+    prop:checkpoint "groundingdino_swint_ogc.pth" ;
+    prop:backbone "Swin-T" ;
+    prop:supportsPrecision "fp16", "int8" .
+
+model:sam_2_1_large prop:hasTask "segmentation" ;
+    prop:hasSizeGB "1.0"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "3.5"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "1.8"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/facebookresearch/segment-anything-2" ;
+    prop:hasHFRepo "facebook/sam2-hiera-large" ;
+    prop:checkpoint "sam2.1_hiera_large.pt" ;
+    prop:backbone "Hiera-Large" ;
+    prop:supportsPrecision "fp16", "int8", "bf16" .
+
+model:faster_whisper_large_v3_turbo prop:hasTask "automatic_speech_recognition" ;
+    prop:hasSizeGB "3.0"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "3.5"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "1.8"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/SYSTRAN/faster-whisper" ;
+    prop:hasHFRepo "Systran/faster-whisper-large-v3-turbo" ;
+    prop:backend "CTranslate2" ;
+    prop:supportsPrecision "fp16", "int8_float16", "int8" ;
+    prop:benchmark13minFP16Sec "63"^^xsd:integer ;
+    prop:benchmark13minINT8Sec "59"^^xsd:integer ;
+    prop:benchmark13minINT8VRAMMB "2926"^^xsd:integer .
+
+model:clearvoice_mossformer2 prop:hasTask "speech_enhancement" ;
+    prop:hasSizeGB "1.0"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "1.5"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "0.8"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/modelscope/ClearerVoice-Studio" ;
+    prop:hasHFRepo "alibabasglab/ClearVoice" ;
+    prop:sampleRate "48000"^^xsd:integer ;
+    prop:supportsPrecision "fp16", "int8" .
+
+model:depth_anything_v2_small prop:hasTask "monocular_depth_estimation" ;
+    prop:hasSizeGB "0.5"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "0.8"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "0.4"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/DepthAnything/Depth-Anything-V2" ;
+    prop:hasHFRepo "depth-anything/Depth-Anything-V2-Small" ;
+    prop:checkpoint "depth_anything_v2_vits.pth" ;
+    prop:paramsM "24.8"^^xsd:decimal ;
+    prop:encoder "ViT-S" ;
+    prop:supportsPrecision "fp16", "int8" .
+
+model:ic_light prop:hasTask "relighting" ;
+    prop:hasSizeGB "10.0"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "10"^^xsd:integer ;
+    prop:requiresVRAMINT8 "5"^^xsd:integer ;
+    prop:hasGitHubRepo "https://github.com/lllyasviel/IC-Light" ;
+    prop:hasHFRepo "lllyasviel/IC-Light" ;
+    prop:includesRealisticVision true ;
+    prop:supportsPrecision "fp16", "int8" ;
+    prop:largestComponentInPipeline true .
+
+model:mediapipe_face_landmarker prop:hasTask "face_landmark_detection" ;
+    prop:hasSizeGB "0.004"^^xsd:decimal ;
+    prop:requiresVRAMFP16 "0.01"^^xsd:decimal ;
+    prop:requiresVRAMINT8 "0.01"^^xsd:decimal ;
+    prop:hasGitHubRepo "https://github.com/google/mediapipe" ;
+    prop:supportsPrecision "fp16", "int8", "fp32" ;
+    prop:negligibleVRAM true .
+
+# Pipeline Properties
+pipeline:video_ai_heavy prop:hasName "Heavy Video AI Pipeline" ;
+    prop:hasModels model:matanyone2, model:grounding_dino, model:sam_2_1_large, model:faster_whisper_large_v3_turbo, model:clearvoice_mossformer2, model:depth_anything_v2_small, model:ic_light, model:mediapipe_face_landmarker ;
+    prop:totalModelSizeGB "20"^^xsd:decimal ;
+    prop:minVRAMFP16GB "30"^^xsd:integer ;
+    prop:minVRAMINT8GB "15"^^xsd:integer ;
+    prop:recommendedVRAMGB "24"^^xsd:integer ;
+    prop:optimalVRAMGB "48"^^xsd:integer ;
+    prop:processingTimePerFrameSec "2.5"^^xsd:decimal ;
+    prop:gpuHoursPerHourVideo "10.4"^^xsd:decimal ;
+    prop:inputResolution "1920x1080" ;
+    prop:fps "30"^^xsd:integer ;
+    prop:keyframeInterval "15"^^xsd:integer ;
+    prop:recommendedGPU gpu:rtx_3090, gpu:rtx_4090, gpu:l4, gpu:a10g ;
+    prop:optimalGPU gpu:rtx_a6000, gpu:a100_80gb, gpu:h100_80gb .
+
+# Provider Properties
+provider:runpod prop:hasBilling "per_second" ;
+    prop:hasTiers "Secure Cloud", "Community Cloud", "Serverless", "Clusters" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "network_volumes" ;
+    prop:hasSSH true ;
+    prop:hasJupyter true ;
+    prop:hasRegions "30"^^xsd:integer ;
+    prop:hasTemplates true ;
+    prop:volumePriceUSDGBMo "0.05"^^xsd:decimal ;
+    prop:containerDiskPriceUSDGBMo "0.10"^^xsd:decimal .
+
+provider:vast_ai prop:hasBilling "per_second" ;
+    prop:isMarketplace true ;
+    prop:hasTiers "On-Demand", "Interruptible", "Reserved" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "volumes" ;
+    prop:hasSSH true ;
+    prop:hasJupyter true ;
+    prop:hasReliabilityScoring true ;
+    prop:hasDLPerf true ;
+    prop:minRuntimeBeforePreemptionMin "30"^^xsd:integer ;
+    prop:hasCLI "vastai" .
+
+provider:modal prop:hasBilling "per_second" ;
+    prop:isServerless true ;
+    prop:hasPersistence true ;
+    prop:persistenceType "modal_volumes" ;
+    prop:hasPythonSDK true ;
+    prop:coldStartSec "10"^^xsd:integer ;
+    prop:autoscale true ;
+    prop:freeCreditsMonthlyUSD "30"^^xsd:integer ;
+    prop:freeNetworkEgressTiBMo "1"^^xsd:integer .
+
+provider:beam prop:hasBilling "per_millisecond" ;
+    prop:isServerless true ;
+    prop:hasPersistentVMs true ;
+    prop:supportsBYOC true ;
+    prop:coldStartSec "10"^^xsd:integer ;
+    prop:hasPythonSDK true .
+
+provider:jarvis_labs prop:hasBilling "per_second" ;
+    prop:hasTiers "On-Demand", "Spot" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "disks_filesystems" ;
+    prop:hasSSH true ;
+    prop:hasJupyter true ;
+    prop:hasVSCode true ;
+    prop:hasRegions "India (Noida)" ;
+    prop:freeEgressInRegion true ;
+    prop:storagePriceUSDGBMo "0.10"^^xsd:decimal .
+
+provider:lambda_labs prop:hasBilling "per_hour" ;
+    prop:hasTiers "On-Demand", "Reserved" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "persistent_storage" ;
+    prop:hasJupyter1Click true ;
+    prop:hasLambdaStack true .
+
+provider:mased_compute prop:hasBilling "per_second" ;
+    prop:hasTiers "On-Demand" ;
+    prop:hasPersistence true ;
+    prop:hasBareMetal true ;
+    prop:hasClusters true ;
+    prop:hasInfiniBand true ;
+    prop:isNVIDIAPartner true .
+
+provider:hyperstack prop:hasBilling "per_minute" ;
+    prop:hasTiers "On-Demand", "Reserved", "Spot" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "ssvs" ;
+    prop:hasKubernetes true ;
+    prop:hasTerraformProvider true ;
+    prop:hasPythonSDK true ;
+    prop:hasGoSDK true ;
+    prop:freeEgress true .
+
+provider:salad_cloud prop:hasBilling "per_second" ;
+    prop:isDistributed true ;
+    prop:hasConsumerGPUs true ;
+    prop:hasPersistence false ;
+    prop:isPreemptible true ;
+    prop:isContainerBased true ;
+    prop:hasTiers "High", "Medium", "Low", "Lowest (Batch)" .
+
+provider:huggingface_spaces prop:hasBilling "per_minute" ;
+    prop:hasTiers "Free (CPU/ZeroGPU)", "Paid GPU" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "built_in_storage" ;
+    prop:supportsGradio true ;
+    prop:supportsDocker true ;
+    prop:hasZeroGPU true ;
+    prop:zeroGPUFreeForPro true ;
+    prop:proPriceUSDMonthly "9"^^xsd:integer .
+
+provider:paperspace prop:hasBilling "per_hour" ;
+    prop:hasTiers "Free", "Pro", "Growth", "Team" ;
+    prop:hasFreeTier true ;
+    prop:freeTierGPUs "M4000", "P4000" ;
+    prop:freeTierHoursLimit "12"^^xsd:integer ;
+    prop:freeTierStorageGB "5"^^xsd:integer ;
+    prop:hasPersistence true ;
+    prop:persistenceType "persistent_storage" .
+
+provider:digitalocean_gpu prop:hasBilling "per_second" ;
+    prop:hasTiers "On-Demand", "Spot", "Reserved (12mo)" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "volumes" ;
+    prop:hasKubernetes true .
+
+provider:aws_spot prop:hasBilling "per_second" ;
+    prop:interruptionNoticeMin "2"^^xsd:integer ;
+    prop:hasPersistence true ;
+    prop:persistenceType "ebs" ;
+    prop:hasCapacityBlocks true ;
+    prop:hasSavingsPlans true .
+
+provider:gcp_spot prop:hasBilling "per_second" ;
+    prop:preemptibleMaxRuntimeHr "24"^^xsd:integer ;
+    prop:hasPersistence true ;
+    prop:persistenceType "persistent_disks" ;
+    prop:hasSoleTenant true .
+
+provider:azure_spot prop:hasBilling "per_second" ;
+    prop:hasLowPriority true ;
+    prop:hasPersistence true ;
+    prop:persistenceType "managed_disks" .
+
+provider:colab prop:hasBilling "compute_units" ;
+    prop:hasFreeTier true ;
+    prop:proPriceUSDMonthly "9.99"^^xsd:decimal ;
+    prop:proPlusPriceUSDMonthly "49.99"^^xsd:decimal ;
+    prop:maxSessionHr "12"^^xsd:integer ;
+    prop:idleTimeoutMin "90"^^xsd:integer ;
+    prop:backgroundExecutionFree false ;
+    prop:backgroundExecutionProPlus true ;
+    prop:hasPersistence false ;
+    prop:persistenceMethods "google_drive", "gcs" ;
+    prop:gpuTypes "T4", "V100", "A100", "L4" ;
+    prop:enterpriseIntegration "vertex_ai" .
+
+provider:kaggle prop:hasBilling "free" ;
+    prop:gpuHoursWeekly "30"^^xsd:integer ;
+    prop:gpuTypes "T4", "P100" ;
+    prop:hasPersistence true ;
+    prop:persistenceType "datasets" ;
+    prop:maxSessionHr "9"^^xsd:integer ;
+    prop:hasInternetFreeTier false .
+
+provider:replicate prop:hasBilling "per_prediction" ;
+    prop:hasModelAPIs true ;
+    prop:customModelsFramework "cog" ;
+    prop:hardwareBilling "per_second" .
+
+provider:fal_ai prop:hasBilling "per_output" ;
+    prop:hasServerlessGPUs true ;
+    prop:hasModelAPIs true ;
+    prop:hasVideoModels true .
+
+provider:together_ai prop:hasBilling "per_token" ;
+    prop:isServerless true ;
+    prop:hasDedicatedEndpoints true ;
+    prop:hasGPUClusters true ;
+    prop:hasFineTuning true .
+
+provider:fireworks_ai prop:hasBilling "per_token" ;
+    prop:isServerless true ;
+    prop:hasReservedThroughput true ;
+    prop:hasSovereign true ;
+    prop:hasSpotMode true ;
+    prop:hasTrainingAPI true .
+
+provider:baseten prop:hasBilling "per_gpu_second" ;
+    prop:hasTruss true ;
+    prop:hasDedicatedInference true ;
+    prop:hasModelAPIs true ;
+    prop:hasTraining true ;
+    prop:hasSandboxes true ;
+    prop:hasGrid true .
+
+provider:skypilot prop:isOrchestrator true ;
+    prop:supportsClouds "aws", "gcp", "azure", "runpod", "lambda", "vast", "fluidstack" ;
+    prop:isSpotAware true ;
+    prop:hasAutoFailover true ;
+    prop:usesYAMLConfig true ;
+    prop:hasCostOptimization true .
+
+provider:runhouse prop:isOrchestrator true ;
+    prop:supportsClouds "any" ;
+    prop:pythonFunctionsRemote true ;
+    prop:hasSSHTunnel true ;
+    prop:hasFileSync true ;
+    prop:hasEnvSync true .
+
+# Cost Estimation for 1 hour 1080p video (10.4 GPU hours)
+# Format: provider GPU estimated_total_usd
+prop:costEstimate1hrVideo provider:runpod_secure_rtx3090 "5.25"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:runpod_secure_rtx4090 "6.28"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:vast_interruptible_rtx3090 "2.13"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:jarvis_spot_rtx3090 "3.03"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:modal_a10g "11.53"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:modal_a100_40gb "12.69"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:beam_rtx4090 "4.83"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:lambda_a10g "7.80"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:hf_spaces_l4 "8.32"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:paperspace_p6000 "11.44"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:digitalocean_rtx4000_ada "7.90"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:mased_a6000 "5.93"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:hyperstack_a6000 "5.20"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:salad_lowest_rtx3090 "1.04"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:aws_spot_g5_xlarge "4.26"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:gcp_spot_l4 "4.26"^^xsd:decimal ;
+prop:costEstimate1hrVideo provider:colab_pro_plus "8.32"^^xsd:decimal .

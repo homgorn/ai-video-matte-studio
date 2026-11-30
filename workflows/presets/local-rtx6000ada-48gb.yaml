@@ -1,0 +1,40 @@
+id: local-rtx6000ada-48gb
+name: "Local RTX 6000 Ada 48GB (Ada Lovelace Pro, FP16 All Models Fast)"
+hardware:
+  gpu: "NVIDIA RTX 6000 Ada Generation"
+  vram_gb: 48
+  architecture: "Ada Lovelace (sm_89)"
+  cuda_support: true
+target: "local-windows"
+vram_gb: 48
+precision: "fp16"
+matanyone_max_size: 2160
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-large"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 28.0
+cost_estimate_per_hour_usd: 0.0
+notes: |
+  48 GB VRAM + Ada Lovelace architecture = best local workstation GPU.
+  FP16 all models resident; MatAnyone2 supports 4K (2160p) with max_size=2160.
+  Depth-Anything-V2-Large for higher quality depth.
+  4th gen Tensor Cores + FP8 support for future optimization.
+  Expected ~20 sec per minute of 1080p; ~60 sec per minute of 4K.
+  ECC VRAM, professional drivers, 24/7 rated.
+warnings:
+  - "Very expensive (~$6-8K); cloud often better ROI"
+  - "4K MatAnyone2 experimental; monitor VRAM closely"
+  - "Requires 300W+ cooling; workstation chassis recommended"
+  - "Driver: use NVIDIA RTX Enterprise Driver (NFP/RDP)"

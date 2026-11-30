@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-30",
+  "warning": "All GPU prices are published rates reported by providers or aggregators (2024-2026), not measured by this project. Verify current price before paying. Processing-time model is provisional until a real benchmark exists.",
+  "stage_factors": {
+    "matte": 0.60,
+    "face": 0.12,
+    "audio": 0.08,
+    "captions": 0.10,
+    "assemble": 0.10
+  },
+  "resolution_factor": {
+    "720p": 0.45,
+    "1080p": 1.0,
+    "2K": 2.0,
+    "4K": 4.5
+  },
+  "precision_factor": {
+    "int8": 0.8,
+    "fp16": 1.0,
+    "fp32": 1.8
+  },
+  "vram_rules": [
+    {"min_vram": 4, "max_vram": 8, "tier": "unsupported", "max_size": null, "precision": "int8", "stages": [], "note": "Maxwell 4GB/sm_50 unsupported by modern PyTorch. CPU fallback or cloud required."},
+    {"min_vram": 9, "max_vram": 12, "tier": "minimal", "max_size": 480, "precision": "int8", "stages": ["matte", "audio", "captions", "assemble"], "note": "Very tight; sequential model offload; reduced matting size."},
+    {"min_vram": 13, "max_vram": 16, "tier": "viable", "max_size": 720, "precision": "int8", "stages": ["matte", "face", "audio", "captions", "assemble"], "note": "Skill default: max_size=720 prevents VRAM swap."},
+    {"min_vram": 17, "max_vram": 24, "tier": "comfortable", "max_size": 800, "precision": "fp16", "stages": ["matte", "face", "audio", "captions", "assemble"], "note": "1080p matting feasible with offload; IC-Light optional."},
+    {"min_vram": 25, "max_vram": 48, "tier": "optimal", "max_size": 1080, "precision": "fp16", "stages": ["matte", "face", "audio", "captions", "assemble", "relight"], "note": "All models resident possible; IC-Light available."},
+    {"min_vram": 49, "max_vram": 999, "tier": "flagship", "max_size": 1440, "precision": "fp16", "stages": ["matte", "face", "audio", "captions", "assemble", "relight"], "note": "Multi-video parallel possible."}
+  ],
+  "gpu_price_per_hour_usd": {
+    "GTX 850M 4GB (local)": 0.0,
+    "RTX 3060 12GB (local)": 0.0,
+    "RTX 3090 24GB (local)": 0.0,
+    "RTX 4090 24GB (local)": 0.0,
+    "T4 16GB (Colab Free)": 0.0,
+    "T4 16GB (Colab Pro CU)": 0.12,
+    "T4 16GB (Kaggle free)": 0.0,
+    "T4 16GB (Vast spot)": 0.13,
+    "L4 24GB (Colab Pro)": 0.17,
+    "L4 24GB (RunPod Secure)": 0.69,
+    "L4 24GB (Hyperstack)": 1.0,
+    "RTX 3090 24GB (RunPod Community)": 0.22,
+    "RTX 3090 24GB (RunPod Secure)": 0.50,
+    "RTX 3090 24GB (Vast interruptible)": 0.20,
+    "RTX 3090 24GB (Salad batch)": 0.10,
+    "RTX 4090 24GB (RunPod Community)": 0.34,
+    "RTX 4090 24GB (RunPod Secure)": 0.89,
+    "RTX 4090 24GB (Vast)": 0.40,
+    "RTX 4090 24GB (Modal serverless)": 1.10,
+    "A10G 24GB (Lambda)": 0.75,
+    "A10G 24GB (Modal)": 1.10,
+    "A10G 24GB (AWS spot g5)": 0.43,
+    "RTX A6000 48GB (RunPod Secure)": 0.69,
+    "A100 40GB (Lambda)": 1.29,
+    "A100 40GB (Modal)": 2.10,
+    "A100 80GB (RunPod Community)": 1.39,
+    "A100 80GB (Lambda)": 1.79,
+    "A100 80GB (Modal)": 2.50,
+    "H100 80GB (RunPod Community PCIe)": 1.99,
+    "H100 80GB (Modal)": 3.95
+  },
+  "speed_multiplier": {
+    "GTX 850M 4GB (local)": 0.0,
+    "T4 16GB (Colab Free)": 0.5,
+    "T4 16GB (Vast spot)": 0.5,
+    "L4 24GB (Colab Pro)": 1.0,
+    "L4 24GB (RunPod Secure)": 1.0,
+    "RTX 3090 24GB (RunPod Secure)": 1.0,
+    "RTX 4090 24GB (RunPod Secure)": 1.6,
+    "A100 80GB (RunPod Community)": 2.2,
+    "H100 80GB (Modal)": 3.0
+  },
+  "baseline_gpu_minutes_per_minute_of_1080p_video": 2.0,
+  "ide_targets": [
+    "claude-code", "cursor", "windsurf", "copilot", "opencode", "aider",
+    "continue", "roo", "cline", "gemini-cli", "codex", "antigravity", "generic"
+  ]
+}

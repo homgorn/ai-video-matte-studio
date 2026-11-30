@@ -1,0 +1,716 @@
+# Knowledge Graph Entities for GPU Inference Research
+# Version: 1.0
+# Generated: 2026-11-30
+
+gpus:
+  - id: "gpu:rtx_3090"
+    type: "GPU"
+    label: "NVIDIA RTX 3090"
+    properties:
+      vram_gb: 24
+      architecture: "Ampere"
+      cuda_cores: 10496
+      fp16_tflops: 35.6
+      int8_tops: 71.1
+      sm_version: "8.6"
+      release_date: "2020-09-24"
+      price_runpod_secure_usd_hr: 0.50
+      price_runpod_community_usd_hr: 0.22
+      price_vast_interruptible_usd_hr: 0.20
+      price_vast_ondemand_usd_hr: 0.40
+      price_jarvis_ondemand_usd_hr: 0.41
+      price_jarvis_spot_usd_hr: 0.29
+      price_salad_lowest_usd_hr: 0.10
+      price_massed_ondemand_usd_hr: null
+      price_hyperstack_ondemand_usd_hr: null
+      price_beam_serverless_usd_hr: null
+      price_modal_serverless_usd_hr: null
+
+  - id: "gpu:rtx_4090"
+    type: "GPU"
+    label: "NVIDIA RTX 4090"
+    properties:
+      vram_gb: 24
+      architecture: "Ada Lovelace"
+      cuda_cores: 16384
+      fp16_tflops: 82.6
+      int8_tops: 165.2
+      sm_version: "8.9"
+      release_date: "2022-10-12"
+      price_runpod_secure_usd_hr: 0.89
+      price_runpod_community_usd_hr: 0.34
+      price_vast_interruptible_usd_hr: 0.40
+      price_vast_ondemand_usd_hr: 0.65
+      price_jarvis_ondemand_usd_hr: 0.89
+      price_jarvis_spot_usd_hr: 0.50
+      price_salad_lowest_usd_hr: 0.16
+      price_beam_serverless_usd_hr: 0.69
+      price_modal_serverless_usd_hr: null
+
+  - id: "gpu:rtx_a5000"
+    type: "GPU"
+    label: "NVIDIA RTX A5000"
+    properties:
+      vram_gb: 24
+      architecture: "Ampere"
+      cuda_cores: 8192
+      fp16_tflops: 27.8
+      sm_version: "8.6"
+      price_runpod_secure_usd_hr: 0.27
+      price_runpod_community_usd_hr: 0.16
+      price_lambda_ondemand_usd_hr: null
+      price_jarvis_ondemand_usd_hr: null
+
+  - id: "gpu:rtx_a6000"
+    type: "GPU"
+    label: "NVIDIA RTX A6000"
+    properties:
+      vram_gb: 48
+      architecture: "Ampere"
+      cuda_cores: 10752
+      fp16_tflops: 38.7
+      sm_version: "8.6"
+      price_runpod_secure_usd_hr: 0.69
+      price_runpod_community_usd_hr: 0.33
+      price_massed_ondemand_usd_hr: 0.57
+      price_hyperstack_ondemand_usd_hr: 0.50
+      price_paperspace_ondemand_usd_hr: 1.10
+
+  - id: "gpu:rtx_6000_ada"
+    type: "GPU"
+    label: "NVIDIA RTX 6000 Ada Generation"
+    properties:
+      vram_gb: 48
+      architecture: "Ada Lovelace"
+      cuda_cores: 18176
+      fp16_tflops: 91.1
+      sm_version: "8.9"
+      price_runpod_secure_usd_hr: 1.09
+      price_runpod_community_usd_hr: 0.74
+      price_massed_ondemand_usd_hr: 0.79
+      price_paperspace_ondemand_usd_hr: 1.89
+      price_beam_ondemand_usd_hr: 0.81
+
+  - id: "gpu:l4"
+    type: "GPU"
+    label: "NVIDIA L4"
+    properties:
+      vram_gb: 24
+      architecture: "Ada Lovelace"
+      cuda_cores: 7424
+      fp16_tflops: 30.3
+      sm_version: "8.9"
+      price_runpod_secure_usd_hr: 0.69
+      price_runpod_community_usd_hr: 0.44
+      price_modal_serverless_usd_hr: 0.80
+      price_hf_spaces_usd_hr: 0.80
+      price_jarvis_ondemand_usd_hr: 0.44
+      price_jarvis_spot_usd_hr: 0.29
+      price_digitalocean_ondemand_usd_hr: null
+
+  - id: "gpu:a10g"
+    type: "GPU"
+    label: "NVIDIA A10G"
+    properties:
+      vram_gb: 24
+      architecture: "Ampere"
+      cuda_cores: 9216
+      fp16_tflops: 31.2
+      sm_version: "8.0"
+      price_runpod_secure_usd_hr: null
+      price_lambda_ondemand_usd_hr: 0.75
+      price_modal_serverless_usd_hr: 1.10
+      price_hf_spaces_small_usd_hr: 1.00
+      price_hf_spaces_large_usd_hr: 1.50
+      price_aws_spot_usd_hr: 0.40
+      price_beam_ondemand_usd_hr: 1.42
+      price_digitalocean_ondemand_usd_hr: null
+
+  - id: "gpu:a100_40gb"
+    type: "GPU"
+    label: "NVIDIA A100 40GB"
+    properties:
+      vram_gb: 40
+      architecture: "Ampere"
+      cuda_cores: 6912
+      fp16_tflops: 156
+      sm_version: "8.0"
+      price_runpod_secure_usd_hr: 2.09
+      price_runpod_community_usd_hr: 1.19
+      price_lambda_ondemand_usd_hr: 1.50
+      price_modal_serverless_usd_hr: 2.10
+      price_hyperstack_ondemand_usd_hr: 1.35
+      price_massed_ondemand_usd_hr: null
+
+  - id: "gpu:a100_80gb"
+    type: "GPU"
+    label: "NVIDIA A100 80GB"
+    properties:
+      vram_gb: 80
+      architecture: "Ampere"
+      cuda_cores: 6912
+      fp16_tflops: 312
+      sm_version: "8.0"
+      price_runpod_secure_usd_hr: 2.19
+      price_runpod_community_usd_hr: 1.39
+      price_lambda_ondemand_usd_hr: 2.50
+      price_modal_serverless_usd_hr: 2.50
+      price_hf_spaces_usd_hr: 2.50
+      price_hyperstack_ondemand_usd_hr: 1.60
+      price_massed_ondemand_usd_hr: 1.39
+      price_paperspace_ondemand_usd_hr: 2.24
+      price_replicate_usd_hr: 5.04
+
+  - id: "gpu:h100_80gb"
+    type: "GPU"
+    label: "NVIDIA H100 80GB"
+    properties:
+      vram_gb: 80
+      architecture: "Hopper"
+      cuda_cores: 14592
+      fp16_tflops: 756
+      sm_version: "9.0"
+      price_runpod_secure_pcie_usd_hr: 2.89
+      price_runpod_secure_sxm_usd_hr: 4.39
+      price_runpod_community_pcie_usd_hr: 1.99
+      price_runpod_community_sxm_usd_hr: 2.69
+      price_modal_serverless_usd_hr: 3.95
+      price_hyperstack_ondemand_usd_hr: 2.50
+      price_hyperstack_sxm_usd_hr: 3.20
+      price_massed_ondemand_usd_hr: 3.10
+      price_jarvis_sxm_ondemand_usd_hr: 3.49
+      price_jarvis_sxm_spot_usd_hr: 1.54
+      price_lambda_ondemand_usd_hr: 3.50
+      price_paperspace_ondemand_usd_hr: 3.09
+      price_replicate_usd_hr: 5.49
+      price_beam_ondemand_usd_hr: 2.75
+      price_digitalocean_ondemand_usd_hr: 4.41
+
+  - id: "gpu:h200_141gb"
+    type: "GPU"
+    label: "NVIDIA H200 141GB"
+    properties:
+      vram_gb: 141
+      architecture: "Hopper"
+      cuda_cores: 14592
+      fp16_tflops: 756
+      sm_version: "9.0"
+      price_runpod_secure_usd_hr: 5.29
+      price_runpod_community_usd_hr: 3.59
+      price_modal_serverless_usd_hr: 4.54
+      price_hyperstack_ondemand_usd_hr: 3.99
+      price_massed_ondemand_usd_hr: 3.95
+      price_jarvis_sxm_ondemand_usd_hr: 4.59
+      price_jarvis_sxm_spot_usd_hr: 2.29
+
+  - id: "gpu:b200_192gb"
+    type: "GPU"
+    label: "NVIDIA B200 192GB"
+    properties:
+      vram_gb: 192
+      architecture: "Blackwell"
+      cuda_cores: 16896
+      fp16_tflops: 1200
+      sm_version: "10.0"
+      price_runpod_secure_usd_hr: 8.99
+      price_runpod_community_usd_hr: 5.98
+      price_modal_serverless_usd_hr: 6.25
+      price_hyperstack_ondemand_usd_hr: 6.00
+
+  - id: "gpu:t4"
+    type: "GPU"
+    label: "NVIDIA T4"
+    properties:
+      vram_gb: 16
+      architecture: "Turing"
+      cuda_cores: 2560
+      fp16_tflops: 11.2
+      sm_version: "7.5"
+      price_runpod_secure_usd_hr: null
+      price_modal_serverless_usd_hr: 0.59
+      price_hf_spaces_small_usd_hr: 0.40
+      price_hf_spaces_medium_usd_hr: 0.60
+      price_replicate_usd_hr: 0.81
+      price_aws_spot_usd_hr: 0.13
+      price_gcp_preemptible_usd_hr: 0.11
+      price_azure_spot_usd_hr: 0.12
+      price_paperspace_ondemand_usd_hr: null
+
+  - id: "gpu:v100_16gb"
+    type: "GPU"
+    label: "NVIDIA V100 16GB"
+    properties:
+      vram_gb: 16
+      architecture: "Volta"
+      cuda_cores: 5120
+      fp16_tflops: 28.2
+      sm_version: "7.0"
+      price_aws_spot_usd_hr: 0.90
+      price_gcp_preemptible_usd_hr: 0.74
+      price_paperspace_ondemand_usd_hr: 2.30
+
+models:
+  - id: "model:matanyone2"
+    type: "Model"
+    label: "MatAnyone 2"
+    properties:
+      task: "video_matting"
+      size_gb: 3.5
+      vram_fp16_gb: 8
+      vram_int8_gb: 4
+      max_resolution_16gb: "720p"
+      max_resolution_24gb: "1080p"
+      max_resolution_48gb: "4K"
+      github_repo: "https://github.com/PicsartAIResearch/MatAnyone"
+      huggingface_id: "PicsartAIResearch/MatAnyone2"
+      precision_support: ["fp16", "int8"]
+      notes: "Keyframe-based processing; 40 sec per 1080p frame on 16GB"
+
+  - id: "model:grounding_dino"
+    type: "Model"
+    label: "GroundingDINO (Swin-T)"
+    properties:
+      task: "open_vocabulary_detection"
+      size_gb: 0.9
+      vram_fp16_gb: 2.5
+      vram_int8_gb: 1.2
+      github_repo: "https://github.com/IDEA-Research/GroundingDINO"
+      huggingface_id: "ShilongLiu/GroundingDINO"
+      checkpoint: "groundingdino_swint_ogc.pth"
+      precision_support: ["fp16", "int8"]
+      backbone: "Swin-T"
+
+  - id: "model:sam_2_1_large"
+    type: "Model"
+    label: "SAM 2.1 Large"
+    properties:
+      task: "segmentation"
+      size_gb: 1.0
+      vram_fp16_gb: 3.5
+      vram_int8_gb: 1.8
+      github_repo: "https://github.com/facebookresearch/segment-anything-2"
+      huggingface_id: "facebook/sam2-hiera-large"
+      checkpoint: "sam2.1_hiera_large.pt"
+      precision_support: ["fp16", "int8", "bf16"]
+      backbone: "Hiera-Large"
+
+  - id: "model:faster_whisper_large_v3_turbo"
+    type: "Model"
+    label: "faster-whisper large-v3-turbo"
+    properties:
+      task: "automatic_speech_recognition"
+      size_gb: 3.0
+      vram_fp16_gb: 3.5
+      vram_int8_gb: 1.8
+      github_repo: "https://github.com/SYSTRAN/faster-whisper"
+      huggingface_id: "Systran/faster-whisper-large-v3-turbo"
+      precision_support: ["fp16", "int8_float16", "int8"]
+      benchmark_13min_fp16_sec: 63
+      benchmark_13min_int8_sec: 59
+      benchmark_13min_int8_vram_mb: 2926
+      backend: "CTranslate2"
+
+  - id: "model:clearvoice_mossformer2"
+    type: "Model"
+    label: "ClearVoice MossFormer2_SE_48K"
+    properties:
+      task: "speech_enhancement"
+      size_gb: 1.0
+      vram_fp16_gb: 1.5
+      vram_int8_gb: 0.8
+      github_repo: "https://github.com/modelscope/ClearerVoice-Studio"
+      huggingface_id: "alibabasglab/ClearVoice"
+      precision_support: ["fp16", "int8"]
+      sample_rate: 48000
+
+  - id: "model:depth_anything_v2_small"
+    type: "Model"
+    label: "Depth-Anything-V2 Small"
+    properties:
+      task: "monocular_depth_estimation"
+      size_gb: 0.5
+      vram_fp16_gb: 0.8
+      vram_int8_gb: 0.4
+      github_repo: "https://github.com/DepthAnything/Depth-Anything-V2"
+      huggingface_id: "depth-anything/Depth-Anything-V2-Small"
+      checkpoint: "depth_anything_v2_vits.pth"
+      params_m: 24.8
+      precision_support: ["fp16", "int8"]
+      encoder: "ViT-S"
+
+  - id: "model:ic_light"
+    type: "Model"
+    label: "IC-Light (Text-Conditioned)"
+    properties:
+      task: "relighting"
+      size_gb: 10.0
+      vram_fp16_gb: 10
+      vram_int8_gb: 5
+      github_repo: "https://github.com/lllyasviel/IC-Light"
+      huggingface_id: "lllyasviel/IC-Light"
+      includes_realisticvision: true
+      precision_support: ["fp16", "int8"]
+      notes: "Largest single component in pipeline; background-conditioned variant also exists"
+
+  - id: "model:mediapipe_face_landmarker"
+    type: "Model"
+    label: "MediaPipe Face Landmarker"
+    properties:
+      task: "face_landmark_detection"
+      size_gb: 0.004
+      vram_fp16_gb: 0.01
+      vram_int8_gb: 0.01
+      github_repo: "https://github.com/google/mediapipe"
+      precision_support: ["fp16", "int8", "fp32"]
+      notes: "Negligible VRAM; runs on CPU or GPU"
+
+pipelines:
+  - id: "pipeline:video_ai_heavy"
+    type: "Pipeline"
+    label: "Heavy Video AI Pipeline"
+    properties:
+      models:
+        - "model:matanyone2"
+        - "model:grounding_dino"
+        - "model:sam_2_1_large"
+        - "model:faster_whisper_large_v3_turbo"
+        - "model:clearvoice_mossformer2"
+        - "model:depth_anything_v2_small"
+        - "model:ic_light"
+        - "model:mediapipe_face_landmarker"
+      total_model_size_gb: 20
+      min_vram_fp16_gb: 30
+      min_vram_int8_gb: 15
+      recommended_vram_gb: 24
+      optimal_vram_gb: 48
+      processing_time_per_frame_sec: 2.5
+      gpu_hours_per_hour_video: 10.4
+      input_resolution: "1920x1080"
+      fps: 30
+      keyframe_interval: 15
+      notes: "MatAnyone2 dominates compute; INT8 quantization critical for 24GB GPUs"
+
+providers:
+  - id: "provider:runpod"
+    type: "Provider"
+    label: "RunPod"
+    properties:
+      billing: "per_second"
+      tiers: ["Secure Cloud", "Community Cloud", "Serverless", "Clusters"]
+      persistence: "network_volumes"
+      ssh: true
+      jupyter: true
+      http_proxy: true
+      regions: 30
+      templates: true
+      custom_containers: true
+      volume_price_usd_gb_mo: 0.05
+      volume_price_usd_gb_mo_high_perf: 0.14
+      container_disk_price_usd_gb_mo: 0.10
+      sla: "99.9% (Secure Cloud)"
+      website: "https://www.runpod.io"
+
+  - id: "provider:vast_ai"
+    type: "Provider"
+    label: "Vast.ai"
+    properties:
+      billing: "per_second"
+      marketplace: true
+      tiers: ["On-Demand", "Interruptible", "Reserved"]
+      persistence: "volumes"
+      ssh: true
+      jupyter: true
+      reliability_scoring: true
+      dlperf_benchmark: true
+      cli: "vastai"
+      min_runtime_before_preemption_min: 30
+      sla: "Variable (host-dependent)"
+      website: "https://vast.ai"
+
+  - id: "provider:modal"
+    type: "Provider"
+    label: "Modal"
+    properties:
+      billing: "per_second"
+      serverless: true
+      persistence: "modal_volumes"
+      python_sdk: true
+      cold_start_sec: 10
+      autoscale: true
+      max_containers: 1000000
+      max_gpu_concurrency_starter: 10
+      max_gpu_concurrency_team: 50
+      free_credits_monthly_usd: 30
+      free_network_egress_tib_mo: 1
+      website: "https://modal.com"
+
+  - id: "provider:beam"
+    type: "Provider"
+    label: "Beam.cloud"
+    properties:
+      billing: "per_millisecond"
+      serverless: true
+      persistent_vms: true
+      byoc: true
+      cold_start_sec: 10
+      python_sdk: true
+      max_concurrent_vcpus_developer: 30
+      max_concurrent_vcpus_team: 1000
+      max_concurrent_gpus_developer: 5
+      max_concurrent_gpus_team: 50
+      website: "https://beam.cloud"
+
+  - id: "provider:jarvis_labs"
+    type: "Provider"
+    label: "Jarvis Labs"
+    properties:
+      billing: "per_second"
+      tiers: ["On-Demand", "Spot"]
+      persistence: "disks_filesystems"
+      ssh: true
+      jupyter: true
+      vscode: true
+      regions: ["India (Noida)"]
+      free_egress_in_region: true
+      storage_price_usd_gb_mo: 0.10
+      website: "https://jarvislabs.ai"
+
+  - id: "provider:lambda_labs"
+    type: "Provider"
+    label: "Lambda Labs"
+    properties:
+      billing: "per_hour"
+      tiers: ["On-Demand", "Reserved"]
+      persistence: "persistent_storage"
+      jupyter_1click: true
+      lambda_stack: true
+      regions: ["US", "EU"]
+      website: "https://lambdalabs.com"
+
+  - id: "provider:mased_compute"
+    type: "Provider"
+    label: "Massed Compute"
+    properties:
+      billing: "per_second"
+      tiers: ["On-Demand"]
+      persistence: "storage"
+      bare_metal: true
+      clusters: true
+      infinitiband: true
+      regions: ["US (Las Vegas)"]
+      nvidia_partner: true
+      website: "https://massedcompute.com"
+
+  - id: "provider:hyperstack"
+    type: "Provider"
+    label: "Hyperstack (NexGen Cloud)"
+    properties:
+      billing: "per_minute"
+      tiers: ["On-Demand", "Reserved", "Spot"]
+      persistence: "ssvs"
+      kubernetes: true
+      terraform_provider: true
+      python_sdk: true
+      go_sdk: true
+      free_egress: true
+      regions: ["UK (London)", "Spain (Marbella)"]
+      website: "https://www.hyperstack.cloud"
+
+  - id: "provider:salad_cloud"
+    type: "Provider"
+    label: "SaladCloud"
+    properties:
+      billing: "per_second"
+      tiers: ["High", "Medium", "Low", "Lowest (Batch)"]
+      distributed: true
+      consumer_gpus: true
+      persistence: "none"
+      preemptible: true
+      container_based: true
+      virtual_kubelet: true
+      website: "https://salad.com"
+
+  - id: "provider:huggingface_spaces"
+    type: "Provider"
+    label: "Hugging Face Spaces"
+    properties:
+      billing: "per_minute"
+      tiers: ["Free (CPU/ZeroGPU)", "Paid GPU"]
+      persistence: "built_in_storage"
+      gradio: true
+      docker: true
+      static_sites: true
+      zerogpu_free_for_pro: true
+      pro_price_usd_mo: 9
+      team_price_usd_mo_per_user: 20
+      website: "https://huggingface.co/spaces"
+
+  - id: "provider:paperspace"
+    type: "Provider"
+    label: "Paperspace / DigitalOcean"
+    properties:
+      billing: "per_hour"
+      tiers: ["Free", "Pro", "Growth", "Team"]
+      free_tier_gpus: ["M4000", "P4000"]
+      free_tier_hours_limit: 12
+      free_tier_storage_gb: 5
+      persistence: "persistent_storage"
+      jupyter: true
+      cli: "gradient"
+      website: "https://www.paperspace.com"
+
+  - id: "provider:digitalocean_gpu"
+    type: "Provider"
+    label: "DigitalOcean GPU Droplets"
+    properties:
+      billing: "per_second"
+      tiers: ["On-Demand", "Spot", "Reserved (12mo)"]
+      persistence: "volumes"
+      kubernetes: true
+      regions: ["NYC", "SFO", "AMS", "SGP", "BLR"]
+      website: "https://www.digitalocean.com"
+
+  - id: "provider:aws_spot"
+    type: "Provider"
+    label: "AWS EC2 Spot"
+    properties:
+      billing: "per_second"
+      interruption_notice_min: 2
+      max_runtime_hr: null
+      persistence: "ebs"
+      capacity_blocks: true
+      savings_plans: true
+      regions: "Global"
+      website: "https://aws.amazon.com/ec2/spot/"
+
+  - id: "provider:gcp_spot"
+    type: "Provider"
+    label: "GCP Preemptible/Spot"
+    properties:
+      billing: "per_second"
+      preemptible_max_runtime_hr: 24
+      spot_max_runtime_hr: null
+      persistence: "persistent_disks"
+      sole_tenant: true
+      regions: "Global"
+      website: "https://cloud.google.com/compute/docs/instances/preemptible"
+
+  - id: "provider:azure_spot"
+    type: "Provider"
+    label: "Azure Spot VMs"
+    properties:
+      billing: "per_second"
+      low_priority: true
+      persistence: "managed_disks"
+      regions: "Global"
+      website: "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/spot/"
+
+  - id: "provider:colab"
+    type: "Provider"
+    label: "Google Colab"
+    properties:
+      billing: "compute_units"
+      free_tier: true
+      pro_price_usd_mo: 9.99
+      pro_plus_price_usd_mo: 49.99
+      max_session_hr: 12
+      idle_timeout_min: 90
+      background_execution_free: false
+      background_execution_pro_plus: true
+      persistence: "google_drive_gcs"
+      gpu_types: ["T4", "V100", "A100", "L4"]
+      enterprise_integration: "vertex_ai"
+      website: "https://colab.research.google.com"
+
+  - id: "provider:kaggle"
+    type: "Provider"
+    label: "Kaggle"
+    properties:
+      billing: "free"
+      gpu_hours_weekly: 30
+      gpu_types: ["T4", "P100"]
+      persistence: "datasets"
+      max_session_hr: 9
+      internet_free_tier: false
+      website: "https://www.kaggle.com"
+
+  - id: "provider:replicate"
+    type: "Provider"
+    label: "Replicate"
+    properties:
+      billing: "per_prediction"
+      model_apis: true
+      custom_models: "cog"
+      hardware_billing: "per_second"
+      website: "https://replicate.com"
+
+  - id: "provider:fal_ai"
+    type: "Provider"
+    label: "Fal.ai"
+    properties:
+      billing: "per_output"
+      serverless_gpus: true
+      model_apis: true
+      video_models: true
+      website: "https://fal.ai"
+
+  - id: "provider:together_ai"
+    type: "Provider"
+    label: "Together AI"
+    properties:
+      billing: "per_token"
+      serverless: true
+      dedicated_endpoints: true
+      gpu_clusters: true
+      fine_tuning: true
+      website: "https://www.together.ai"
+
+  - id: "provider:fireworks_ai"
+    type: "Provider"
+    label: "Fireworks AI"
+    properties:
+      billing: "per_token"
+      serverless: true
+      reserved_throughput: true
+      sovereign: true
+      spot_mode: true
+      training_api: true
+      website: "https://fireworks.ai"
+
+  - id: "provider:baseten"
+    type: "Provider"
+    label: "Baseten"
+    properties:
+      billing: "per_gpu_second"
+      truss: true
+      dedicated_inference: true
+      model_apis: true
+      training: true
+      sandboxes: true
+      grid: true
+      website: "https://www.baseten.co"
+
+  - id: "provider:skypilot"
+    type: "Provider"
+    label: "SkyPilot"
+    properties:
+      type: "orchestrator"
+      clouds: ["aws", "gcp", "azure", "runpod", "lambda", "vast", "fluidstack"]
+      spot_aware: true
+      auto_failover: true
+      yaml_config: true
+      cost_optimization: true
+      managed_platform: "paid"
+      website: "https://skypilot.readthedocs.io"
+
+  - id: "provider:runhouse"
+    type: "Provider"
+    label: "Runhouse"
+    properties:
+      type: "orchestrator"
+      clouds: "any"
+      python_functions_remote: true
+      ssh_tunnel: true
+      file_sync: true
+      env_sync: true
+      website: "https://runhouse.ai"

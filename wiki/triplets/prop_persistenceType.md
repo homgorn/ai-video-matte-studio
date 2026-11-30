@@ -1,0 +1,86 @@
+# Triplet Predicate: prop_persistenceType
+
+> Total: 26 relationships
+
+## Relationships
+- **f165f12b-f066-42d6-bf66-bf0abfe19af3** --prop_persistenceType--> **network_volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **c18ee5af-3ced-40bf-9ee2-af069f59b3e7** --prop_persistenceType--> **volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **Modal** --prop_persistenceType--> **modal_volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **cc05886f-dfbd-40db-90f2-3230c14754ec** --prop_persistenceType--> **disks_filesystems**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **804c853e-51f3-4284-b604-0bda6a5e7664** --prop_persistenceType--> **persistent_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **85f4fc3f-9253-4636-82d0-d29b174f2906** --prop_persistenceType--> **ssvs**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **85aafb01-d54c-41a2-83d4-340b5e8fd610** --prop_persistenceType--> **built_in_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **Paperspace / DigitalOcean** --prop_persistenceType--> **persistent_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **e34f2d86-a2b7-4132-a96b-f19ee82f28d9** --prop_persistenceType--> **volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **AWS EC2 Spot** --prop_persistenceType--> **ebs**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **GCP Preemptible/Spot** --prop_persistenceType--> **persistent_disks**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **aaaf5746-d66d-47c9-9102-8a8e69dcc96e** --prop_persistenceType--> **managed_disks**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **b81be443-bd76-4627-a1b7-af5237e354b2** --prop_persistenceType--> **datasets**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **70edcee6-8398-4568-a31d-bdf8effad778** --prop_persistenceType--> **network_volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **31cfc5f9-366c-4ef3-84a9-ef9554618ba9** --prop_persistenceType--> **volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **0dad8736-b51d-44a1-a793-5a847d5ff05a** --prop_persistenceType--> **modal_volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **87c20b9c-540e-4333-9434-5375430efd09** --prop_persistenceType--> **disks_filesystems**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **ba079e13-1456-4321-9ed6-b758a290e647** --prop_persistenceType--> **persistent_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **d303eb1e-92f0-4dad-a3bf-d536ef3f98e1** --prop_persistenceType--> **ssvs**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **f2038035-47bc-4d4c-b794-e4105b0207d4** --prop_persistenceType--> **built_in_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **c7492860-e8af-4190-b966-90e7d5743540** --prop_persistenceType--> **persistent_storage**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **e7e9ed07-ac21-4d4e-89d9-c8c6ab745b8a** --prop_persistenceType--> **volumes**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **aa05d13c-47be-43e7-bb5b-f374493a55a9** --prop_persistenceType--> **ebs**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **2755262e-9781-45c1-b030-eb2a17a9d716** --prop_persistenceType--> **persistent_disks**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **32374eb7-8541-4a42-b2ce-0b580f1a5fcd** --prop_persistenceType--> **managed_disks**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+- **c6d3fd33-00e0-464e-be2b-8ace74124b28** --prop_persistenceType--> **datasets**
+  - Source: knowledge_base/kg/triplets.ttl
+  - Confidence: 9.0/10
+
+---
+*Auto-generated from knowledge base*

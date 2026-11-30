@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Cloud Research: 30+ Providers Compared — AI Video Matte Studio</title>
+<meta name="description" content="Deep research on 30+ GPU clouds for video AI: RunPod, Vast.ai, Lambda, Modal, Colab, Kaggle, AWS, GCP, Azure, AutoDL and more. Prices, VRAM, persistence, reliability, sources.">
+<link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/research.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a href="index.html">Home</a> · <a href="calculator.html">Calculator</a> · <a href="workflows.html">Workflows</a> · <a href="research.html">Research</a> · <a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a></nav></header>
+<main>
+<h1>GPU cloud research: 30+ providers compared for video AI</h1>
+<p class="answer">For a 24 GB video AI pipeline, RunPod Secure (RTX 3090 at $0.50/hr published) offers the best balance; Vast.ai interruptible is cheapest (~$0.20/hr) but less reliable; Modal serverless costs more (~$1.10/hr A10G) but removes infrastructure work. Google Colab Free (T4 16 GB) works for development with quota limits. All prices are reported, not measured, and volatile.</p>
+
+<h2>Provider comparison</h2>
+<table>
+<thead><tr><th>Provider</th><th>Billing</th><th>24 GB example</th><th>Persistence</th><th>Reliability</th></tr></thead>
+<tbody>
+<tr><td>RunPod</td><td>per second</td><td>RTX 3090 $0.22–0.50/hr</td><td>network volumes</td><td>high (Secure tier)</td></tr>
+<tr><td>Vast.ai</td><td>per minute</td><td>RTX 3090 $0.15–0.40/hr</td><td>host volumes</td><td>variable (uptime score)</td></tr>
+<tr><td>Lambda Labs</td><td>per second</td><td>A10G $0.75/hr</td><td>persistent storage</td><td>high (99.9%)</td></tr>
+<tr><td>Modal</td><td>per second</td><td>A10G $1.10/hr</td><td>volumes</td><td>high (serverless)</td></tr>
+<tr><td>Beam</td><td>per millisecond</td><td>RTX 4090 $0.69/hr</td><td>persistent VMs</td><td>high</td></tr>
+<tr><td>Jarvis Labs</td><td>per second</td><td>L4 $0.44/hr</td><td>disks</td><td>medium (India latency)</td></tr>
+<tr><td>Hyperstack</td><td>per minute</td><td>A100 $1.35/hr</td><td>SSVs</td><td>high (EU)</td></tr>
+<tr><td>Colab Pro+</td><td>compute units</td><td>L4 ~$0.17/hr equivalent</td><td>Drive/GCS</td><td>medium (preemption)</td></tr>
+<tr><td>Kaggle</td><td>free</td><td>T4/P100, 30 hr/week</td><td>datasets</td><td>medium</td></tr>
+</tbody>
+</table>
+
+<h2>Known corrections</h2>
+<p>Earlier drafts of this research misread the source skill's "40 sec" as per-frame, inflating cost estimates roughly fivefold. The current calculator marks all estimates PROVISIONAL until a real benchmark is recorded in <code>tests/BENCHMARKS.md</code>. Claims are tagged MEASURED / REPORTED (source + date) / INFERRED with 0–10 confidence.</p>
+
+<h2>Full sources</h2>
+<ul>
+<li><a href="https://www.runpod.io/pricing">RunPod pricing</a> (official, retrieved 2026-11-30)</li>
+<li><a href="https://vast.ai/pricing">Vast.ai pricing</a> (official, retrieved 2026-11-30)</li>
+<li><a href="https://modal.com/pricing">Modal pricing</a> (official, retrieved 2026-11-30)</li>
+<li><a href="https://cloud.google.com/colab/pricing">Colab Enterprise pricing</a> (official, retrieved 2026-11-30)</li>
+<li><a href="https://aws.amazon.com/ec2/spot/pricing/">AWS Spot pricing</a> (official, retrieved 2026-11-30)</li>
+<li><a href="https://skypilot.readthedocs.io/">SkyPilot docs</a> (official, retrieved 2026-11-30)</li>
+</ul>
+<p>Machine-readable knowledge base: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/db/knowledge.db">db/knowledge.db</a> · <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/db/knowledge_graph.json">knowledge_graph.json</a> · <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/wiki/index.md">wiki</a>.</p>
+</main>
+<footer>AI Video Matte Studio · MIT · <a href="llms.txt">llms.txt</a></footer>
+</body>
+</html>

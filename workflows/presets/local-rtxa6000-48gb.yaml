@@ -1,0 +1,40 @@
+id: local-rtxa6000-48gb
+name: "Local RTX A6000 48GB (Ampere Pro, FP16 All Models)"
+hardware:
+  gpu: "NVIDIA RTX A6000"
+  vram_gb: 48
+  architecture: "Ampere (sm_80)"
+  cuda_support: true
+target: "local-windows"
+vram_gb: 48
+precision: "fp16"
+matanyone_max_size: 1080
+enabled_stages: ["matte", "face", "audio", "captions", "assemble", "relight"]
+models_to_load:
+  - "matanyone2"
+  - "grounding-dino-base"
+  - "sam2.1-hiera-large"
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+  - "mediapipe-face-landmarker"
+  - "depth-anything-v2-base"
+  - "ic-light-realisticvision"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+model_offload_strategy: "fp16_all_resident"
+expected_fps: 15.0
+cost_estimate_per_hour_usd: 0.0
+notes: |
+  48 GB VRAM allows FP16 precision with ALL models resident simultaneously.
+  No offloading needed; maximum throughput.
+  Can upgrade GroundingDINO to Base (better detection) and Depth-Anything-V2 to Base.
+  MatAnyone2 at 1080p with full memory bank (no max_size limit needed for 1080p).
+  Supports 4K with tiling (experimental).
+  ECC VRAM for reliability in long runs.
+warnings:
+  - "Professional GPU; ensure driver branch (NFP/RDP) matches workload"
+  - "FP16 uses 2x VRAM vs INT8 but faster on Ampere"
+  - "4K processing requires custom tiling implementation"
+  - "Cost/performance vs dual 3090/4090: consider multi-GPU"

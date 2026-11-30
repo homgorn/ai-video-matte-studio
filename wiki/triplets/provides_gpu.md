@@ -1,0 +1,801 @@
+# Triplet Predicate: provides_gpu
+
+> Total: 264 relationships
+
+## Relationships
+- **RunPod** --provides_gpu--> **RTX 4090 24GB**
+  - Evidence: RunPod pricing page lists RTX 4090 24GB at $0.44/hr
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **A100 80GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **Vast.ai** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 40GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **H100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Lambda Labs** --provides_gpu--> **A10G 24GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **A100 40GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **H100 80GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **A100 80GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **H100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **L4 24GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **A100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **H100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **FluidStack** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **A100 80GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **SaladCloud** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **SaladCloud** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **AWS Spot Instances** --provides_gpu--> **T4 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A10G 24GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **V100 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A100 40GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **H100 80GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **V100 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **A100 40GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **L4 24GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **Azure Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A10G 24GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A100 80GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Oracle Cloud** --provides_gpu--> **V100 16GB**
+  - Source: https://www.oracle.com/cloud/free/
+  - Confidence: 7.0/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **H100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **A100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **Vultr GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.vultr.com/products/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Hetzner GPU** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hetzner GPU** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hugging Face Spaces** --provides_gpu--> **T4 16GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A10G 24GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A100 80GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **T4 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **V100 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **A100 80GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **Vast.ai** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 40GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **H100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Lambda Labs** --provides_gpu--> **A10G 24GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **A100 40GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **H100 80GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **A100 80GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **H100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **L4 24GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **A100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **H100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **FluidStack** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **A100 80GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **SaladCloud** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **SaladCloud** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **AWS Spot Instances** --provides_gpu--> **T4 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A10G 24GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **V100 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A100 40GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **H100 80GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **V100 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **A100 40GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **L4 24GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **Azure Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A10G 24GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A100 80GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Oracle Cloud** --provides_gpu--> **V100 16GB**
+  - Source: https://www.oracle.com/cloud/free/
+  - Confidence: 7.0/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **H100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **A100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **Vultr GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.vultr.com/products/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Hetzner GPU** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hetzner GPU** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hugging Face Spaces** --provides_gpu--> **T4 16GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A10G 24GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A100 80GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **T4 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **V100 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **Paperspace Gradient** --provides_gpu--> **A100 40GB**
+  - Source: https://www.paperspace.com/pricing
+  - Confidence: 9.0/10
+- **Modal.com** --provides_gpu--> **A10G 24GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Modal.com** --provides_gpu--> **A100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Modal.com** --provides_gpu--> **H100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Beam.cloud** --provides_gpu--> **A10G 24GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **Beam.cloud** --provides_gpu--> **A100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **Beam.cloud** --provides_gpu--> **H100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **RunPod** --provides_gpu--> **A100 80GB**
+  - Source: https://runpod.io/pricing
+  - Confidence: 9.0/10
+- **Vast.ai** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 40GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **A100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Vast.ai** --provides_gpu--> **H100 80GB**
+  - Source: https://vast.ai/pricing
+  - Confidence: 8.5/10
+- **Lambda Labs** --provides_gpu--> **A10G 24GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **A100 40GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Lambda Labs** --provides_gpu--> **H100 80GB**
+  - Source: https://lambdalabs.com/service/gpu-cloud
+  - Confidence: 9.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Jarvis Labs** --provides_gpu--> **A100 80GB**
+  - Source: https://jarvislabs.ai/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Massed Compute** --provides_gpu--> **H100 80GB**
+  - Source: https://massedcompute.com/pricing
+  - Confidence: 8.0/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **L4 24GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **A100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --provides_gpu--> **H100 80GB**
+  - Source: https://hyperstack.io/pricing
+  - Confidence: 8.5/10
+- **FluidStack** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **FluidStack** --provides_gpu--> **A100 80GB**
+  - Source: https://fluidstack.io/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **Cudo Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://cudocompute.com/pricing
+  - Confidence: 8.0/10
+- **SaladCloud** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **SaladCloud** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://salad.com/pricing
+  - Confidence: 7.0/10
+- **AWS Spot Instances** --provides_gpu--> **T4 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A10G 24GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **V100 16GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **A100 40GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **AWS Spot Instances** --provides_gpu--> **H100 80GB**
+  - Source: https://aws.amazon.com/ec2/instance-types/
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **V100 16GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **A100 40GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **GCP Preemptible/Spot VMs** --provides_gpu--> **L4 24GB**
+  - Source: https://cloud.google.com/compute/docs/gpus
+  - Confidence: 9.5/10
+- **Azure Spot VMs** --provides_gpu--> **T4 16GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A10G 24GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Azure Spot VMs** --provides_gpu--> **A100 80GB**
+  - Source: https://azure.microsoft.com/pricing/details/virtual-machines/linux/
+  - Confidence: 9.0/10
+- **Oracle Cloud** --provides_gpu--> **V100 16GB**
+  - Source: https://www.oracle.com/cloud/free/
+  - Confidence: 7.0/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **H100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **DigitalOcean GPU Droplets** --provides_gpu--> **A100 80GB**
+  - Source: https://www.digitalocean.com/pricing/gpu-droplets
+  - Confidence: 8.5/10
+- **Vultr GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.vultr.com/products/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **RTX 6000 Ada 48GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Linode (Akamai) GPU** --provides_gpu--> **A100 80GB**
+  - Source: https://www.linode.com/pricing/gpu/
+  - Confidence: 8.0/10
+- **Hetzner GPU** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hetzner GPU** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://www.hetzner.com/dedicated-rootserver/ax102-gpu
+  - Confidence: 8.5/10
+- **Hugging Face Spaces** --provides_gpu--> **T4 16GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A10G 24GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Hugging Face Spaces** --provides_gpu--> **A100 80GB**
+  - Source: https://huggingface.co/pricing
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **T4 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **Kaggle** --provides_gpu--> **V100 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 9.0/10
+- **Paperspace Gradient** --provides_gpu--> **A100 40GB**
+  - Source: https://www.paperspace.com/pricing
+  - Confidence: 9.0/10
+- **Modal.com** --provides_gpu--> **A10G 24GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Modal.com** --provides_gpu--> **A100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Modal.com** --provides_gpu--> **H100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 9.5/10
+- **Beam.cloud** --provides_gpu--> **A10G 24GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **Beam.cloud** --provides_gpu--> **A100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **Beam.cloud** --provides_gpu--> **H100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 9.0/10
+- **Thunder Compute** --provides_gpu--> **A100 80GB**
+  - Source: https://gpuleaderboard.marktechpost.com/dashboard
+  - Confidence: 8.5/10
+- **Thunder Compute** --provides_gpu--> **H100 80GB**
+  - Source: https://gpuleaderboard.marktechpost.com/dashboard
+  - Confidence: 8.5/10
+- **CoreWeave** --provides_gpu--> **H100 80GB**
+  - Source: https://www.coreweave.com/pricing
+  - Confidence: 8.5/10
+- **CoreWeave** --provides_gpu--> **A100 80GB**
+  - Source: https://www.coreweave.com/pricing
+  - Confidence: 8.5/10
+- **CoreWeave** --provides_gpu--> **L40S 48GB**
+  - Source: https://www.coreweave.com/pricing
+  - Confidence: 8.5/10
+- **CoreWeave** --provides_gpu--> **B200 192GB**
+  - Source: https://www.coreweave.com/pricing
+  - Confidence: 8.5/10
+- **Nebius AI** --provides_gpu--> **H100 80GB**
+  - Source: https://nebius.com/
+  - Confidence: 8.5/10
+- **Nebius AI** --provides_gpu--> **A100 80GB**
+  - Source: https://nebius.com/
+  - Confidence: 8.5/10
+- **Nebius AI** --provides_gpu--> **L40S 48GB**
+  - Source: https://nebius.com/
+  - Confidence: 8.5/10
+- **Oracle Cloud Infrastructure (OCI)** --provides_gpu--> **H100 80GB**
+  - Source: https://www.oracle.com/cloud/gpu/
+  - Confidence: 8.5/10
+- **Oracle Cloud Infrastructure (OCI)** --provides_gpu--> **A100 80GB**
+  - Source: https://www.oracle.com/cloud/gpu/
+  - Confidence: 8.5/10
+- **Crusoe Cloud** --provides_gpu--> **H100 80GB**
+  - Source: https://crusoecloud.com/
+  - Confidence: 8.5/10
+- **Crusoe Cloud** --provides_gpu--> **A100 80GB**
+  - Source: https://crusoecloud.com/
+  - Confidence: 8.5/10
+- **Crusoe Cloud** --provides_gpu--> **L40S 48GB**
+  - Source: https://crusoecloud.com/
+  - Confidence: 8.5/10
+- **Crusoe Cloud** --provides_gpu--> **B200 192GB**
+  - Source: https://crusoecloud.com/
+  - Confidence: 8.5/10
+- **Verda (ex-DataCrunch)** --provides_gpu--> **H100 80GB**
+  - Source: https://datacrunch.io/
+  - Confidence: 8.5/10
+- **Verda (ex-DataCrunch)** --provides_gpu--> **A100 80GB**
+  - Source: https://datacrunch.io/
+  - Confidence: 8.5/10
+- **Verda (ex-DataCrunch)** --provides_gpu--> **L40S 48GB**
+  - Source: https://datacrunch.io/
+  - Confidence: 8.5/10
+- **OpenRelay** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://openrelay.inc/blog/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **OpenRelay** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://openrelay.inc/blog/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Clore.ai** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://blog.clore.ai/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Clore.ai** --provides_gpu--> **RTX 3090 24GB**
+  - Source: https://blog.clore.ai/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Clore.ai** --provides_gpu--> **RTX 5090 32GB**
+  - Source: https://blog.clore.ai/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Clore.ai** --provides_gpu--> **H100 80GB**
+  - Source: https://blog.clore.ai/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Clore.ai** --provides_gpu--> **A100 80GB**
+  - Source: https://blog.clore.ai/gpu-cloud-pricing-comparison
+  - Confidence: 8.5/10
+- **Akash Network** --provides_gpu--> **H100 80GB**
+  - Source: https://akash.network/
+  - Confidence: 8.5/10
+- **Akash Network** --provides_gpu--> **A100 80GB**
+  - Source: https://akash.network/
+  - Confidence: 8.5/10
+- **Akash Network** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://akash.network/
+  - Confidence: 8.5/10
+- **TensorDock** --provides_gpu--> **H100 80GB**
+  - Source: https://tensordock.com/
+  - Confidence: 8.5/10
+- **TensorDock** --provides_gpu--> **A100 80GB**
+  - Source: https://tensordock.com/
+  - Confidence: 8.5/10
+- **TensorDock** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://tensordock.com/
+  - Confidence: 8.5/10
+- **NScale** --provides_gpu--> **H100 80GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **NScale** --provides_gpu--> **A100 80GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Spheron Network** --provides_gpu--> **H100 80GB**
+  - Source: https://www.spheron.network/
+  - Confidence: 8.5/10
+- **Spheron Network** --provides_gpu--> **A100 80GB**
+  - Source: https://www.spheron.network/
+  - Confidence: 8.5/10
+- **Vultr GPU** --provides_gpu--> **H100 80GB**
+  - Source: https://www.vultr.com/products/gpu/
+  - Confidence: 8.5/10
+- **Cirrascale** --provides_gpu--> **H100 80GB**
+  - Source: https://cirrascale.com/
+  - Confidence: 8.5/10
+- **UpCloud** --provides_gpu--> **H100 80GB**
+  - Source: https://upcloud.com/
+  - Confidence: 8.5/10
+- **Koyeb** --provides_gpu--> **H100 80GB**
+  - Source: https://www.koyeb.com/
+  - Confidence: 8.5/10
+- **Koyeb** --provides_gpu--> **A100 80GB**
+  - Source: https://www.koyeb.com/
+  - Confidence: 8.5/10
+- **Shadeform** --provides_gpu--> **H100 80GB**
+  - Source: https://shadeform.ai/
+  - Confidence: 8.5/10
+- **Shadeform** --provides_gpu--> **A100 80GB**
+  - Source: https://shadeform.ai/
+  - Confidence: 8.5/10
+- **Shadeform** --provides_gpu--> **RTX 4090 24GB**
+  - Source: https://shadeform.ai/
+  - Confidence: 8.5/10
+- **Prime Intellect** --provides_gpu--> **H100 80GB**
+  - Source: https://primeintellect.ai/
+  - Confidence: 8.5/10
+- **Prime Intellect** --provides_gpu--> **A100 80GB**
+  - Source: https://primeintellect.ai/
+  - Confidence: 8.5/10
+- **VastData** --provides_gpu--> **H100 80GB**
+  - Source: https://vastdata.com/
+  - Confidence: 8.5/10
+- **VastData** --provides_gpu--> **A100 80GB**
+  - Source: https://vastdata.com/
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **H100 80GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **A100 80GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **A100 40GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **V100 32GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **RTX A6000 48GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **A5000 24GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **RTX 5000 16GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **RTX 4000 8GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **P5000 16GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **P4000 8GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **DigitalOcean Paperspace (Gradient)** --provides_gpu--> **M4000 8GB**
+  - Source: https://docs.digitalocean.com/products/paperspace/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **T4 16GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **L4 24GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **L40S 48GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **RTX Pro 6000 SE 96GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **A100 40GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **A100 80GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --provides_gpu--> **H100 80GB**
+  - Source: https://lightning.ai/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **T4 16GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **L4 24GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **L40S 48GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **A10 24GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **A100 40GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **A100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **H100 80GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **B200 192GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **B300 288GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Modal.com** --provides_gpu--> **RTX Pro 6000 SE 96GB**
+  - Source: https://modal.com/pricing
+  - Confidence: 8.5/10
+- **Beam.cloud** --provides_gpu--> **A10G 24GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 8.5/10
+- **Beam.cloud** --provides_gpu--> **A100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 8.5/10
+- **Beam.cloud** --provides_gpu--> **H100 80GB**
+  - Source: https://beam.cloud/pricing
+  - Confidence: 8.5/10
+- **Banana.dev** --provides_gpu--> **A10G 24GB**
+  - Source: https://banana.dev/pricing
+  - Confidence: 8.5/10
+- **Banana.dev** --provides_gpu--> **A100 80GB**
+  - Source: https://banana.dev/pricing
+  - Confidence: 8.5/10
+- **Fal.ai** --provides_gpu--> **A10G 24GB**
+  - Source: https://fal.ai/pricing
+  - Confidence: 8.5/10
+- **Fal.ai** --provides_gpu--> **A100 80GB**
+  - Source: https://fal.ai/pricing
+  - Confidence: 8.5/10
+- **Fal.ai** --provides_gpu--> **H100 80GB**
+  - Source: https://fal.ai/pricing
+  - Confidence: 8.5/10
+- **Together AI** --provides_gpu--> **H100 80GB**
+  - Source: https://api.together.xyz/pricing
+  - Confidence: 8.5/10
+- **Together AI** --provides_gpu--> **A100 80GB**
+  - Source: https://api.together.xyz/pricing
+  - Confidence: 8.5/10
+- **Kaggle** --provides_gpu--> **T4 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 8.5/10
+- **Kaggle** --provides_gpu--> **V100 16GB**
+  - Source: https://www.kaggle.com/settings
+  - Confidence: 8.5/10
+
+---
+*Auto-generated from knowledge base*

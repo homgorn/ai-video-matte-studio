@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://homgorn.github.io/ai-video-matte-studio/sitemap.xml

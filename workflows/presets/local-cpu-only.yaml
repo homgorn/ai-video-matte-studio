@@ -1,0 +1,36 @@
+id: local-cpu-only
+name: "Local CPU Only (No GPU / Unsupported GPU)"
+hardware:
+  gpu: "None"
+  vram_gb: 0
+  architecture: "CPU (AVX2/AVX-512)"
+  cuda_support: false
+target: "local-windows"
+vram_gb: 0
+precision: "fp32"
+matanyone_max_size: 0
+enabled_stages: ["audio", "captions"]
+models_to_load:
+  - "faster-whisper-large-v3-turbo"
+  - "clearvoice-mossformer2-se-48k"
+env_vars:
+  HF_HUB_DISABLE_XET: "1"
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+  CUDA_VISIBLE_DEVICES: "-1"
+  OMP_NUM_THREADS: "8"
+model_offload_strategy: "cpu_only_all"
+expected_fps: 0.01
+cost_estimate_per_hour_usd: 0.0
+notes: |
+  CPU-only fallback for systems without compatible NVIDIA GPU.
+  Only audio transcription (faster-whisper) and enhancement (ClearVoice) available.
+  Video matting, segmentation, relighting, face landmarks DISABLED.
+  Use Intel MKL / OpenBLAS optimized PyTorch for best CPU performance.
+  Consider cloud GPU presets for full pipeline.
+warnings:
+  - "Video matting (MatAnyone2) NOT AVAILABLE on CPU"
+  - "GroundingDINO / SAM 2.1 / IC-Light / Depth-Anything DISABLED"
+  - "50-200x slower than 24 GB GPU for audio stages"
+  - "Only use for transcription/enhancement of existing audio"
+  - "Install PyTorch CPU: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu"

@@ -1,0 +1,128 @@
+# Triplet Predicate: billing_model
+
+> Total: 60 relationships
+
+## Relationships
+- **RunPod** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Massed Compute** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **AWS Spot Instances** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **GCP Preemptible/Spot VMs** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Azure Spot VMs** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Modal.com** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Beam.cloud** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Banana.dev** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Vast.ai** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **TensorDock** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **Cudo Compute** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **Lambda Labs** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Jarvis Labs** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **FluidStack** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Hugging Face Spaces** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Paperspace Gradient** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **DigitalOcean GPU Droplets** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Vultr GPU** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Linode (Akamai) GPU** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Oracle Cloud** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Hetzner GPU** --billing_model--> **monthly**
+  - Confidence: 8.5/10
+- **Replicate** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Fal.ai** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Together AI** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Fireworks AI** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Together AI** --billing_model--> **per_token**
+  - Confidence: 8.5/10
+- **Fireworks AI** --billing_model--> **per_token**
+  - Confidence: 8.5/10
+- **Kaggle** --billing_model--> **free**
+  - Confidence: 8.5/10
+- **RunPod** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Massed Compute** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Hyperstack (NexGen Cloud)** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **AWS Spot Instances** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **GCP Preemptible/Spot VMs** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Azure Spot VMs** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Modal.com** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Beam.cloud** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Banana.dev** --billing_model--> **per_second**
+  - Confidence: 8.5/10
+- **Vast.ai** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **TensorDock** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **Cudo Compute** --billing_model--> **per_minute**
+  - Confidence: 8.5/10
+- **Lambda Labs** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Jarvis Labs** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **FluidStack** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Hugging Face Spaces** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Paperspace Gradient** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Lightning AI Studios** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **DigitalOcean GPU Droplets** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Vultr GPU** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Linode (Akamai) GPU** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Oracle Cloud** --billing_model--> **per_hour**
+  - Confidence: 8.5/10
+- **Hetzner GPU** --billing_model--> **monthly**
+  - Confidence: 8.5/10
+- **Replicate** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Fal.ai** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Together AI** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Fireworks AI** --billing_model--> **per_prediction**
+  - Confidence: 8.5/10
+- **Together AI** --billing_model--> **per_token**
+  - Confidence: 8.5/10
+- **Fireworks AI** --billing_model--> **per_token**
+  - Confidence: 8.5/10
+- **Kaggle** --billing_model--> **free**
+  - Confidence: 8.5/10
+
+---
+*Auto-generated from knowledge base*
