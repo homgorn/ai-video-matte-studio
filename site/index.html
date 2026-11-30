@@ -3,89 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Video Matte Studio — Local Background Removal with GPU Cost Calculator</title>
-<meta name="description" content="AI Video Matte Studio is a 100% local video background removal pipeline for Windows and NVIDIA CUDA. Compare 30+ GPU clouds, calculate cost, and generate IDE plugins.">
-<meta name="keywords" content="AI video background removal, local video matting, MatAnyone2, MatteForge, GPU cost calculator, RunPod, Vast.ai, Colab, CUDA, Windows">
-<meta property="og:title" content="AI Video Matte Studio — Local Background Removal with GPU Cost Calculator">
-<meta property="og:description" content="Remove video backgrounds locally with MatAnyone2. Compare 30+ GPU clouds, estimate cost, generate IDE plugins.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://homgorn.github.io/ai-video-matte-studio/">
+<title>AI Video Matte Studio — Local background removal + live GPU calculator</title>
+<meta name="description" content="Remove video backgrounds locally with MatAnyone2 on Windows + NVIDIA CUDA. Use the live GPU cost calculator, 57 workflow presets and IDE adapters for 13 agents. Estimate cost before you rent a GPU.">
 <link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "AI Video Matte Studio",
-  "alternateName": "MatteForge",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows 10/11, Linux, cloud GPU",
-  "url": "https://homgorn.github.io/ai-video-matte-studio/",
-  "codeRepository": "https://github.com/homgorn/ai-video-matte-studio",
-  "description": "Local/remote video background removal pipeline: MatAnyone2, GroundingDINO, SAM 2.1, faster-whisper, ClearVoice, MediaPipe, IC-Light. Includes GPU cost calculator, 50 workflow presets, universal IDE plugins.",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Video Matte Studio","alternateName":"MatteForge","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10/11, Linux, cloud GPU","url":"https://homgorn.github.io/ai-video-matte-studio/","codeRepository":"https://github.com/homgorn/ai-video-matte-studio","description":"Local/remote video background removal pipeline with MatAnyone2, a GPU cost calculator, 57 workflow presets and IDE adapters.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<script src="data.js"></script>
 </head>
 <body>
-<header><nav><a href="index.html">Home</a> · <a href="calculator.html">Calculator</a> · <a href="workflows.html">Workflows</a> · <a href="research.html">Research</a> · <a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a></nav></header>
+<header><div class="bar"><a class="brand" href="index.html">AI Video <span>Matte</span> Studio</a><nav>
+<a href="index.html" aria-current="page">Home</a>
+<a href="calculator.html">Calculator</a>
+<a href="workflows.html">Workflows</a>
+<a href="research.html">Research</a>
+<a href="faq.html">FAQ</a>
+<a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a>
+</nav></div></header>
 <main>
-<h1>AI Video Matte Studio: local video background removal with a GPU cost calculator</h1>
+<section class="hero">
+  <div>
+    <p class="eyebrow">LOCAL · CUDA · 6-STAGE VIDEO PIPELINE</p>
+    <h1>Remove a video background locally. Know what it costs first.</h1>
+    <p class="answer">AI Video Matte Studio removes backgrounds with MatAnyone 2 on Windows + NVIDIA CUDA. It needs 16–24 GB VRAM; a 4 GB GTX 850M cannot run it. The live calculator estimates GPU cost across 30+ clouds and generates a workflow adapter for your IDE. Free, MIT-licensed code.</p>
+    <p class="lede">Pick a GPU on the right — the estimate updates and you can download a ready adapter. Prices are published rates, not measured benchmarks.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+      <a class="btn" href="workflows.html">Pick a GPU preset</a>
+    </div>
+    <div style="margin-top:26px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="badge ok">57 presets</span>
+      <span class="badge ok">13 IDE adapters</span>
+      <span class="badge warn">costs PROVISIONAL</span>
+      <span class="badge bad">MatAnyone2 non-commercial</span>
+    </div>
+  </div>
 
-<p class="answer">AI Video Matte Studio removes video backgrounds locally with MatAnyone 2 on Windows + NVIDIA CUDA. It needs 16–24 GB VRAM; a 4 GB GTX 850M cannot run it. The project includes a cost calculator for 30+ GPU clouds, ~50 workflow presets and universal IDE plugins. Free, open source (MIT).</p>
+  <aside class="calc-card" id="calculator">
+    <h2>GPU cost calculator</h2>
+    <p class="sub">Published rates · provisional time model · generates a downloadable IDE adapter.</p>
+    <form data-calculator>
+      <div class="wide"><label for="gpu">GPU / provider</label><select id="gpu"></select></div>
+      <div><label for="minutes">Video length (min)</label><input id="minutes" type="number" min="1" max="600" value="60"></div>
+      <div><label for="resolution">Resolution</label><select id="resolution"><option>720p</option><option selected>1080p</option><option>2K</option><option>4K</option></select></div>
+      <div><label for="ide">Your IDE / agent</label><select id="ide"></select></div>
+      <div><label for="license_mode">Use case</label><select id="license_mode"><option value="research">Research — MatAnyone2</option><option value="commercial">Commercial — RVM</option></select></div>
+      <div class="wide"><button class="btn btn-primary" type="submit">Calculate &amp; generate</button></div>
+    </form>
+    <div class="result" data-result hidden></div>
+  </aside>
+</section>
 
-<h2>What it does in 6 stages</h2>
-<table>
-<thead><tr><th>Stage</th><th>Model / tool</th><th>Output</th><th>VRAM need</th></tr></thead>
-<tbody>
-<tr><td>matte</td><td>GroundingDINO + SAM 2.1 + MatAnyone 2</td><td>alpha matte, composite</td><td>16–24 GB</td></tr>
-<tr><td>face</td><td>MediaPipe FaceLandmarker</td><td>eye contact, skin polish, speaker_x</td><td>~2 GB</td></tr>
-<tr><td>audio</td><td>ClearVoice MossFormer2_SE_48K + ffmpeg</td><td>studio 48 kHz WAV, −14 LUFS</td><td>~6 GB</td></tr>
-<tr><td>captions</td><td>faster-whisper large-v3-turbo</td><td>words.json, .srt, .ass</td><td>~8 GB</td></tr>
-<tr><td>assemble</td><td>ffmpeg h264_nvenc</td><td>16:9 / 9:16 / split-screen / 2×2</td><td>low</td></tr>
-<tr><td>relight (optional)</td><td>Depth-Anything-V2 / IC-Light</td><td>3D or diffusion relighting</td><td>24–48 GB</td></tr>
-</tbody>
-</table>
+<h2>The pipeline in six stages</h2>
+<div class="stages">
+  <div class="stage"><div class="n">01 / MATTE</div><h3>Cut the person out</h3><p>GroundingDINO finds boxes, SAM 2.1 makes the first mask, MatAnyone 2 propagates alpha through the clip. 16–24 GB.</p></div>
+  <div class="stage"><div class="n">02 / FACE</div><h3>Eye contact &amp; skin</h3><p>MediaPipe FaceLandmarker (478 points + iris) centres the gaze and returns speaker_x for the 9:16 crop.</p></div>
+  <div class="stage"><div class="n">03 / AUDIO</div><h3>Studio sound at 48 kHz</h3><p>ClearVoice MossFormer2_SE_48K, then EQ, compression and loudnorm to −14 LUFS.</p></div>
+  <div class="stage"><div class="n">04 / CAPTIONS</div><h3>Word-timed subtitles</h3><p>faster-whisper large-v3-turbo with word timestamps writes words.json, .srt and .ass with active-word highlight.</p></div>
+  <div class="stage"><div class="n">05 / ASSEMBLE</div><h3>Deliver every format</h3><p>ffmpeg h264_nvenc → 16:9, 9:16, split-screen before/after, or a 2×2 grid. Fallback to libx264.</p></div>
+  <div class="stage"><div class="n">06 / RELIGHT</div><h3>Optional relighting</h3><p>Depth-Anything-V2 Small for fast 3D light, or IC-Light for full relighting. 24–48 GB.</p></div>
+</div>
 
-<h2>Which GPU do you need?</h2>
+<h2>Which GPU do you actually need?</h2>
 <dl>
-<dt>Less than 9 GB VRAM</dt><dd>Unsupported. Use cloud GPU or CPU fallback. Maxwell sm_50 (GTX 850M) is not supported by modern PyTorch CUDA 12.x.</dd>
-<dt>16 GB (T4, V100)</dt><dd>Viable with INT8 and <code>max_size=720</code>; sequential model offload required.</dd>
-<dt>24 GB (RTX 3090/4090, L4, A10G)</dt><dd>Comfortable: 1080p matting, all core stages. Best price/performance tier.</dd>
-<dt>48 GB+ (A6000, A100, H100)</dt><dd>Optimal: all models resident, IC-Light relighting, multi-video parallel.</dd>
+  <dt>Less than 9 GB</dt><dd>Unsupported. Maxwell sm_50 (GTX 850M) is not supported by modern PyTorch CUDA 12.x. Use cloud or CPU for development only.</dd>
+  <dt>16 GB — T4, V100</dt><dd>Viable with INT8 and <code>max_size=720</code>; offload models sequentially.</dd>
+  <dt>24 GB — RTX 3090/4090, L4, A10G</dt><dd>Comfortable: 1080p matting and all core stages. Best price/performance tier.</dd>
+  <dt>48 GB+ — A6000, A100, H100</dt><dd>All models resident, IC-Light relighting, several videos in parallel.</dd>
 </dl>
 
-<h2>Cost: what one hour of 1080p video costs (provisional)</h2>
-<p>Estimates are <strong>not measured benchmarks</strong> — they use a conservative 2 GPU-minutes per minute of 1080p video at <code>max_size=720</code>. Verify with a real clip before budgeting. Published provider rates as of 2024–2026.</p>
+<h2>Three ways to run it</h2>
 <table>
-<thead><tr><th>Option</th><th>GPU</th><th>$/hr (published)</th><th>Est. cost / 1 hr video</th><th>Persistence</th></tr></thead>
+<thead><tr><th>Option</th><th>GPU</th><th>Rate (published)</th><th>Persistence</th><th>Trade-off</th></tr></thead>
 <tbody>
-<tr><td>RunPod Secure (top pick)</td><td>RTX 3090 24 GB</td><td>$0.50</td><td>~$1.70</td><td>Network volume</td></tr>
-<tr><td>Vast.ai interruptible</td><td>RTX 3090 24 GB</td><td>$0.20</td><td>~$0.70</td><td>Host-dependent</td></tr>
-<tr><td>Modal serverless</td><td>A10G 24 GB</td><td>$1.10</td><td>~$3.60</td><td>Modal volumes</td></tr>
-<tr><td>Google Colab Free</td><td>T4 16 GB</td><td>$0</td><td>$0 (quota-limited)</td><td>Drive/GCS</td></tr>
-<tr><td>Kaggle</td><td>T4/P100 16 GB</td><td>$0</td><td>$0 (30 hr/week)</td><td>Datasets</td></tr>
+<tr><td>RunPod Secure</td><td>RTX 3090 24 GB</td><td>$0.50/hr</td><td>Network volume</td><td>Best balance, per-second billing</td></tr>
+<tr><td>Vast.ai interruptible</td><td>RTX 3090 24 GB</td><td>~$0.20/hr</td><td>Host-dependent</td><td>Cheapest batch; checkpoint every 10 min</td></tr>
+<tr><td>Modal serverless</td><td>A10G 24 GB</td><td>$1.10/hr</td><td>Volumes</td><td>Zero infrastructure, per-second</td></tr>
 </tbody>
 </table>
+<p>Full comparison and sources: <a href="research.html">research</a> · <a href="workflows.html">all 57 presets</a>.</p>
 
-<h2>Top 3 recommendations</h2>
-<ol>
-<li><strong>RunPod Secure Cloud</strong> — best balance of price, persistence (network volumes from $0.05/GB/mo), per-second billing and reliability (99.99% claim).</li>
-<li><strong>Vast.ai interruptible</strong> — cheapest batch, but check host uptime score above 96% and checkpoint every 10–15 minutes.</li>
-<li><strong>Modal serverless</strong> — zero infrastructure, Python SDK, per-second billing, ideal for sporadic jobs.</li>
-</ol>
-
-<h2>Run it</h2>
+<h2>Start</h2>
 <pre><code>py -3.12 scripts\preflight.py
 py -3.12 -m venv .venv
-.\.venv\Scripts\pip.exe install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\pip.exe install -r requirements.txt
 powershell -ExecutionPolicy Bypass -File .\studio.ps1 -input input.mp4 -output out\ --stages matte,face,audio,captions,assemble</code></pre>
-<p><strong>License warning (MEASURED, confidence 10/10):</strong> MatAnyone 2 uses the NTU S-Lab License 1.0 — non-commercial only. For commercial work use RobustVideoMatting (GPL-3.0, 8 GB) or BiRefNet, and Depth-Anything-V2 Small (Apache-2.0). See the <a href="faq.html#licenses">license FAQ</a> and <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/research/RESEARCH_EXPANSION.md">license matrix</a>.</p>
-<p>Full steps: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/docs/PLAYBOOK.md">PLAYBOOK.md</a>. Safety: never delete files without confirmation; never hardcode secrets.</p>
-
-<h2>Sources &amp; methodology</h2>
-<p>Claims are marked MEASURED / REPORTED (source URL + date) / INFERRED with confidence 0–10. Primary sources: <a href="https://runpod.io/pricing">RunPod pricing</a>, <a href="https://vast.ai/pricing">Vast.ai pricing</a>, <a href="https://modal.com/pricing">Modal pricing</a>, <a href="https://cloud.google.com/colab/pricing">Colab pricing</a>, <a href="https://aws.amazon.com/ec2/spot/pricing/">AWS Spot pricing</a>. Full list in <a href="research.html">research</a> and the <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/GPU_INFERENCE_RESEARCH_REPORT.md">research report</a>.</p>
+<div class="callout"><p><strong>License warning (MEASURED, 10/10):</strong> MatAnyone 2 uses NTU S-Lab License 1.0 — non-commercial only. For paid work use RobustVideoMatting (GPL-3.0) or BiRefNet (MIT weights, owner-confirmed) and Depth-Anything-V2 Small (Apache-2.0). Details in the <a href="faq.html#licenses">license FAQ</a>.</p></div>
+<p>Step-by-step setup: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/docs/PLAYBOOK.md">PLAYBOOK.md</a> · honest gaps: <a href="https://github.com/homgorn/ai-video-matte-studio/blob/main/docs/CRITIQUE.md">CRITIQUE.md</a>. Never delete files without confirmation. Never hardcode secrets.</p>
 </main>
-<footer>AI Video Matte Studio · MIT · <a href="https://github.com/homgorn/ai-video-matte-studio">Source</a> · <a href="llms.txt">llms.txt</a></footer>
+<footer>AI Video Matte Studio · MIT code · <a href="https://github.com/homgorn/ai-video-matte-studio">Source</a> · <a href="llms.txt">llms.txt</a></footer>
+<script src="app.js"></script>
 </body>
 </html>

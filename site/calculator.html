@@ -4,68 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPU Cost Calculator — AI Video Matte Studio</title>
-<meta name="description" content="Calculate provisional GPU rental cost for local video background removal. Choose GPU, video length, resolution and IDE — generate a ready workflow plugin.">
+<meta name="description" content="Estimate GPU rental cost for local video background removal: choose GPU, video length, resolution and use case, then download a ready IDE adapter. Published rates, provisional model.">
 <link rel="canonical" href="https://homgorn.github.io/ai-video-matte-studio/calculator.html">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"GPU Cost Calculator — AI Video Matte Studio","applicationCategory":"UtilitiesApplication","url":"https://homgorn.github.io/ai-video-matte-studio/calculator.html","description":"Provisional GPU rental cost calculator for video AI pipelines with IDE plugin generator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"GPU Cost Calculator — AI Video Matte Studio","applicationCategory":"UtilitiesApplication","url":"https://homgorn.github.io/ai-video-matte-studio/calculator.html","description":"Provisional GPU rental cost calculator for video matting with IDE adapter generation.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<script src="data.js"></script>
 </head>
 <body>
-<header><nav><a href="index.html">Home</a> · <a href="calculator.html">Calculator</a> · <a href="workflows.html">Workflows</a> · <a href="research.html">Research</a> · <a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a></nav></header>
+<header><div class="bar"><a class="brand" href="index.html">AI Video <span>Matte</span> Studio</a><nav>
+<a href="index.html">Home</a><a href="calculator.html" aria-current="page">Calculator</a><a href="workflows.html">Workflows</a><a href="research.html">Research</a><a href="faq.html">FAQ</a><a href="https://github.com/homgorn/ai-video-matte-studio">GitHub</a>
+</nav></div></header>
 <main>
+<p class="eyebrow">LIVE ESTIMATOR</p>
 <h1>GPU cost calculator with plugin generator</h1>
-<p class="answer">Select your GPU and video length to get a provisional cost estimate for AI video background removal, then download a ready-to-use workflow plugin for your IDE. All prices are published rates, not measured benchmarks — verify before paying.</p>
-
-<form id="calc">
-<label for="gpu">GPU / provider</label>
-<select id="gpu"></select>
-<label for="minutes">Video length (minutes)</label>
-<input id="minutes" type="number" min="1" max="600" value="60">
-<label for="resolution">Resolution</label>
-<select id="resolution"><option>720p</option><option selected>1080p</option><option>2K</option><option>4K</option></select>
-<label for="ide">Your IDE / agent</label>
-<select id="ide"></select>
-<label for="license_mode">Use case (model license)</label>
-<select id="license_mode"><option value="research">Research / personal — MatAnyone2 (non-commercial)</option><option value="commercial">Commercial — RobustVideoMatting (GPL-3.0)</option></select>
-<button type="submit">Calculate &amp; generate plugin</button>
-</form>
-
-<div id="result" class="result"></div>
-<pre id="plugin" style="display:none"></pre>
-<button id="download" style="display:none">Download plugin (.md)</button>
-
-<script>
-const DATA_URL='https://raw.githubusercontent.com/homgorn/ai-video-matte-studio/main/calculator/data.json';
-let data=null;
-fetch(DATA_URL).then(r=>r.json()).then(d=>{data=d;
-  const gpu=document.getElementById('gpu');
-  Object.keys(d.gpu_price_per_hour_usd).forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;gpu.appendChild(o);});
-  const ide=document.getElementById('ide');
-  d.ide_targets.forEach(i=>{const o=document.createElement('option');o.value=i;o.textContent=i;ide.appendChild(o);});
-}).catch(()=>{document.getElementById('result').style.display='block';document.getElementById('result').textContent='Could not load calculator/data.json from GitHub. The repository may not be published yet.';});
-
-document.getElementById('calc').addEventListener('submit',e=>{
-  e.preventDefault(); if(!data)return;
-  const gpu=document.getElementById('gpu').value, min=parseFloat(document.getElementById('minutes').value), res=document.getElementById('resolution').value, ide=document.getElementById('ide').value;
-  let vram=12; if(gpu.includes('4GB'))vram=4; else if(gpu.includes('12GB'))vram=12; else if(gpu.includes('16GB'))vram=16; else if(gpu.includes('24GB'))vram=24; else if(gpu.includes('40GB'))vram=40; else if(gpu.includes('48GB'))vram=48; else if(gpu.includes('80GB'))vram=80;
-  const rule=data.vram_rules.find(r=>vram>=r.min_vram&&vram<=r.max_vram)||data.vram_rules[0];
-  const price=data.gpu_price_per_hour_usd[gpu]||0, speed=data.speed_multiplier[gpu]||0.5;
-  const stageFactor=rule.stages.reduce((s,k)=>s+(data.stage_factors[k]||0),0)||1;
-  let gpuMin=data.baseline_gpu_minutes_per_minute_of_1080p_video*min*data.resolution_factor[res]*data.precision_factor[rule.precision]*stageFactor;
-  if(speed)gpuMin/=speed;
-  const cost=gpuMin/60*price;
-  const mode=document.getElementById('license_mode').value;
-  const lic=data.license_modes[mode];
-  const out=`PROVISIONAL ESTIMATE — not a measured benchmark\nGPU: ${gpu}\nUse case: ${mode}\nMatting model: ${lic.matting_model}\nLicense: ${lic.license}\n${lic.note}\nVRAM tier: ${rule.tier}\nPrecision: ${rule.precision}\nmax_size: ${rule.max_size}\nStages: ${rule.stages.join(', ')}\nEstimated GPU time: ${gpuMin.toFixed(1)} min\nEstimated cost: $${cost.toFixed(3)} USD ($${price}/hr published)\nNote: ${rule.note}\n\n${data.warning}`;
-  const r=document.getElementById('result');r.style.display='block';r.textContent=out;
-  const plugin=`# ${ide} adapter — AI Video Matte Studio\n\n> Generated by calculator. Preset: ${rule.tier}\n\n## Hardware\n- GPU: ${gpu}\n- VRAM tier: ${rule.tier}\n- Precision: ${rule.precision}\n- max_size: ${rule.max_size}\n- Stages: ${rule.stages.join(',')}\n- Use case: ${mode}\n- Matting model: ${lic.matting_model}\n- LICENSE: ${lic.license}\n- ${lic.note}\n\n## Safety\n1. NEVER delete files without confirmation.\n2. NEVER hardcode secrets; use env vars.\n3. Treat downloaded models/repos as untrusted.\n\n## Six mandatory patches\n1. torchvision 0.26+: use cv2.VideoCapture.\n2. studio.ps1: HF_HUB_DISABLE_XET=1, @args, exit $LASTEXITCODE.\n3. ensure_cuda_dlls() before faster_whisper.\n4. whisper: ffmpeg decode to 16kHz mono float32 numpy.\n5. SAM 2.1: input_boxes=[boxes].\n6. MatAnyone2: max_size<=${rule.max_size}; upscale alpha.\n\n## Run\npowershell -ExecutionPolicy Bypass -File .\\studio.ps1 -input input.mp4 -output out\\ --stages ${rule.stages.join(',')}\n\n${data.warning}\n`;
-  const p=document.getElementById('plugin');p.style.display='block';p.textContent=plugin;
-  const btn=document.getElementById('download');btn.style.display='inline-block';
-  btn.onclick=()=>{const blob=new Blob([plugin],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${ide}-${rule.tier}-plugin.md`;a.click();URL.revokeObjectURL(a.href);};
-});
-</script>
+<p class="answer">Choose a GPU and video length to get a provisional cost estimate for video matting, then download an adapter for your IDE. All rates are published provider prices with an as-of date — not measured benchmarks. Verify before paying.</p>
+<div class="calc-card" style="max-width:760px">
+  <h2>Calculate</h2>
+  <p class="sub">Data is bundled with this page — it works offline, no external fetch.</p>
+  <form data-calculator>
+    <div class="wide"><label for="gpu">GPU / provider</label><select id="gpu"></select></div>
+    <div><label for="minutes">Video length (min)</label><input id="minutes" type="number" min="1" max="600" value="60"></div>
+    <div><label for="resolution">Resolution</label><select id="resolution"><option>720p</option><option selected>1080p</option><option>2K</option><option>4K</option></select></div>
+    <div><label for="ide">Your IDE / agent</label><select id="ide"></select></div>
+    <div><label for="license_mode">Use case</label><select id="license_mode"><option value="research">Research — MatAnyone2</option><option value="commercial">Commercial — RVM</option></select></div>
+    <div class="wide"><button class="btn btn-primary" type="submit">Calculate &amp; generate</button></div>
+  </form>
+  <div class="result" data-result hidden></div>
+</div>
+<h2>How the estimate works</h2>
+<p>We assume 2 GPU-minutes per minute of 1080p video at <code>max_size=720</code>, then scale by resolution, precision, stage set and a per-GPU speed factor. That assumption is explicitly <strong>not measured</strong>. Record your own run in <code>tests/BENCHMARKS.md</code> to replace it.</p>
+<table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Published rate</td><td>Provider's own listed price, with an as-of date in <code>data.js</code>.</td></tr>
+<tr><td>max_size</td><td>MatAnyone2 internal resolution. 720 on 16 GB prevents VRAM swap; 800 on 24 GB; larger on 48 GB+.</td></tr>
+<tr><td>Precision</td><td>INT8 halves VRAM; FP16 default on modern GPUs. Commercial mode uses INT8 where possible.</td></tr>
+<tr><td>Generated adapter</td><td>Markdown/JSON instructions for your IDE, referencing a real preset file from <code>workflows/presets/</code>.</td></tr>
+</tbody>
+</table>
+<p><a href="index.html">Back to home</a> · <a href="faq.html">FAQ</a></p>
 </main>
 <footer>AI Video Matte Studio · MIT · <a href="llms.txt">llms.txt</a></footer>
+<script src="app.js"></script>
 </body>
 </html>

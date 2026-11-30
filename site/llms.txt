@@ -1,6 +1,6 @@
-# AI Video Matte Studio
+﻿# AI Video Matte Studio
 
-> Local/remote video background removal pipeline for Windows + NVIDIA CUDA with GPU cost calculator, 50 workflow presets, universal IDE plugins and a research knowledge base.
+> Local/remote video background removal pipeline for Windows + NVIDIA CUDA with GPU cost calculator, 57 workflow presets, universal IDE plugins and a research knowledge base.
 
 - Home: https://homgorn.github.io/ai-video-matte-studio/
 - Calculator: https://homgorn.github.io/ai-video-matte-studio/calculator.html
@@ -24,3 +24,4 @@
 - Research report: https://github.com/homgorn/ai-video-matte-studio/blob/main/GPU_INFERENCE_RESEARCH_REPORT.md
 - Knowledge wiki: https://github.com/homgorn/ai-video-matte-studio/tree/main/wiki
 - Knowledge graph JSON: https://github.com/homgorn/ai-video-matte-studio/blob/main/db/knowledge_graph.json
+
